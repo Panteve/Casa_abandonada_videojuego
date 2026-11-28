@@ -149,39 +149,42 @@ item = ExtResource("18_074og")
 
 [node name="Corredor" type="Node3D" parent="." unique_id=564122292]
 
-[node name="Puerta_Pasillo" parent="Corredor" unique_id=316208557 instance=ExtResource("7_o80qs")]
-transform = Transform3D(-4.8082526e-08, 0, 1, 0, 1, 0, -1.1, 0, -4.371139e-08, 13.995482, 0.025653094, -7.4496884)
+[node name="Puerta_Pasillo" parent="Corredor" unique_id=316208557 node_paths=PackedStringArray("cuadro_que_abre") instance=ExtResource("7_o80qs")]
+transform = Transform3D(-4.8082526e-08, 0, -0.99999994, 0, 1, 0, 1.1, 0, -4.3711385e-08, 13.995482, 0.025653094, -6.5402126)
+cuadro_que_abre = NodePath("../Cuadro")
 
 [node name="Cuadro" parent="Corredor" unique_id=583460216 instance=ExtResource("22_d13ii")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4723243, 1.0576084, -7.8538504)
 
+[node name="Nota_coredor" parent="Corredor" unique_id=1672879875 instance=ExtResource("4_cmtxc")]
+transform = Transform3D(0.048657615, 0, -0.011508107, 0, 0.05, 0, 0.011508107, 0, 0.048657615, 3.6065557, 0.7064028, -7.695897)
+item = ExtResource("30_kq58d")
+
 [node name="Bateria" parent="." unique_id=442410942 instance=ExtResource("21_getpj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.223432, 1.0343609, -0.65842354)
 
-[node name="FragmentoRetrato" parent="." unique_id=389515303 instance=ExtResource("25_lswn8")]
+[node name="Fragmentos" type="Node3D" parent="." unique_id=989122748]
+
+[node name="FragmentoRetrato" parent="Fragmentos" unique_id=389515303 instance=ExtResource("25_lswn8")]
 transform = Transform3D(0.29999998, 0, 0, 0, 0.22113997, 0.20272422, 0, -0.20272422, 0.22113997, 13.76654, 1.1954055, -9.653326)
 item = ExtResource("23_qsp4k")
 
-[node name="FragmentoRetrato2" parent="." unique_id=1214715421 instance=ExtResource("25_lswn8")]
+[node name="FragmentoRetrato2" parent="Fragmentos" unique_id=1214715421 instance=ExtResource("25_lswn8")]
 transform = Transform3D(0.27625564, 0.116882205, 0.004620896, -0.0017413442, 0.015959151, -0.2995701, -0.11696048, 0.27583304, 0.015374459, 9.576845, 0.09846786, -0.22585222)
 item = ExtResource("24_kq58d")
 
-[node name="FragmentoRetrato3" parent="." unique_id=1833390634 instance=ExtResource("25_lswn8")]
+[node name="FragmentoRetrato3" parent="Fragmentos" unique_id=1833390634 instance=ExtResource("25_lswn8")]
 transform = Transform3D(0.21882346, -0.20522252, -8.970561e-09, 0, -1.3113415e-08, 0.29999998, -0.20522252, -0.21882346, -9.565077e-09, 6.027738, 0.031046927, -4.03624)
 item = ExtResource("25_seu75")
 
-[node name="FragmentoRetrato4" parent="." unique_id=991822297 instance=ExtResource("25_lswn8")]
+[node name="FragmentoRetrato4" parent="Fragmentos" unique_id=991822297 instance=ExtResource("25_lswn8")]
 transform = Transform3D(-1.2744138e-08, -0.07069333, 0.29155183, -3.0901035e-09, 0.29155177, 0.07069332, -0.3, 1.0635425e-16, -1.3113419e-08, 12.116635, 0.15261039, -10.7136135)
 item = ExtResource("26_htxhm")
 
-[node name="FragmentoRetrato5" parent="." unique_id=88471564 instance=ExtResource("25_lswn8")]
+[node name="FragmentoRetrato5" parent="Fragmentos" unique_id=88471564 instance=ExtResource("25_lswn8")]
 transform = Transform3D(0.2589495, -0.15147656, 6.6212507e-09, 0, -1.3113415e-08, -0.29999998, 0.15147656, 0.2589495, -1.1319041e-08, 0.41952097, 0.010190606, -11.658074)
 item = ExtResource("27_jq2sk")
 
-[node name="FragmentoRetrato6" parent="." unique_id=1984145932 instance=ExtResource("25_lswn8")]
+[node name="FragmentoRetrato6" parent="Fragmentos" unique_id=1984145932 instance=ExtResource("25_lswn8")]
 transform = Transform3D(0.29999995, 0, 0, 0, 0.25720716, -0.15441664, 0, 0.15441664, 0.25720716, 0.18499985, 0.9278529, -5.531749)
 item = ExtResource("28_4k2k6")
-
-[node name="Papel" parent="." unique_id=1672879875 instance=ExtResource("4_cmtxc")]
-transform = Transform3D(0.048657615, 0, -0.011508107, 0, 0.05, 0, 0.011508107, 0, 0.048657615, 3.6065557, 0.7064028, -7.695897)
-item = ExtResource("30_kq58d")

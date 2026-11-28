@@ -2,6 +2,7 @@ class_name Puerta
 extends AnimatableBody3D
 
 @export var llave_requerida: Item
+@export var cuadro_que_abre: CuadroRetrato
 @export_range(-180.0, 180.0, 1.0, "suffix:°") var angulo_apertura: float = -110.0
 @export_range(0.1, 5.0, 0.1, "suffix:s") var duracion: float = 1.5
 
@@ -11,6 +12,8 @@ var _rotacion_cerrada: float = 0.0
 
 func _ready() -> void:
 	_rotacion_cerrada = rotation.y
+	if cuadro_que_abre != null:
+		cuadro_que_abre.retrato_completado.connect(abrir)
 
 
 func puede_abrir_con(item: Item) -> bool:

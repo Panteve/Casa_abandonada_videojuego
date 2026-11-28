@@ -37,8 +37,7 @@ func _actualizar() -> void:
 
 		var item: Item = inventario.slots[i] if i < inventario.slots.size() else null
 		nombre.text = _nombre_de(item) if item else ""
-		var textura = item.get("icono") if item else null
-		icono.texture = textura if textura is Texture2D else null
+		icono.texture = _icono_de(item)
 		icono.visible = icono.texture != null
 
 		var estilo := estilo_seleccionado if i == inventario.seleccionado else estilo_normal
@@ -48,3 +47,15 @@ func _actualizar() -> void:
 func _nombre_de(item: Item) -> String:
 	var n = item.get("nombre")      # campo del item, toca cambiarlo depende del item
 	return str(n) if n != null else item.resource_name
+
+func _icono_de(item: Object) -> Texture2D:
+	if item == null:
+		return null
+
+	# Si el objeto sabe generar su propio icono (fragmentos), se usa.
+	if item.has_method("obtener_icono"):
+		return item.obtener_icono()
+
+	# Si no, se lee la propiedad "icono" sin depender del tipo.
+	var textura = item.get("icono")
+	return textura if textura is Texture2D else null

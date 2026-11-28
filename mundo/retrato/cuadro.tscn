@@ -1,11 +1,23 @@
 [gd_scene format=3 uid="uid://l8hjeg3qgmrl"]
 
 [ext_resource type="PackedScene" uid="uid://bdmrdgkswt66" path="res://assets/objetos/cuadro/picture_frame.glb" id="1_308vi"]
+[ext_resource type="Script" uid="uid://bn7lsu1mpwbm3" path="res://mundo/retrato/CuadroRetrato.gd" id="1_p3pc7"]
+[ext_resource type="Script" uid="uid://k3f1cmcexkun" path="res://objetos/fragmento/PiezaRetrato.gd" id="3_dcxsy"]
+[ext_resource type="Texture2D" uid="uid://daailc7d7mfrl" path="res://assets/texturas/imag.png" id="4_8qy42"]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_308vi"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dcxsy"]
 points = PackedVector3Array(3.3405135, 4.0388303, -1.2819694, 2.9876711, 3.827118, -1.0539422, 3.3405135, 0.6070395, 2.1498213, 3.4527204, 4.021377, -1.4401847, -3.3411896, 4.0388303, -1.2819694, 2.9876711, 0.8350668, 1.9381089, -2.988347, 3.827118, -1.0539422, 3.4527204, 0.4488243, 2.1323683, -3.3411896, 0.6070395, 2.1498213, 3.4527204, 3.7349205, -1.7262621, -3.4527204, 4.021377, -1.4401847, -2.988347, 0.8350668, 1.9381089, 3.4527204, 0.16274689, 1.8459115, -3.4527204, 0.4488243, 2.1323683, 3.310096, 1.820023, 0.068740845, 2.6071146, 2.3166747, -0.42829013, -2.545604, 2.4009042, -0.51251984, -3.4527204, 3.7349205, -1.7262621, 3.0782473, 1.6557372, 0.2326473, -3.4527204, 0.16274689, 1.8459115, -3.2485855, 1.9038732, -0.015488744, -3.0167367, 1.7399669, 0.14841759)
 
-[node name="Cuadro" type="Area3D" unique_id=1566473677]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf712"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_giqa6"]
+material = SubResource("StandardMaterial3D_yf712")
+size = Vector2(1.4, 1)
+
+[node name="Cuadro" type="Area3D" unique_id=1566473677 node_paths=PackedStringArray("visuales")]
+script = ExtResource("1_p3pc7")
+visuales = [NodePath("Piezas/Pieza0"), NodePath("Piezas/Pieza1"), NodePath("Piezas/Pieza2"), NodePath("Piezas/Pieza3"), NodePath("Piezas/Pieza4"), NodePath("Piezas/Pieza5")]
 
 [node name="Sketchfab_Scene" parent="." unique_id=1514577253 instance=ExtResource("1_308vi")]
 
@@ -13,10 +25,50 @@ points = PackedVector3Array(3.3405135, 4.0388303, -1.2819694, 2.9876711, 3.82711
 transform = Transform3D(1, 0, 0, 0, 0.7300838, -0.6833576, 0, 0.6833576, 0.7300838, 0, 0, 0)
 
 [node name="Object_5" parent="Sketchfab_Scene/Sketchfab_model/6db9d82528fb446c8907ec6fc7bd7694_fbx/RootNode/Object_3" index="1" unique_id=633579193]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, -9.313226e-09, 0, 9.313226e-09, 0.25, 0, -0.27653164, -0.29543996)
+transform = Transform3D(0.25, 0, 0, 0, 0.24991429, -0.0065442175, 0, 0.0065442175, 0.24991429, 0, -0.58036065, -0.085663065)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=883691866]
-transform = Transform3D(0.2, 0, 0, 0, 0.14601676, -0.13667153, 0, 0.13667153, 0.14601676, 0, -1.3411045e-07, -0.40466595)
-shape = SubResource("ConvexPolygonShape3D_308vi")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1741986108]
+transform = Transform3D(0.25, 0, 0, 0, 0.17798634, -0.17555866, 0, 0.17555866, 0.17798634, 0, -0.36570978, -0.45913512)
+shape = SubResource("ConvexPolygonShape3D_dcxsy")
+
+[node name="Piezas" type="Node3D" parent="." unique_id=1597699366]
+
+[node name="Lienzo" type="MeshInstance3D" parent="Piezas" unique_id=531574219]
+mesh = SubResource("QuadMesh_giqa6")
+
+[node name="Pieza0" type="MeshInstance3D" parent="Piezas" unique_id=1360889272]
+script = ExtResource("3_dcxsy")
+textura = ExtResource("4_8qy42")
+posicionar_en_cuadro = true
+
+[node name="Pieza1" type="MeshInstance3D" parent="Piezas" unique_id=767175638]
+script = ExtResource("3_dcxsy")
+textura = ExtResource("4_8qy42")
+indice = 1
+posicionar_en_cuadro = true
+
+[node name="Pieza2" type="MeshInstance3D" parent="Piezas" unique_id=1655192987]
+script = ExtResource("3_dcxsy")
+textura = ExtResource("4_8qy42")
+indice = 2
+posicionar_en_cuadro = true
+
+[node name="Pieza3" type="MeshInstance3D" parent="Piezas" unique_id=1088539150]
+script = ExtResource("3_dcxsy")
+textura = ExtResource("4_8qy42")
+indice = 3
+posicionar_en_cuadro = true
+
+[node name="Pieza4" type="MeshInstance3D" parent="Piezas" unique_id=433538865]
+script = ExtResource("3_dcxsy")
+textura = ExtResource("4_8qy42")
+indice = 4
+posicionar_en_cuadro = true
+
+[node name="Pieza5" type="MeshInstance3D" parent="Piezas" unique_id=1025309130]
+script = ExtResource("3_dcxsy")
+textura = ExtResource("4_8qy42")
+indice = 5
+posicionar_en_cuadro = true
 
 [editable path="Sketchfab_Scene"]

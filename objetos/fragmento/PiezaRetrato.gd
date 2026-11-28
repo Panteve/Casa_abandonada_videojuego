@@ -25,10 +25,14 @@ func configurar(i: int) -> void:
 	var col := i % columnas
 	var fila := floori(float(i) / columnas)
 
-	# Tamaño de cada trozo.
-	var quad := QuadMesh.new()
-	quad.size = Vector2(tamano_total.x / columnas, tamano_total.y / filas)
-	mesh = quad
+	var tam_pieza := Vector2(tamano_total.x / columnas, tamano_total.y / filas)
+
+	# El mesh solo se crea en las piezas del cuadro.
+	# En el fragmento suelto se respeta el mesh que tú pusiste en el editor.
+	if posicionar_en_cuadro:
+		var quad := QuadMesh.new()
+		quad.size = tam_pieza
+		mesh = quad
 
 	# Material que enseña solo su porción de la imagen.
 	var mat := StandardMaterial3D.new()
@@ -41,8 +45,8 @@ func configurar(i: int) -> void:
 	# Colocar la pieza en su hueco dentro del cuadro.
 	if posicionar_en_cuadro:
 		position = Vector3(
-			(col - (columnas - 1) / 2.0) * quad.size.x,
-			((filas - 1) / 2.0 - fila) * quad.size.y,
+			(col - (columnas - 1) / 2.0) * tam_pieza.x,
+			((filas - 1) / 2.0 - fila) * tam_pieza.y,
 			0.005   # ligeramente delante del fondo para evitar parpadeo
 		)
 		

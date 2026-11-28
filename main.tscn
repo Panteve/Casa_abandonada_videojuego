@@ -22,6 +22,13 @@
 [ext_resource type="Resource" uid="uid://dogapnyxb5dbw" path="res://objetos/nota_comedor/nota.tres" id="18_074og"]
 [ext_resource type="PackedScene" uid="uid://bgvkwde3h4jnf" path="res://objetos/bateria/bateria.tscn" id="21_getpj"]
 [ext_resource type="PackedScene" uid="uid://l8hjeg3qgmrl" path="res://mundo/retrato/cuadro.tscn" id="22_d13ii"]
+[ext_resource type="Resource" uid="uid://u2ucn1mepgun" path="res://objetos/fragmento/fragmento0.tres" id="23_qsp4k"]
+[ext_resource type="Resource" uid="uid://dvsw8wc5jisrn" path="res://objetos/fragmento/fragmento1.tres" id="24_kq58d"]
+[ext_resource type="PackedScene" uid="uid://dnoany3qb3uri" path="res://objetos/fragmento/fragmento_retrato.tscn" id="25_lswn8"]
+[ext_resource type="Resource" uid="uid://cvdw5g0nl2ck7" path="res://objetos/fragmento/fragmento2.tres" id="25_seu75"]
+[ext_resource type="Resource" uid="uid://dwudff8olnlc7" path="res://objetos/fragmento/fragmento3.tres" id="26_htxhm"]
+[ext_resource type="Resource" uid="uid://cby7od8dnxjyh" path="res://objetos/fragmento/fragmento4.tres" id="27_jq2sk"]
+[ext_resource type="Resource" uid="uid://dgyghr1j7qk7e" path="res://objetos/fragmento/fragmento5.tres" id="28_4k2k6"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_uxa2c"]
 
@@ -149,3 +156,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4723243, 1.0576084, -7.8538
 
 [node name="Bateria" parent="." unique_id=442410942 instance=ExtResource("21_getpj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.223432, 1.0343609, -0.65842354)
+
+[node name="FragmentoRetrato" parent="." unique_id=389515303 instance=ExtResource("25_lswn8")]
+transform = Transform3D(0.29999998, 0, 0, 0, 0.22113997, 0.20272422, 0, -0.20272422, 0.22113997, 13.76654, 1.1954055, -9.653326)
+item = ExtResource("23_qsp4k")
+
+[node name="FragmentoRetrato2" parent="." unique_id=1214715421 instance=ExtResource("25_lswn8")]
+transform = Transform3D(0.27625564, 0.116882205, 0.004620896, -0.0017413442, 0.015959151, -0.2995701, -0.11696048, 0.27583304, 0.015374459, 9.576845, 0.09846786, -0.2875184)
+item = ExtResource("24_kq58d")
+
+[node name="FragmentoRetrato3" parent="." unique_id=1833390634 instance=ExtResource("25_lswn8")]
+transform = Transform3D(0.21882346, -0.20522252, -8.970561e-09, 0, -1.3113415e-08, 0.29999998, -0.20522252, -0.21882346, -9.565077e-09, 6.027738, 0.031046927, -4.03624)
+item = ExtResource("25_seu75")
+
+[node name="FragmentoRetrato4" parent="." unique_id=991822297 instance=ExtResource("25_lswn8")]
+transform = Transform3D(-1.2744138e-08, -0.07069333, 0.29155183, -3.0901035e-09, 0.29155177, 0.07069332, -0.3, 1.0635425e-16, -1.3113419e-08, 12.116635, 0.15261039, -10.7136135)
+item = ExtResource("26_htxhm")
+
+[node name="FragmentoRetrato5" parent="." unique_id=88471564 instance=ExtResource("25_lswn8")]
+transform = Transform3D(0.2589495, -0.15147656, 6.6212507e-09, 0, -1.3113415e-08, -0.29999998, 0.15147656, 0.2589495, -1.1319041e-08, 0.41952097, 0.010190606, -11.658074)
+item = ExtResource("27_jq2sk")
+
+[node name="FragmentoRetrato6" parent="." unique_id=1984145932 instance=ExtResource("25_lswn8")]
+transform = Transform3D(0.29999995, 0, 0, 0, 0.25720716, -0.15441664, 0, 0.15441664, 0.25720716, 0.18499985, 0.9278529, -5.531749)
+item = ExtResource("28_4k2k6")

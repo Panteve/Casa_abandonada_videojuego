@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d1eqjujylgeky"]
+
+[ext_resource type="Texture2D" uid="uid://b0pxxcyira54n" path="res://objetos/nota/nota.png" id="1_krtg1"]
+[ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://inventario/item.gd" id="2_1hnfr"]
+
+[resource]
+script = ExtResource("2_1hnfr")
+nombre = "nota"
+icono = ExtResource("1_krtg1")
+tipo = "nota"
+contenido = "El arte siempre fue mi mayor pasión. Pero el tiempo se llevó consigo los fragmentos de mi cuadro favorito.
+
+Encuéntralos y devuelve a esta obra su forma original. Quizás así descubras lo que aún guarda.
+
+
+-Inés"

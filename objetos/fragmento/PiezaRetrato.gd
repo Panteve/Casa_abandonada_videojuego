@@ -10,6 +10,14 @@ extends MeshInstance3D
 
 
 func _ready() -> void:
+	var padre := get_parent()
+	var item = padre.get("item") if padre != null else null
+	if item != null and item.get("tipo") == "fragmento":
+		textura = item.get("textura_retrato")
+		columnas = item.get("columnas")
+		filas = item.get("filas")
+		indice = item.get("id_fragmento")	
+		
 	configurar(indice)
 
 

@@ -5,7 +5,8 @@
 
 [resource]
 script = ExtResource("1_m3ie1")
-nombre = "Fragmento3"
+nombre = "Fragmento"
+icono = ExtResource("2_vtvab")
 tipo = "fragmento"
 id_fragmento = 3
 textura_retrato = ExtResource("2_vtvab")

@@ -15,7 +15,7 @@ size = Vector3(1, 1, 0.033447266)
 size = Vector3(1, 1, 0.033)
 
 [node name="FragmentoRetrato" type="Area3D" unique_id=389515303]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 script = ExtResource("1_vo3pk")
 item = SubResource("Resource_p7x4j")
 

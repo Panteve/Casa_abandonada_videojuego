@@ -5,12 +5,13 @@
 
 [resource]
 script = ExtResource("2_1hnfr")
-nombre = "nota"
+nombre = "Nota del pasillo"
 icono = ExtResource("1_krtg1")
 tipo = "nota"
-contenido = "El arte siempre fue mi mayor pasión. Pero el tiempo se llevó consigo los fragmentos de mi cuadro favorito.
+contenido = "Pinté este retrato el último invierno que estuvimos todos en casa.
 
-Encuéntralos y devuelve a esta obra su forma original. Quizás así descubras lo que aún guarda.
+Alguien lo rompió en seis pedazos y los escondió entre estas paredes. Desde entonces, el pasillo no deja pasar a nadie.
 
+Devuélvele su rostro.
 
--Inés"
+— Abuela Inés"

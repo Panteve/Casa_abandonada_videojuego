@@ -6,11 +6,6 @@ signal bateria_cambio(porcentaje: float)
 signal cambio_encendida(encendida: bool)
 
 @export var rango := 8.0
-## Dónde va la linterna respecto a la cámara (derecha, arriba, adelante), como si estuviera en la mano.
-## Al no salir de los ojos, los objetos proyectan sombras visibles.
-@export var desfase := Vector3(0.2, -0.08, 0.0)
-## A qué distancia delante de la cámara apunta el centro del haz (para que coincida con la mira).
-@export var distancia_punteria := 2.5
 @export var duracion := 120.0      # segundos de batería con la linterna encendida
 @export var umbral_baja := 0.25    # por debajo de este porcentaje la luz se va debilitando
 
@@ -39,9 +34,6 @@ var _proximo_parpadeo := 0.0
 var encendida := false             # estado real de la linterna (visible es solo el efecto)
 
 func _ready() -> void:
-	position = desfase
-	# Apunta hacia el punto que está delante de la mira, no derecho desde la mano.
-	basis = Basis.looking_at(Vector3(0, 0, -distancia_punteria) - desfase)
 	spot_angle_attenuation = suavidad_borde
 	if usar_patron and light_projector == null:
 		light_projector = _crear_patron()

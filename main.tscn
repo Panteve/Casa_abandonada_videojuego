@@ -69,7 +69,7 @@ emission = Color(0, 0.7921569, 0, 1)
 [node name="Main" type="Node3D" unique_id=1245151571]
 
 [node name="CharacterBody3D" parent="." unique_id=1546771484 instance=ExtResource("1_pjrb6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.885969, 0.6778377, -1.9753993)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.710803, 1.242061, -2.3475676)
 
 [node name="Escenario" parent="." unique_id=373970047 instance=ExtResource("2_wbnyf")]
 script = ExtResource("1_qtrhv")

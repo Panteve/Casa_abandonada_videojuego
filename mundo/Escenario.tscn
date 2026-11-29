@@ -507,6 +507,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_cqn1n")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_rampa_sotano"]
+size = Vector3(1.600, 0.100, 4.970)
+
 [node name="Escenario" type="Node3D" unique_id=373970047]
 
 [node name="Abandoned_Apartment_Floor_01" parent="." unique_id=1975250841 instance=ExtResource("1_7ad2w")]
@@ -815,6 +818,7 @@ shape = SubResource("ConcavePolygonShape3D_ce7pb")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Abandoned_Apartment_Floor_01/ARCH_Stairs_Down/StaticBody3D" unique_id=771517051]
 shape = SubResource("ConcavePolygonShape3D_eprbg")
+disabled = true
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Abandoned_Apartment_Floor_01/ARCH_Shaft_Sides" parent_id_path=PackedInt32Array(1975250841, 885917703) index="0" unique_id=1305584591]
 
@@ -1267,3 +1271,9 @@ mesh = SubResource("ArrayMesh_l1pqg")
 shape = SubResource("ConcavePolygonShape3D_j2ltn")
 
 [editable path="Abandoned_Apartment_Floor_01"]
+
+[node name="RampaSotano" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RampaSotano"]
+transform = Transform3D(1, 0, 0, 0, 0.804803, -0.593542, 0, 0.593542, 0.804803, 16.0000, -1.4952, -3.2297)
+shape = SubResource("BoxShape3D_rampa_sotano")

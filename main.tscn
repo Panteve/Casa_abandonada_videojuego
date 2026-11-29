@@ -30,6 +30,8 @@
 [ext_resource type="Resource" uid="uid://cby7od8dnxjyh" path="res://objetos/fragmento/fragmento4.tres" id="27_jq2sk"]
 [ext_resource type="Resource" uid="uid://dgyghr1j7qk7e" path="res://objetos/fragmento/fragmento5.tres" id="28_4k2k6"]
 [ext_resource type="Resource" uid="uid://d1eqjujylgeky" path="res://objetos/nota_corredor/nota_corredor.tres" id="30_kq58d"]
+[ext_resource type="PackedScene" uid="uid://dohl4i8p44pyi" path="res://mundo/candado/pista_numero.tscn" id="32_htxhm"]
+[ext_resource type="PackedScene" path="res://mundo/candado/candado.tscn" id="90_candado"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_uxa2c"]
 
@@ -103,6 +105,20 @@ llave_requerida = ExtResource("9_llave")
 [node name="Puerta_cocina_no" parent="Cocina" unique_id=1761547313 instance=ExtResource("7_o80qs")]
 transform = Transform3D(1.05, 0, 0, 0, 1, 0, 0, 0, 1, 10.422133, 0, -6.009829)
 
+[node name="PistaNumero" parent="Cocina" unique_id=1909164668 instance=ExtResource("32_htxhm")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 13.835803, 0.8859117, -5.6085563)
+pixel_size = 0.002
+modulate = Color(0.26863307, 1.0182662e-06, 5.5350364e-07, 1)
+
+[node name="PistaNumero2" parent="Cocina" unique_id=1422172232 instance=ExtResource("32_htxhm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0344461, 1.7574183, -7.9175)
+pixel_size = 0.002
+text = "8
+"
+
+[node name="Bateria" parent="Cocina" unique_id=442410942 instance=ExtResource("21_getpj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.223432, 1.0343609, -0.65842354)
+
 [node name="Sala" type="Node3D" parent="." unique_id=101097117]
 
 [node name="PanelSimbolos" parent="Sala" unique_id=701168522 instance=ExtResource("12_cegan")]
@@ -164,9 +180,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4723243, 1.0576084, -7.8538
 transform = Transform3D(0.048657615, 0, -0.011508107, 0, 0.05, 0, 0.011508107, 0, 0.048657615, 3.6065557, 0.7064028, -7.695897)
 item = ExtResource("30_kq58d")
 
-[node name="Bateria" parent="." unique_id=442410942 instance=ExtResource("21_getpj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.223432, 1.0343609, -0.65842354)
-
 [node name="Fragmentos" type="Node3D" parent="." unique_id=989122748]
 
 [node name="FragmentoRetrato" parent="Fragmentos" unique_id=389515303 instance=ExtResource("25_lswn8")]
@@ -192,3 +205,8 @@ item = ExtResource("27_jq2sk")
 [node name="FragmentoRetrato6" parent="Fragmentos" unique_id=1984145932 instance=ExtResource("25_lswn8")]
 transform = Transform3D(0.29999995, 0, 0, 0, 0.25720716, -0.15441664, 0, 0.15441664, 0.25720716, 0.18499985, 0.9278529, -5.531749)
 item = ExtResource("28_4k2k6")
+
+[node name="Sotano" type="Node3D" parent="." unique_id=2085597639]
+
+[node name="Candado" parent="Sotano" unique_id=1763943298 instance=ExtResource("90_candado")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.9, 1.1, -6.5)

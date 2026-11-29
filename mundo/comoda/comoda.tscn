@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ctqxdpumolxdg" path="res://mundo/comoda/cajon.gd" id="3_ytnc1"]
 [ext_resource type="PackedScene" uid="uid://cktw76ssdhlfc" path="res://objetos/llave/llave.tscn" id="4_h5pts"]
 [ext_resource type="Resource" uid="uid://cyb1856b0icqb" path="res://objetos/llave_sala/llave_sala.tres" id="5_udm10"]
+[ext_resource type="PackedScene" path="res://mundo/candado/pista_numero.tscn" id="6_h5pts"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_efxa6"]
 albedo_texture = ExtResource("2_0dqop")
@@ -40,6 +41,12 @@ item = ExtResource("5_udm10")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3/ASY_LPT02_20593604_S01_NV01_1/Object_8/StaticBody3D" index="0" unique_id=1455236873]
 shape = SubResource("ConcavePolygonShape3D_h5pts")
+
+[node name="PistaNumero" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3/ASY_LPT02_20593604_S01_NV01_1/Object_8/StaticBody3D" index="1" unique_id=698600787 instance=ExtResource("6_h5pts")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.14455304, 0.02378124, -0.056255594)
+pixel_size = 0.002
+modulate = Color(0.27058825, 0, 0, 1)
+text = "1"
 
 [node name="Object_10" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3/ASY_LPT03_20593604_S01_NV01_2" parent_id_path=PackedInt32Array(845153107) index="0" unique_id=1917507723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2283048)

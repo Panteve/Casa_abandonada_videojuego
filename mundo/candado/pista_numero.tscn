@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dohl4i8p44pyi"]
+
+[node name="PistaNumero" type="Label3D" unique_id=1422172232]
+pixel_size = 0.004
+shaded = true
+double_sided = false
+modulate = Color(0.27058825, 0, 0, 1)
+text = "4"
+font_size = 64
+outline_size = 0

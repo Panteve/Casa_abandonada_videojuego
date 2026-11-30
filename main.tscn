@@ -72,6 +72,7 @@ emission = Color(0, 0.7921569, 0, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.710803, 1.242061, -2.3475676)
 
 [node name="Escenario" parent="." unique_id=373970047 instance=ExtResource("2_wbnyf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0025644302, 0, 1.7881393e-05)
 script = ExtResource("1_qtrhv")
 
 [node name="Pausa" parent="." unique_id=2106766696 instance=ExtResource("8_0h8po")]
@@ -117,7 +118,10 @@ text = "8
 "
 
 [node name="Bateria" parent="Cocina" unique_id=442410942 instance=ExtResource("21_getpj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.223432, 1.0343609, -0.65842354)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.488679, 0.9432651, -0.6758183)
+
+[node name="Bateria2" parent="Cocina" unique_id=714964625 instance=ExtResource("21_getpj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.948606, 0.57912993, -5.909111)
 
 [node name="Sala" type="Node3D" parent="." unique_id=101097117]
 
@@ -210,3 +214,6 @@ item = ExtResource("28_4k2k6")
 
 [node name="Candado" parent="Sotano" unique_id=1763943298 instance=ExtResource("90_candado")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.9, 1.1, -6.5)
+
+[node name="Bateria" parent="." unique_id=781901850 instance=ExtResource("21_getpj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.865297, 0.6466806, -9.212345)

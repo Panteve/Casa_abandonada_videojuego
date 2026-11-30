@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b16xau6b8367m" path="res://inventario/recogible.gd" id="1_vo3pk"]
 [ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://inventario/item.gd" id="2_p7x4j"]
 [ext_resource type="Script" uid="uid://k3f1cmcexkun" path="res://objetos/fragmento/PiezaRetrato.gd" id="2_pm0eo"]
+[ext_resource type="Script" uid="uid://b1wjmh1elw2vb" path="res://objetos/nota/destello.gd" id="4_7loaa"]
 
 [sub_resource type="Resource" id="Resource_p7x4j"]
 script = ExtResource("2_p7x4j")
@@ -25,3 +26,6 @@ script = ExtResource("2_pm0eo")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1392174965]
 shape = SubResource("BoxShape3D_hchaj")
+
+[node name="Destello" type="Node3D" parent="." unique_id=2012381621]
+script = ExtResource("4_7loaa")

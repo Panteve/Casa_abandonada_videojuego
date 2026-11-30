@@ -7,6 +7,7 @@
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="NotaUI" type="CanvasLayer" unique_id=1644210316]
+process_mode = 3
 script = ExtResource("1_fak5f")
 
 [node name="papel" type="Sprite2D" parent="." unique_id=465819161]

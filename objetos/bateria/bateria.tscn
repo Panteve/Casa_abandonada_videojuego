@@ -8,6 +8,7 @@ radius = 0.18
 
 [node name="Bateria" type="StaticBody3D" unique_id=714964625]
 script = ExtResource("1_38tr3")
+velocidad_giro = 0.0
 
 [node name="Forma" type="CollisionShape3D" parent="." unique_id=433684293]
 shape = SubResource("Forma_pila")

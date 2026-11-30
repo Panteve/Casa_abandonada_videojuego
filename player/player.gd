@@ -51,6 +51,8 @@ func _on_presencia_alcanzado() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if notas.abierta:
+		return
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -73,8 +75,7 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if notas.abierta:
-		velocity.x = 0
-		velocity.z = 0
+		velocity = Vector3.ZERO
 		move_and_slide()
 		_actualizar_pasos()
 		return

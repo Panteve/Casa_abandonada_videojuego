@@ -51,8 +51,6 @@ func _on_presencia_alcanzado() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if notas.abierta:
-		return
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -60,8 +58,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if notas.abierta:
-		return    # con una nota abierta, el visor se encarga del clic derecho
 
 	if event.is_action_pressed("abrir"):
 		interactor.usar()
@@ -74,11 +70,6 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if notas.abierta:
-		velocity = Vector3.ZERO
-		move_and_slide()
-		_actualizar_pasos()
-		return
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta

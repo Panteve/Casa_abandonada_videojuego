@@ -20,10 +20,13 @@ func abrir_nota(nombre: String, texto: String) -> void:
 	visible = true
 	abierta = true
 
+	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func cerrar_nota() -> void:
+	get_tree().paused = false
+	
 	visible = false
 	abierta = false
 

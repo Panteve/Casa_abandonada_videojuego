@@ -16,8 +16,13 @@ size = Vector3(0.03831482, 1.0468445, 0.5947437)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ostoq"]
 size = Vector3(0.03831482, 1.0595093, 0.5698929)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_0wwjk"]
+size = Vector3(0.03831482, 0.6252289, 0.5698929)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g6jdx"]
+size = Vector3(0.03831482, 0.6252289, 0.5698929)
+
 [node name="Gabinete_cocina" type="AnimatableBody3D" unique_id=1710437413]
-collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_5ma7m")
 
@@ -42,5 +47,13 @@ shape = SubResource("BoxShape3D_50lf7")
 [node name="Fondo" type="CollisionShape3D" parent="." unique_id=640419537]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.0021311343, 1.0598991, -0.2868285)
 shape = SubResource("BoxShape3D_ostoq")
+
+[node name="Techo" type="CollisionShape3D" parent="." unique_id=1272899348]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, -0.0021311215, 1.5910707, 0.0089555085)
+shape = SubResource("BoxShape3D_0wwjk")
+
+[node name="Piso" type="CollisionShape3D" parent="." unique_id=1023207972]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, -0.0021311215, 0.69540465, 0.0089555085)
+shape = SubResource("BoxShape3D_g6jdx")
 
 [editable path="Sketchfab_Scene"]

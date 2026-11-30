@@ -1,10 +1,10 @@
 
 extends CanvasLayer
 
-@onready var fondo: Sprite2D = $papel
-@onready var panel: Panel = $papel/Panel
-@onready var titulo: Label = $papel/Panel/Titulo
-@onready var contenido: RichTextLabel = $papel/Panel/Contenido
+@onready var fondo: Sprite2D = $Control/papel
+@onready var panel: Panel = $Control/papel/Panel
+@onready var titulo: Label = $Control/papel/Panel/Titulo
+@onready var contenido: RichTextLabel = $Control/papel/Panel/Contenido
 
 var abierta: bool = false
 

@@ -131,6 +131,9 @@ func _fijar(valor: bool) -> void:
 	visible = valor
 	cambio_encendida.emit(valor)
 
+func reiniciar() -> void:
+	bateria = 120.0
+	_fijar(true)
 
 ## cuando se recarga la pila se suman 60segs
 func recargar(segundos: float) -> void:

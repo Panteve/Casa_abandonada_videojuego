@@ -45,10 +45,9 @@ func _on_presencia_aviso() -> void:
 
 
 func _on_presencia_alcanzado() -> void:
-	print("La presencia te alcanzó")
 	global_position = _punto_reinicio
 	velocity = Vector3.ZERO
-	luz.encender()
+	luz.reiniciar()
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -203,7 +203,7 @@ transform = Transform3D(-1.03475255e-08, -0.18428749, 0.23672372, -8.055466e-09,
 item = ExtResource("26_htxhm")
 
 [node name="FragmentoRetrato5" parent="Fragmentos" unique_id=88471564 instance=ExtResource("25_lswn8")]
-transform = Transform3D(0.2589495, -0.15147656, 6.6212507e-09, 0, -1.3113415e-08, -0.29999998, 0.15147656, 0.2589495, -1.1319041e-08, 0.41952097, 0.010190606, -11.658074)
+transform = Transform3D(0.2589495, -0.15147656, 6.6212507e-09, 0, -1.3113415e-08, -0.29999998, 0.15147656, 0.2589495, -1.1319041e-08, 0.57454973, 0.010190606, -11.748576)
 item = ExtResource("27_jq2sk")
 
 [node name="FragmentoRetrato6" parent="Fragmentos" unique_id=1984145932 instance=ExtResource("25_lswn8")]

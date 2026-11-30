@@ -45,9 +45,7 @@ func _on_presencia_aviso() -> void:
 
 
 func _on_presencia_alcanzado() -> void:
-	global_position = _punto_reinicio
-	velocity = Vector3.ZERO
-	luz.reiniciar()
+	get_tree().change_scene_to_file("res://ui/game_over/game_over.tscn")
 
 
 func _unhandled_input(event: InputEvent) -> void:

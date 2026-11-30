@@ -64,7 +64,7 @@ func _on_linterna_cambio(encendida: bool) -> void:
 
 
 func activar() -> void:
-	if activa or _jugador == null:
+	if activa or _jugador == null or not is_inside_tree():
 		return
 	activa = true
 	_aviso_emitido = false
@@ -111,6 +111,7 @@ func _process(delta: float) -> void:
 
 	if distancia <= distancia_atrapa:
 		desactivar()
+		
 		alcanzado.emit()
 		if _luz and not _luz.encendida:
 			activar.call_deferred()

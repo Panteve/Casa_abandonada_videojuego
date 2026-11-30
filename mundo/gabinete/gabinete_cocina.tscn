@@ -2,12 +2,19 @@
 
 [ext_resource type="Script" uid="uid://8k1oo777xje7" path="res://mundo/gabinete/gabinete.gd" id="1_5ma7m"]
 [ext_resource type="PackedScene" uid="uid://y36kdd8s32lo" path="res://assets/objetos/gabinet/gabinet.glb" id="1_ho4eu"]
+[ext_resource type="Script" uid="uid://cqj1dimanaptf" path="res://mundo/gabinete/PuertaGabinete.gd" id="3_50lf7"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5ma7m"]
 points = PackedVector3Array(0.81, -1.05, 5.186389, -0.8899999, -1.05, 5.186389, 0.81, -1.05, 2.591389, -0.8899999, -1.05, 2.591389)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ma7m"]
+size = Vector3(0.03831482, 1.0595093, 0.59158707)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_50lf7"]
+size = Vector3(0.03831482, 1.0468445, 0.5947437)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_ostoq"]
-size = Vector3(0.57858276, 1.033081, 0.6292114)
+size = Vector3(0.03831482, 1.0595093, 0.5698929)
 
 [node name="Gabinete_cocina" type="AnimatableBody3D" unique_id=1710437413]
 collision_layer = 4
@@ -17,13 +24,23 @@ script = ExtResource("1_5ma7m")
 [node name="Sketchfab_Scene" parent="." unique_id=689695039 instance=ExtResource("1_ho4eu")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/46f19b9e01c6450699090288b8f57565_fbx/RootNode/Gabinet_Door/Gabinet_Door_Window_0" parent_id_path=PackedInt32Array(689695039, 2059743222) index="0" unique_id=1011430141]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/46f19b9e01c6450699090288b8f57565_fbx/RootNode/Gabinet_Door/Gabinet_Door_Window_0" parent_id_path=PackedInt32Array(689695039, 2059743222) index="0" unique_id=1011430141 node_paths=PackedStringArray("gabinete")]
+script = ExtResource("3_50lf7")
+gabinete = NodePath("../../../../../../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/46f19b9e01c6450699090288b8f57565_fbx/RootNode/Gabinet_Door/Gabinet_Door_Window_0/StaticBody3D" unique_id=1170070273]
 shape = SubResource("ConvexPolygonShape3D_5ma7m")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1499070974]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003768921, 1.0466849, 0.015045166)
+[node name="Izquierda" type="CollisionShape3D" parent="." unique_id=1499070974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2739029, 1.059899, -0.009977341)
+shape = SubResource("BoxShape3D_5ma7m")
+
+[node name="Derecha" type="CollisionShape3D" parent="." unique_id=472749413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28194374, 1.0662314, -0.0005865097)
+shape = SubResource("BoxShape3D_50lf7")
+
+[node name="Fondo" type="CollisionShape3D" parent="." unique_id=640419537]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.0021311343, 1.0598991, -0.2868285)
 shape = SubResource("BoxShape3D_ostoq")
 
 [editable path="Sketchfab_Scene"]

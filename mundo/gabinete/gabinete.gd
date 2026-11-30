@@ -21,7 +21,7 @@ func puede_abrir_con(item: Item) -> bool:
 	return item != null and item.tipo == tipo_herramienta
 
 
-func usar(interactor: Interactor) -> void:
+func intentar_abrir(interactor: Interactor) -> void:
 	if abierto or _abriendo:
 		return
 

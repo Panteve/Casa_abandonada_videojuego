@@ -2,7 +2,7 @@ class_name LectorNotas
 extends Node
 
 const NotaUIScene := preload("res://objetos/nota/nota_ui.tscn")
-
+@onready var mira:CanvasLayer = $"../Mira"
 var _ui: CanvasLayer
 
 var abierta: bool:
@@ -16,5 +16,6 @@ func _ready() -> void:
 
 
 func abrir(nombre: String, texto: String) -> void:
+	mira.visible = false
 	if _ui:
 		_ui.abrir_nota(nombre, texto)

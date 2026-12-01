@@ -32,6 +32,8 @@
 [ext_resource type="Resource" uid="uid://d1eqjujylgeky" path="res://objetos/nota_corredor/nota_corredor.tres" id="30_kq58d"]
 [ext_resource type="PackedScene" uid="uid://dohl4i8p44pyi" path="res://mundo/candado/pista_numero.tscn" id="32_htxhm"]
 [ext_resource type="PackedScene" uid="uid://47iuxtq2s4js" path="res://mundo/sotano/Sotano.tscn" id="33_jq2sk"]
+[ext_resource type="Script" uid="uid://bgrhd0j0fsnpn" path="res://mundo/sotano/visible2.gd" id="34_4k2k6"]
+[ext_resource type="PackedScene" uid="uid://bjqauh7tpmac4" path="res://mundo/cofre/cofre.tscn" id="35_0rl1p"]
 [ext_resource type="PackedScene" path="res://mundo/candado/candado.tscn" id="90_candado"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_uxa2c"]
@@ -227,3 +229,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8105879, 0.62672895, -5.744
 
 [node name="Sotano2" parent="." unique_id=286633164 instance=ExtResource("33_jq2sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.28, -7.319, 5.3)
+script = ExtResource("34_4k2k6")
+
+[node name="Cofre" parent="." unique_id=1038213192 instance=ExtResource("35_0rl1p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.248426, -6.911726, 1.8059322)

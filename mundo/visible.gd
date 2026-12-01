@@ -19,8 +19,8 @@ extends Node3D
 @onready var door5: MeshInstance3D = $Abandoned_Apartment_Floor_01/ARCH_Door_Basement
 @onready var forniture: MeshInstance3D = $Abandoned_Apartment_Floor_01/FURN_Corridor_CoatHooks
 @onready var mesh: MeshInstance3D = $Abandoned_Apartment_Floor_01/ARCH_Shaft_Dark
-@onready var puerta_sotano: MeshInstance3D = $Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163/Object_221
-@onready var marco: MeshInstance3D = $Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163/Object_223
+
+
 func _ready():
 	lbl1.visible = false
 	lbl2.visible = false
@@ -40,5 +40,3 @@ func _ready():
 	door5.visible = false
 	forniture.visible = false
 	mesh.visible = false
-	puerta_sotano.visible = false
-	marco.visible = false

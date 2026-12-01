@@ -697,12 +697,12 @@ visible = false
 
 [node name="ARCH_Door_Basement" parent="Abandoned_Apartment_Floor_01" index="39" unique_id=829565171]
 transform = Transform3D(-0.99999714, 0, 0.002367049, 0, 1, 0, -0.002367049, 0, -0.99999714, 16.46, -2.8, -1.1332661)
-visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Abandoned_Apartment_Floor_01/ARCH_Door_Basement" index="0" unique_id=1584968381]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Abandoned_Apartment_Floor_01/ARCH_Door_Basement/StaticBody3D" unique_id=2093953203]
 shape = SubResource("ConcavePolygonShape3D_gygy8")
+disabled = true
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Abandoned_Apartment_Floor_01/ARCH_Frame_Entrance" parent_id_path=PackedInt32Array(1975250841, 900075499) index="0" unique_id=399412824]
 
@@ -743,6 +743,7 @@ shape = SubResource("ConcavePolygonShape3D_w4lua")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Abandoned_Apartment_Floor_01/ARCH_Frame_Basement/StaticBody3D" unique_id=914305797]
 shape = SubResource("ConcavePolygonShape3D_ohmsy")
+disabled = true
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Abandoned_Apartment_Floor_01/ARCH_Frame_LivingKitchen" parent_id_path=PackedInt32Array(1975250841, 2110087182) index="0" unique_id=1309778231]
 

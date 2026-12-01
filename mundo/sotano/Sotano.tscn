@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://byy7tc2057tsq"]
+
+[ext_resource type="PackedScene" uid="uid://cqfq4pcawridc" path="res://assets/escenarios/sotano/basement.glb" id="1_h6phl"]
+
+[node name="Sotano" type="Node3D" unique_id=2083512658]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1268941656 instance=ExtResource("1_h6phl")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[editable path="Sketchfab_Scene"]

@@ -17,10 +17,12 @@ shape = SubResource("BoxShape3D_ajtct")
 
 [node name="Sketchfab_Scene" parent="." unique_id=573660645 instance=ExtResource("1_krmi2")]
 
-[node name="Object_2" parent="Sketchfab_Scene/Sketchfab_model/ef143a20c7b24060971ea0d572fcbfca_obj_cleaner_materialmerger_gles" parent_id_path=PackedInt32Array(573660645, 755481276) index="0" unique_id=1663872828]
+[node name="Object_2" parent="Sketchfab_Scene/Sketchfab_model/ef143a20c7b24060971ea0d572fcbfca_obj_cleaner_materialmerger_gles" parent_id_path=PackedInt32Array(573660645, 1806266529) index="0" unique_id=1700197335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.854689, -32.81685, -30.468435)
 
 [node name="Destello" type="Node3D" parent="." unique_id=1240222028]
 script = ExtResource("2_destello")
+distancia_maxima = 7.0
+intensidad_maxima = 2.0
 
 [editable path="Sketchfab_Scene"]

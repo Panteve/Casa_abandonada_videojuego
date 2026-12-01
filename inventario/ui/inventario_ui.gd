@@ -4,7 +4,16 @@ extends CanvasLayer
 @export var estilo_normal: StyleBox        # borde de la casilla normal
 @export var estilo_seleccionado: StyleBox  # borde de la casilla seleccionada
 
+@export_group("Animaciones")
+## Temblor cuando el inventario está lleno.
+@export var temblor_fuerza: float = 4.0
+@export var temblor_duracion: float = 0.25
+@export var color_lleno: Color = Color(1.0, 0.8, 0.8)
+
+@onready var fila: Control = $Control/Fila
 @onready var casillas: Array[Node] = $Control/Fila.get_children()
+
+var _tween_temblor: Tween
 
 var inventario: Inventario
 
@@ -12,6 +21,7 @@ var inventario: Inventario
 func _ready() -> void:
 	inventario = get_parent().get_node("Inventario")   # hermano del jugador
 	inventario.cambio_slots.connect(_actualizar)
+	inventario.lleno.connect(_temblar)
 	inventario.cambio_seleccion.connect(func(_i: int) -> void: _actualizar())
 	_actualizar()
 
@@ -59,3 +69,19 @@ func _icono_de(item: Object) -> Texture2D:
 	# Si no, se lee la propiedad "icono" sin depender del tipo.
 	var textura = item.get("icono")
 	return textura if textura is Texture2D else null
+
+
+func _temblar() -> void:
+	if _tween_temblor and _tween_temblor.is_running():
+		return
+	var base_x := fila.position.x
+	var pasos := 4
+	var t := temblor_duracion / pasos
+	_tween_temblor = create_tween()
+	fila.modulate = color_lleno
+	for i in pasos:
+		var fuerza := temblor_fuerza * (1.0 - float(i) / pasos)  
+		var lado := 1.0 if i % 2 == 0 else -1.0
+		_tween_temblor.tween_property(fila, "position:x", base_x + fuerza * lado, t)
+	_tween_temblor.tween_property(fila, "position:x", base_x, t)
+	_tween_temblor.parallel().tween_property(fila, "modulate", Color.WHITE, temblor_duracion)

@@ -3,6 +3,7 @@ extends Node
 
 signal cambio_slots
 signal cambio_seleccion(indice: int)
+signal lleno
 
 const TAMANO := 3
 
@@ -20,6 +21,7 @@ func agregar(item: Item) -> bool:
 			slots[i] = item
 			cambio_slots.emit()
 			return true
+	lleno.emit()
 	return false
 
 

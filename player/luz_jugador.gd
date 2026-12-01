@@ -28,9 +28,12 @@ var energia_base := 1.0
 @export var parpadear := true
 @export var pausa_min := 1.5
 @export var pausa_max := 5.0
+## Cuántos parpadeos da al agotarse la pila antes de apagarse.
+@export_range(1, 10) var cortes_al_morir := 5
 
 var _parpadeo := 1.0
 var _proximo_parpadeo := 0.0
+var _muriendo := false
 var encendida := false             # estado real de la linterna (visible es solo el efecto)
 
 func _ready() -> void:
@@ -48,8 +51,8 @@ func _process(delta: float) -> void:
 	if not encendida:
 		return                      # apagada: no gasta batería
 	bateria = maxf(0.0, bateria - delta)
-	if bateria <= 0.0:
-		apagar()                    # se acabo la batería
+	if bateria <= 0.0 and not _muriendo:
+		_morir()                    # se acabó la batería: parpadea y luego se apaga
 	_factor_cerca = lerpf(_factor_cerca, _medir_cercania(), clampf(delta * 10.0, 0.0, 1.0))
 	_actualizar_parpadeo(delta)
 	_actualizar()
@@ -57,6 +60,8 @@ func _process(delta: float) -> void:
 
 ## Con poca batería, cada tantos segundos la luz se corta un instante (a veces dos veces seguidas).
 func _actualizar_parpadeo(delta: float) -> void:
+	if _muriendo:
+		return                      # durante la muerte de la pila manda _morir()
 	if not parpadear or bateria / duracion >= umbral_baja:
 		_parpadeo = 1.0
 		return
@@ -71,6 +76,25 @@ func _actualizar_parpadeo(delta: float) -> void:
 		tween.tween_interval(randf_range(0.04, 0.12))
 		tween.tween_callback(func() -> void: _parpadeo = 1.0)
 		tween.tween_interval(randf_range(0.05, 0.15))
+
+
+## La pila se agotó: la luz da varios parpadeos, cada vez con cortes más largos, y se apaga.
+## Mientras tanto la linterna sigue contando como encendida (la presencia aún no aparece).
+func _morir() -> void:
+	_muriendo = true
+	var tween := create_tween()
+	for i in cortes_al_morir:
+		var avance := float(i + 1) / cortes_al_morir     # 0 → 1 a lo largo de la secuencia
+		tween.tween_callback(func() -> void: _parpadeo = 0.05)
+		tween.tween_interval(lerpf(0.06, 0.35, avance))   # apagones cada vez más largos
+		tween.tween_callback(func() -> void: _parpadeo = lerpf(0.9, 0.3, avance))
+		tween.tween_interval(lerpf(0.18, 0.05, avance))   # y destellos cada vez más cortos y débiles
+	tween.tween_callback(func() -> void:
+		_muriendo = false
+		_parpadeo = 1.0
+		if bateria <= 0.0:          # si alcanzó a recargar en medio, no se apaga
+			apagar()
+	)
 
 
 ## Patrón típico de linterna: centro intenso, un anillo más débil alrededor y borde que se desvanece.

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b16xau6b8367m" path="res://inventario/recogible.gd" id="1_vo3pk"]
 [ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://inventario/item.gd" id="2_p7x4j"]
 [ext_resource type="Script" uid="uid://k3f1cmcexkun" path="res://objetos/fragmento/PiezaRetrato.gd" id="2_pm0eo"]
+[ext_resource type="Script" path="res://objetos/nota/destello.gd" id="3_destello"]
 
 [sub_resource type="Resource" id="Resource_p7x4j"]
 script = ExtResource("2_p7x4j")
@@ -27,4 +28,11 @@ script = ExtResource("2_pm0eo")
 shape = SubResource("BoxShape3D_hchaj")
 
 [node name="Destello" type="Node3D" parent="." unique_id=2012381621]
-visible = false
+script = ExtResource("3_destello")
+intensidad_maxima = 0.6
+intensidad_minima = 0.1
+periodo = 2.0
+distancia_maxima = 5.0
+con_linterna = 0.3
+reflejo_luz = 1.0
+contorno = false

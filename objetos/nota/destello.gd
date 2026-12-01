@@ -39,20 +39,15 @@ func _preparar_materiales() -> void:
 	for malla: MeshInstance3D in padre.find_children("*", "MeshInstance3D", true, false):
 		if malla.mesh == null:
 			continue
-		for i in malla.mesh.get_surface_count():
-			var base := malla.get_active_material(i) as BaseMaterial3D
-			if base == null:
-				continue
-			var m := base.duplicate() as BaseMaterial3D
-			m.emission_enabled = true
-			m.emission = color
-			m.emission_texture = base.albedo_texture
-			m.emission_energy_multiplier = 0.0
-			m.roughness = 1.0                       # mate: que la linterna no saque reflejo blanco
-			m.metallic_specular = 0.1
-			m.albedo_color = Color(m.albedo_color * reflejo_luz, m.albedo_color.a)
-			malla.set_surface_override_material(i, m)
-			_materiales.append(m)
+		# Si la malla usa material_override (como los fragmentos del retrato), ese es el que se ve.
+		if malla.material_override is BaseMaterial3D:
+			malla.material_override = _preparar(malla.material_override)
+		else:
+			for i in malla.mesh.get_surface_count():
+				var base := malla.get_active_material(i) as BaseMaterial3D
+				if base == null:
+					continue
+				malla.set_surface_override_material(i, _preparar(base))
 		if contorno:
 			malla.material_overlay = _crear_contorno()
 		if _malla == null:
@@ -61,6 +56,19 @@ func _preparar_materiales() -> void:
 	_luz = get_tree().get_first_node_in_group("linterna") as LuzJugador
 	if _luz:
 		_jugador = _luz.owner as Node3D
+
+
+func _preparar(base: BaseMaterial3D) -> BaseMaterial3D:
+	var m := base.duplicate() as BaseMaterial3D
+	m.emission_enabled = true
+	m.emission = color
+	m.emission_texture = base.albedo_texture
+	m.emission_energy_multiplier = 0.0
+	m.roughness = 1.0                       # mate: que la linterna no saque reflejo blanco
+	m.metallic_specular = 0.1
+	m.albedo_color = Color(m.albedo_color * reflejo_luz, m.albedo_color.a)
+	_materiales.append(m)
+	return m
 
 
 func _process(delta: float) -> void:

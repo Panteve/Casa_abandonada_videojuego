@@ -1,10 +1,16 @@
-[gd_scene format=3 uid="uid://byy7tc2057tsq"]
+[gd_scene format=3 uid="uid://47iuxtq2s4js"]
 
-[ext_resource type="PackedScene" uid="uid://cqfq4pcawridc" path="res://assets/escenarios/sotano/basement.glb" id="1_h6phl"]
+[ext_resource type="PackedScene" uid="uid://cqfq4pcawridc" path="res://assets/escenarios/sotano/basement.glb" id="1_li6ip"]
 
-[node name="Sotano" type="Node3D" unique_id=2083512658]
+[node name="Sotano2" type="Node3D" unique_id=286633164]
 
-[node name="Sketchfab_Scene" parent="." unique_id=1268941656 instance=ExtResource("1_h6phl")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+[node name="Sketchfab_Scene" parent="." unique_id=1268941656 instance=ExtResource("1_li6ip")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)
+
+[node name="Object_221" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163" parent_id_path=PackedInt32Array(1268941656, 1050617379) index="2" unique_id=949930481]
+visible = false
+
+[node name="Object_223" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163" parent_id_path=PackedInt32Array(1268941656, 1050617379) index="4" unique_id=167635104]
+visible = false
 
 [editable path="Sketchfab_Scene"]

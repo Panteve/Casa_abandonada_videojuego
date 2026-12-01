@@ -31,6 +31,7 @@
 [ext_resource type="Resource" uid="uid://dgyghr1j7qk7e" path="res://objetos/fragmento/fragmento5.tres" id="28_4k2k6"]
 [ext_resource type="Resource" uid="uid://d1eqjujylgeky" path="res://objetos/nota_corredor/nota_corredor.tres" id="30_kq58d"]
 [ext_resource type="PackedScene" uid="uid://dohl4i8p44pyi" path="res://mundo/candado/pista_numero.tscn" id="32_htxhm"]
+[ext_resource type="PackedScene" uid="uid://47iuxtq2s4js" path="res://mundo/sotano/Sotano.tscn" id="33_jq2sk"]
 [ext_resource type="PackedScene" path="res://mundo/candado/candado.tscn" id="90_candado"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_uxa2c"]
@@ -223,3 +224,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.831167, 0.871863, -8.380734
 
 [node name="Bateria3" parent="." unique_id=1491750565 instance=ExtResource("21_getpj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8105879, 0.62672895, -5.744029)
+
+[node name="Sotano2" parent="." unique_id=286633164 instance=ExtResource("33_jq2sk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.28, -7.319, 5.3)

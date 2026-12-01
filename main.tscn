@@ -72,7 +72,7 @@ emission = Color(0, 0.7921569, 0, 1)
 [node name="Main" type="Node3D" unique_id=1245151571]
 
 [node name="CharacterBody3D" parent="." unique_id=1546771484 instance=ExtResource("1_pjrb6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.710803, 1.242061, -2.3475676)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.710803, 0.7845979, -2.3475676)
 
 [node name="Escenario" parent="." unique_id=373970047 instance=ExtResource("2_wbnyf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0025644302, 0, 1.7881393e-05)
@@ -173,6 +173,27 @@ numero = "III"
 [node name="Nota sala" parent="Sala" unique_id=546005525 instance=ExtResource("4_cmtxc")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 2.0499232, 0.69343233, -2.196663)
 item = ExtResource("18_074og")
+
+[node name="Luz_Sala_1" type="SpotLight3D" parent="Sala" unique_id=327679667]
+transform = Transform3D(1, 0, 0, 0, 0.98334783, 0.18173413, 0, -0.18173413, 0.98334783, 6.1806493, 1.6612676, 0.12348342)
+light_color = Color(0.56078434, 0.6431373, 0.78431374, 1)
+light_energy = 2.0
+light_specular = 0.0
+spot_range = 5.743249
+
+[node name="Luz_Sala_2" type="SpotLight3D" parent="Sala" unique_id=1331503246]
+transform = Transform3D(1, 0, 0, 0, 0.97183657, 0.23565608, 0, -0.23565608, 0.97183657, 2.1440573, 1.6612676, 0.12348342)
+light_color = Color(0.56078434, 0.6431373, 0.78431374, 1)
+light_energy = 2.0
+light_specular = 0.0
+spot_range = 5.743249
+
+[node name="Luz_Sala_3" type="SpotLight3D" parent="Sala" unique_id=1997404638]
+transform = Transform3D(0.9837611, 0.04229627, -0.17442816, 0, 0.97183657, 0.2356561, 0.17948303, -0.23182932, 0.9560549, -0.427243, 1.6612676, -2.2683809)
+light_color = Color(0.56078434, 0.6431373, 0.78431374, 1)
+light_energy = 2.0
+light_specular = 0.0
+spot_range = 5.743249
 
 [node name="Corredor" type="Node3D" parent="." unique_id=564122292]
 

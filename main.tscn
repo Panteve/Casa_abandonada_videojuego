@@ -72,7 +72,7 @@ emission = Color(0, 0.7921569, 0, 1)
 [node name="Main" type="Node3D" unique_id=1245151571]
 
 [node name="CharacterBody3D" parent="." unique_id=1546771484 instance=ExtResource("1_pjrb6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.710803, 0.7845979, -2.3475676)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.486912, 0.7845979, -2.3475676)
 
 [node name="Escenario" parent="." unique_id=373970047 instance=ExtResource("2_wbnyf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0025644302, 0, 1.7881393e-05)
@@ -103,13 +103,13 @@ transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 11.916509, 0.6811012
 item = ExtResource("5_tv7ag")
 
 [node name="Puerta_cocina" parent="Cocina" unique_id=1330479414 instance=ExtResource("7_o80qs")]
-objetivo_al_abrir = "La siguiente llave tiene que estar en esta sala."
 transform = Transform3D(-5.6824803e-08, 0, 1, 0, 1, 0, -1.3, 0, -4.371139e-08, 8.997643, 0.0056728125, -3.5509367)
 llave_requerida = ExtResource("9_llave")
+objetivo_al_abrir = "La siguiente llave tiene que estar en esta sala."
 
 [node name="Puerta_cocina_no" parent="Cocina" unique_id=1761547313 instance=ExtResource("7_o80qs")]
-pensamiento_cerrada = "No cede. Por aquí no voy a salir."
 transform = Transform3D(1.05, 0, 0, 0, 1, 0, 0, 0, 1, 10.422133, 0, -6.009829)
+pensamiento_cerrada = "No cede. Por aquí no voy a salir."
 
 [node name="PistaNumero" parent="Cocina" unique_id=1909164668 instance=ExtResource("32_htxhm")]
 transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 13.835803, 0.8859117, -5.6085563)
@@ -137,9 +137,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.119179, 1.2891825, -5.925)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1234615, 4.412752e-06, -5.6688333)
 
 [node name="Puerta_comedor" parent="Sala" unique_id=111857257 instance=ExtResource("7_o80qs")]
-objetivo_al_abrir = "Tengo que abrir la puerta del fondo del pasillo."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6242633, 0.046892285, -5.994891)
 llave_requerida = ExtResource("14_82xsv")
+objetivo_al_abrir = "Tengo que abrir la puerta del fondo del pasillo."
 
 [node name="Simbolo_ojo" type="MeshInstance3D" parent="Sala" unique_id=1717636221 groups=["simbolos"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8195047, 2.241693, -5.93599)
@@ -201,10 +201,10 @@ spot_range = 5.743249
 [node name="Corredor" type="Node3D" parent="." unique_id=564122292]
 
 [node name="Puerta_Pasillo" parent="Corredor" unique_id=316208557 node_paths=PackedStringArray("cuadro_que_abre") instance=ExtResource("7_o80qs")]
-pensamiento_cerrada = "¿No tiene cerradura? Algo más la mantiene cerrada."
-objetivo_al_abrir = "Tengo que ver qué hay más allá del pasillo."
 transform = Transform3D(-4.8082526e-08, 0, -0.99999994, 0, 1, 0, 1.1, 0, -4.3711385e-08, 13.995482, 0.025653094, -6.5402126)
 cuadro_que_abre = NodePath("../Cuadro")
+pensamiento_cerrada = "¿No tiene cerradura? Algo más la mantiene cerrada."
+objetivo_al_abrir = "Tengo que ver qué hay más allá del pasillo."
 
 [node name="Cuadro" parent="Corredor" unique_id=583460216 instance=ExtResource("22_d13ii")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4723243, 1.0576084, -7.8538504)
@@ -241,21 +241,18 @@ item = ExtResource("28_4k2k6")
 
 [node name="Sotano" type="Node3D" parent="." unique_id=2085597639]
 
+[node name="Cofre" parent="Sotano" unique_id=1038213192 instance=ExtResource("35_0rl1p")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.327396, -6.911726, 1.0679816)
+
 [node name="Candado" parent="Sotano" unique_id=1763943298 instance=ExtResource("90_candado")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.9, 1.1, -6.5)
+
+[node name="Escenario" parent="Sotano" unique_id=286633164 instance=ExtResource("33_jq2sk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.28, -7.319, 5.3)
+script = ExtResource("34_4k2k6")
 
 [node name="Bateria" parent="." unique_id=781901850 instance=ExtResource("21_getpj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.865297, 0.6466806, -9.212345)
 
 [node name="Bateria2" parent="." unique_id=1845631645 instance=ExtResource("21_getpj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.831167, 0.871863, -8.380734)
-
-[node name="Bateria3" parent="." unique_id=1491750565 instance=ExtResource("21_getpj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8105879, 0.62672895, -5.744029)
-
-[node name="Sotano2" parent="." unique_id=286633164 instance=ExtResource("33_jq2sk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.28, -7.319, 5.3)
-script = ExtResource("34_4k2k6")
-
-[node name="Cofre" parent="." unique_id=1038213192 instance=ExtResource("35_0rl1p")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.327396, -6.911726, 1.0679816)

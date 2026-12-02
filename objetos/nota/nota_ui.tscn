@@ -38,13 +38,14 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_tfnf5")
 
 [node name="Titulo" type="Label" parent="Control/papel/Panel" unique_id=313871528]
 layout_mode = 0
-offset_left = 118.025795
+offset_left = -16.094078
 offset_top = 39.267017
-offset_right = 1634.8197
-offset_bottom = 301.04715
+offset_right = 1770.3866
+offset_bottom = 292.32117
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 150
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Contenido" type="RichTextLabel" parent="Control/papel/Panel" unique_id=591339606]
 layout_mode = 0
@@ -54,3 +55,4 @@ offset_right = 1625.5366
 offset_bottom = 1910.9949
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 100
+vertical_alignment = 1

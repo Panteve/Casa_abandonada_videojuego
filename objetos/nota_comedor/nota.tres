@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_m48xr")
-nombre = "La luz revela más de lo que oculta"
+nombre = "La luz recuerda"
 icono = ExtResource("1_lkqjq")
 tipo = "nota"
 contenido = "Lo que buscas no se deja ver con luz.

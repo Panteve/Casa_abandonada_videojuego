@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_wyl47")
-nombre = "Nota de la cocina"
+nombre = "Lo que guarda la casa"
 icono = ExtResource("1_tfnf5")
 tipo = "nota"
 contenido = "Lo que guardo no cede con las manos.

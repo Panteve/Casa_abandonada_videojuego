@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_1hnfr")
-nombre = "Nota del pasillo"
+nombre = "Un recuerdo incompleto"
 icono = ExtResource("1_krtg1")
 tipo = "nota"
 contenido = "Pinté este retrato el último invierno que estuvimos todos en casa.

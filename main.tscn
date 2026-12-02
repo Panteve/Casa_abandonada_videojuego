@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://bgrhd0j0fsnpn" path="res://mundo/sotano/visible2.gd" id="34_4k2k6"]
 [ext_resource type="PackedScene" uid="uid://bjqauh7tpmac4" path="res://mundo/cofre/cofre.tscn" id="35_0rl1p"]
 [ext_resource type="Texture2D" uid="uid://c7lsj72ftscde" path="res://assets/escenarios/free-abandoned-apartment/source/Abandoned_Apartment_Floor_01_D_Scratches_Door.png" id="39_come4"]
+[ext_resource type="Resource" uid="uid://b0hepbttj4duh" path="res://objetos/nota_stairs_hall/nota_stairs_hall.tres" id="40_h8e4i"]
 [ext_resource type="PackedScene" path="res://mundo/candado/candado.tscn" id="90_candado"]
 [ext_resource type="Resource" path="res://objetos/llave_maestra/llave_maestra.tres" id="91_maestra"]
 [ext_resource type="Resource" uid="uid://d30kqofs3n6tl" path="res://objetos/nota_sotano/nota_sotano.tres" id="92_nota_sotano"]
@@ -327,3 +328,7 @@ angulo_apertura = 110.0
 [node name="DECAL_Door_Scratch_Main" type="MeshInstance3D" parent="Puerta" unique_id=1396608053]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.46929407, 1.25, -0.03376645)
 mesh = SubResource("ArrayMesh_h8e4i")
+
+[node name="Papel" parent="." unique_id=1442068169 instance=ExtResource("4_cmtxc")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 15.495363, 0.5, -13.114063)
+item = ExtResource("40_h8e4i")

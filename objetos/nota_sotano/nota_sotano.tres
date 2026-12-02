@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_item")
-nombre = "Nota del sótano"
+nombre = "Yo me quedo"
 icono = ExtResource("1_icono")
 tipo = "nota"
 contenido = "Si llegaste hasta aquí, abriste todas mis puertas.

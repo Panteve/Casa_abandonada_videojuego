@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b0hepbttj4duh"]
+
+[ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://inventario/item.gd" id="1_ae6bh"]
+
+[resource]
+script = ExtResource("1_ae6bh")
+nombre = "Nunca olvides!"
+contenido = "Hay respuestas que ya encontraste, aunque quizás no recuerdes haberlas visto.
+
+Cada puerta, cada secreto y cada cosa que creíste dejar atrás tiene un propósito.
+
+La casa no olvida lo que haces... y pronto te pedirá recordarlo.
+
+No cometas el mismo error que yo.
+
+— Abuela Inés"

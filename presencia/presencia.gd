@@ -20,10 +20,25 @@ signal alcanzado
 @export_range(0.5, 15.0, 0.5, "suffix:m") var distancia_aviso: float = 3.0
 @export_range(0.2, 3.0, 0.1, "suffix:m") var distancia_atrapa: float = 1.0
 
+@export_group("Persecución final")
+## Si el jugador cruza la puerta del sótano llevando este objeto, la presencia deja de temerle
+## a la luz y lo persigue hasta la salida (lo dispara la zona UmbralPersecucion de main.tscn).
+@export var objeto_persecucion: Item = preload("res://objetos/llave_maestra/llave_maestra.tres")
+## Segundos entre cruzar la puerta del sótano y que aparezca.
+@export var retraso_persecucion: float = 0.5
+@export_range(1.0, 30.0, 0.5, "suffix:m") var distancia_persecucion: float = 7.0
+## Velocidad fija durante la persecución. Menor que la del jugador (2.5): si camina derecho
+## a la salida se salva; si se detiene o se desvía, lo alcanza.
+@export_range(0.5, 5.0, 0.05, "suffix:m/s") var velocidad_persecucion: float = 2.0
+@export var pensamiento_persecucion := "¿Qué fue eso…? ¡Tengo que salir ya!"
+@export var objetivo_persecucion := "Tengo que llegar a la puerta principal. Sin detenerme."
+
 @export_group("Efecto")
 @export var saturacion_minima: float = 0.0
 
 var activa := false
+## En la persecución final la luz ya no la detiene.
+var persiguiendo := false
 var cercania := 0.0
 
 var _jugador: CharacterBody3D
@@ -57,6 +72,8 @@ func _preparar() -> void:
 
 
 func _on_linterna_cambio(encendida: bool) -> void:
+	if persiguiendo:
+		return    # ya no le importa la luz
 	if encendida:
 		desactivar()
 	else:
@@ -72,7 +89,7 @@ func activar() -> void:
 		# Aparece a la espalda del jugador (+Z local es "atrás").
 		var atras := _jugador.global_transform.basis.z
 		atras.y = 0.0
-		atras = atras.normalized() * distancia_aparicion
+		atras = atras.normalized() * (distancia_persecucion if persiguiendo else distancia_aparicion)
 		_fantasma.global_position = _jugador.global_position + atras + Vector3.UP * desfase_altura
 		_mirar_hacia(_jugador.global_position)
 		_mostrar_fantasma()
@@ -98,7 +115,9 @@ func _process(delta: float) -> void:
 
 	var v := velocidad
 	var vel_jugador := Vector2(_jugador.velocity.x, _jugador.velocity.z).length()
-	if vel_jugador > 0.5:
+	if persiguiendo:
+		v = velocidad_persecucion
+	elif vel_jugador > 0.5:
 		v = maxf(velocidad * multiplicador_moviendose, vel_jugador * ventaja_sobre_jugador)
 	if distancia > 0.001:
 		_fantasma.global_position += hacia / distancia * minf(v * delta, distancia)
@@ -113,10 +132,32 @@ func _process(delta: float) -> void:
 		desactivar()
 		
 		alcanzado.emit()
-		if _luz and not _luz.encendida:
+		if not persiguiendo and _luz and not _luz.encendida:
 			activar.call_deferred()
 		return
 	_aplicar_efectos(distancia)
+
+
+# --- Persecución final ---
+
+## La presencia aparece detrás del jugador y lo sigue sin importar la linterna.
+func iniciar_persecucion() -> void:
+	if persiguiendo:
+		return
+	persiguiendo = true
+	desactivar()    # si estaba activa por la oscuridad, empieza de nuevo desde atrás
+	await get_tree().create_timer(retraso_persecucion, false).timeout
+	if not is_inside_tree():
+		return
+	Pensamientos.decir(pensamiento_persecucion)
+	Pensamientos.fijar_objetivo(objetivo_persecucion)
+	activar()
+
+
+## Para cuando el jugador escapa por la puerta principal.
+func terminar_persecucion() -> void:
+	persiguiendo = false
+	desactivar()
 
 
 # --- Fantasma (modelo) ---
@@ -173,7 +214,8 @@ func _preparar_materiales() -> void:
 			malla.set_surface_override_material(i, m)
 
 func _aplicar_efectos(distancia: float) -> void:
-	cercania = clampf(1.0 - distancia / distancia_aparicion, 0.0, 1.0)
+	var lejos := distancia_persecucion if persiguiendo else distancia_aparicion
+	cercania = clampf(1.0 - distancia / lejos, 0.0, 1.0)
 	if _env == null:
 		return
 	_env.adjustment_saturation = lerpf(_saturacion_base, saturacion_minima, cercania)

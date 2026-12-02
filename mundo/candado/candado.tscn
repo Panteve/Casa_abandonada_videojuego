@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" path="res://mundo/candado/candado.gd" id="1_candado"]
 [ext_resource type="PackedScene" path="res://mundo/candado/rueda_candado.tscn" id="2_rueda"]
-[ext_resource type="PackedScene" uid="uid://cktw76ssdhlfc" path="res://objetos/llave/llave.tscn" id="3_llave"]
-[ext_resource type="Resource" path="res://objetos/llave_maestra/llave_maestra.tres" id="4_maestra"]
 
 [sub_resource type="StandardMaterial3D" id="Material_cuerpo"]
 albedo_color = Color(0.23, 0.2, 0.17, 1)
@@ -19,9 +17,8 @@ material = SubResource("Material_cuerpo")
 inner_radius = 0.1
 outer_radius = 0.125
 
-[node name="Candado" type="Node3D" node_paths=PackedStringArray("premio")]
+[node name="Candado" type="Node3D"]
 script = ExtResource("1_candado")
-premio = NodePath("LlaveMaestra")
 
 [node name="Cuerpo" type="MeshInstance3D" parent="."]
 mesh = SubResource("BoxMesh_cuerpo")
@@ -38,7 +35,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
 
 [node name="Rueda3" parent="." instance=ExtResource("2_rueda")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0.04)
-
-[node name="LlaveMaestra" parent="." instance=ExtResource("3_llave")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.15)
-item = ExtResource("4_maestra")

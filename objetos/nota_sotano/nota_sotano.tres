@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d30kqofs3n6tl"]
+
+[ext_resource type="Texture2D" uid="uid://b0pxxcyira54n" path="res://objetos/nota/nota.png" id="1_icono"]
+[ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://inventario/item.gd" id="2_item"]
+
+[resource]
+script = ExtResource("2_item")
+nombre = "Nota del sótano"
+icono = ExtResource("1_icono")
+tipo = "nota"
+contenido = "Si llegaste hasta aquí, abriste todas mis puertas.
+
+Esta es la única llave que la casa no puede cambiar. Úsala en la puerta principal y no mires atrás.
+
+Yo me quedo. Alguien tiene que contenerla.
+
+— Abuela Inés"
+metadata/_custom_type_script = "uid://cp2bgmowlyi31"

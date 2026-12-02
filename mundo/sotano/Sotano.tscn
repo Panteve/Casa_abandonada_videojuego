@@ -59,6 +59,12 @@ points = PackedVector3Array(0.14005494, 21.473806, -23.03043, 0.14005494, 21.480
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d82mx"]
 points = PackedVector3Array(-10.5748205, -0.10200998, 3.1040783, -4.7184515, -0.10200998, 3.1040783, -10.5748205, 0.61240757, 3.1040783, -10.5748205, 0.61240757, 2.2493048, -4.7184515, 0.61240757, 3.1040783, -4.7184515, 0.61240757, 2.2493048, -10.5748205, 9.909636, -8.00446, -10.5748205, 4.902833, -2.8781633, -4.7184515, 9.909636, -8.00446, -4.7184515, 4.902833, -2.8781633, -10.5748205, 9.909636, -8.858063, -10.5748205, 9.194239, -8.00446, -4.7184515, 9.909636, -8.858063, -4.7184515, 9.194239, -8.00446)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_rampa_escalera"]
+size = Vector3(2.300, 0.100, 7.184)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_descanso"]
+size = Vector3(2.300, 0.100, 2.650)
+
 [node name="Sotano2" type="Node3D" unique_id=286633164]
 
 [node name="Sketchfab_Scene" parent="." unique_id=1268941656 instance=ExtResource("1_li6ip")]
@@ -226,5 +232,16 @@ disabled = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/stairs_171/Object_241/StaticBody3D" unique_id=351785068]
 shape = SubResource("ConvexPolygonShape3D_d82mx")
+disabled = true
+
+[node name="RampaEscalera" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RampaEscalera"]
+transform = Transform3D(1, 0, 0, 0, 0.779509, -0.626391, 0, 0.626391, 0.779509, -3.5300, 2.2300, -0.9313)
+shape = SubResource("BoxShape3D_rampa_escalera")
+
+[node name="Descanso" type="CollisionShape3D" parent="RampaEscalera"]
+transform = Transform3D(1, 0, 0, 0, 1.000000, 0.000000, 0, -0.000000, 1.000000, -3.5300, 4.4690, -5.0250)
+shape = SubResource("BoxShape3D_descanso")
 
 [editable path="Sketchfab_Scene"]

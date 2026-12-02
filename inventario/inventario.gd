@@ -4,6 +4,8 @@ extends Node
 signal cambio_slots
 signal cambio_seleccion(indice: int)
 signal lleno
+## Se agregó un objeto (por ejemplo, la llave maestra, que inicia la persecución final).
+signal objeto_agregado(item: Item)
 
 const TAMANO := 3
 
@@ -22,6 +24,7 @@ func agregar(item: Item) -> bool:
 		if slots[i] == null:
 			slots[i] = item
 			cambio_slots.emit()
+			objeto_agregado.emit(item)
 			return true
 	lleno.emit()
 	Pensamientos.decir(pensamiento_lleno)

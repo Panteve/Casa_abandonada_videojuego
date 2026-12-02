@@ -78,7 +78,7 @@ size = Vector3(1.8, 2.4, 0.4)
 [node name="Main" type="Node3D" unique_id=1245151571]
 
 [node name="CharacterBody3D" parent="." unique_id=1546771484 instance=ExtResource("1_pjrb6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.620213, -5.6770453, 1.4493971)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.354127, 0.88320637, -2.09017)
 
 [node name="Escenario" parent="." unique_id=373970047 instance=ExtResource("2_wbnyf")]
 script = ExtResource("1_qtrhv")
@@ -139,8 +139,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.948606, 0.57912993, -5.9091
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.119179, 1.2891825, -5.925)
 
 [node name="Comoda_comedor" parent="Sala" unique_id=295224761 instance=ExtResource("10_4c57u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1523714, 0, -5.700702)
 
 [node name="Puerta_comedor" parent="Sala" unique_id=111857257 instance=ExtResource("7_o80qs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6361537, 0, -6.0186157)
 llave_requerida = ExtResource("14_82xsv")
 objetivo_al_abrir = "Tengo que abrir la puerta del fondo del pasillo."
 
@@ -245,15 +247,18 @@ item = ExtResource("28_4k2k6")
 [node name="Sotano" type="Node3D" parent="." unique_id=2085597639]
 
 [node name="Cofre" parent="Sotano" unique_id=1038213192 node_paths=PackedStringArray("contenido") instance=ExtResource("35_0rl1p")]
-transform = Transform3D(-0.9, 0, -1.3589622e-07, 0, 0.9, 0, 1.3589622e-07, 0, -0.9, 17.255468, -6.911726, -0.16640425)
+transform = Transform3D(-0.9, 0, -1.3589622e-07, 0, 0.9, 0, 1.3589622e-07, 0, -0.9, 17.134113, -6.911726, -0.16640425)
 contenido = [NodePath("../LlaveMaestra"), NodePath("../NotaSotano")]
 
+[node name="Candado" parent="Sotano/Cofre" unique_id=1763943298 instance=ExtResource("90_candado")]
+transform = Transform3D(-1.6292068e-07, 0, -1, 0, 1, 0, 1, 0, -1.6292068e-07, 1.3867264, 0.06456041, -0.99630296)
+
 [node name="LlaveMaestra" parent="Sotano" unique_id=1336355262 instance=ExtResource("3_5kcm4")]
-transform = Transform3D(1.2855753, -1.5320889, 6.696973e-08, 0, -8.742278e-08, -2, 1.5320889, 1.2855753, -5.619428e-08, 15.377, -7.2430058, 0.3939923)
+transform = Transform3D(1.092739, -1.3022755, 5.6924275e-08, 0, -7.430936e-08, -1.7, 1.3022755, 1.092739, -4.776514e-08, 15.377, -7.198451, 0.3939923)
 item = ExtResource("91_maestra")
 
 [node name="NotaSotano" parent="Sotano" unique_id=2126908483 instance=ExtResource("4_cmtxc")]
-transform = Transform3D(0.045967136, 0, -0.019672886, 0, 0.05000001, 0, 0.019672886, 0, 0.045967136, 15.363923, -7.28, 1.2285451)
+transform = Transform3D(0.045967136, 0, -0.019672886, 0, 0.05000001, 0, 0.019672886, 0, 0.045967136, 15.363923, -7.2276974, 1.2285451)
 item = ExtResource("92_nota_sotano")
 
 [node name="UmbralPersecucion" type="Area3D" parent="Sotano" unique_id=252040668]
@@ -262,9 +267,6 @@ script = ExtResource("93_umbral")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sotano/UmbralPersecucion" unique_id=997276735]
 shape = SubResource("BoxShape3D_umbral")
-
-[node name="Candado" parent="Sotano" unique_id=1763943298 instance=ExtResource("90_candado")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.868742, -6.8471656, 0.82989895)
 
 [node name="Escenario" parent="Sotano" unique_id=286633164 instance=ExtResource("33_jq2sk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.28, -7.319, 5.3)

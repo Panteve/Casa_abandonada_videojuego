@@ -7,6 +7,14 @@ signal retrato_completado
 
 @export var visuales: Array[Node3D]   # arrastra aquí los 6 nodos, en orden de id
 
+@export_group("Pensamientos")
+@export var pensamiento_vacio := "Le faltan pedazos…"
+@export var pensamiento_no_sirve := "Esto no va aquí."
+@export var pensamiento_repetido := "Ese pedazo ya está puesto."
+## %d se reemplaza por los que faltan.
+@export var pensamiento_encaja := "¡Encaja! Faltan %d."
+@export var pensamiento_completo := "¿Eso fue una puerta? Al fondo del pasillo…"
+
 var piezas_colocadas: Array[bool] = []
 
 
@@ -23,12 +31,12 @@ func interactuar(interactor: Interactor) -> void:
 
 	# Comprobar que hay un objeto seleccionado.
 	if item == null:
-		print("No tienes ningún objeto seleccionado")
+		Pensamientos.decir(pensamiento_vacio)
 		return
 
 	# Comprobar que sea un fragmento.
 	if item.tipo != "fragmento":
-		print("Este objeto no sirve para el retrato")
+		Pensamientos.decir(pensamiento_no_sirve)
 		return
 
 	var id := item.id_fragmento
@@ -38,7 +46,7 @@ func interactuar(interactor: Interactor) -> void:
 
 	# Comprobar que la posición no esté ocupada.
 	if piezas_colocadas[id]:
-		print("Este fragmento ya está colocado")
+		Pensamientos.decir(pensamiento_repetido)
 		return
 
 	# Colocar el fragmento.
@@ -51,5 +59,7 @@ func interactuar(interactor: Interactor) -> void:
 
 
 	if not piezas_colocadas.has(false):
-		print("¡Has reconstruido el retrato!")
+		Pensamientos.decir(pensamiento_completo)
 		retrato_completado.emit()
+	else:
+		Pensamientos.decir(pensamiento_encaja % piezas_colocadas.count(false))

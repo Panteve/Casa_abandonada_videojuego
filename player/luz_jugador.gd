@@ -30,6 +30,7 @@ var energia_base := 1.0
 @export var pausa_max := 5.0
 ## Cuántos parpadeos da al agotarse la pila antes de apagarse.
 @export_range(1, 10) var cortes_al_morir := 5
+@export var pensamiento_sin_bateria := "No, no, no… ¡se acabó la pila!"
 
 var _parpadeo := 1.0
 var _proximo_parpadeo := 0.0
@@ -94,6 +95,7 @@ func _morir() -> void:
 		_parpadeo = 1.0
 		if bateria <= 0.0:          # si alcanzó a recargar en medio, no se apaga
 			apagar()
+			Pensamientos.decir(pensamiento_sin_bateria)
 	)
 
 

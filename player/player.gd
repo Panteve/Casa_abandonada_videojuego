@@ -8,6 +8,7 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.003
 @export var bob_frecuencia: float = 2.2
 @export var bob_amplitud: float = 0.05
+@export var objetivo_inicial := "Tengo que salir de la cocina."
 
 var _bob_tiempo: float = 0.0
 
@@ -36,6 +37,8 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 	_punto_reinicio = global_position
+	Pensamientos.objetivo = ""    # partida nueva: se olvida el objetivo de la anterior
+	Pensamientos.fijar_objetivo.call_deferred(objetivo_inicial)
 	presencia.aviso.connect(_on_presencia_aviso)
 	presencia.alcanzado.connect(_on_presencia_alcanzado)
 

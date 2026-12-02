@@ -7,6 +7,15 @@ extends AnimatableBody3D
 @export_range(0.1, 5.0, 0.1, "suffix:s") var duracion: float = 1.5
 @onready var sonido: AudioStreamPlayer3D = $SonidoPuerta
 
+@export_group("Pensamientos")
+## Al intentar abrirla sin nada en la mano (o si no tiene cerradura).
+@export var pensamiento_cerrada := "¡Cerrada con llave!"
+## Al intentar abrirla con algo que no es su llave.
+@export var pensamiento_equivocada := "Esto no la abre."
+## Al abrirse: un pensamiento y/o un nuevo objetivo (vacío = nada).
+@export var pensamiento_al_abrir := ""
+@export var objetivo_al_abrir := ""
+
 var abierta: bool = false
 var _rotacion_cerrada: float = 0.0
 
@@ -30,6 +39,10 @@ func usar(interactor: Interactor) -> void:
 	if puede_abrir_con(item):
 		interactor.consumir_seleccionado()
 		abrir()
+	elif item == null or llave_requerida == null:
+		Pensamientos.decir(pensamiento_cerrada)
+	else:
+		Pensamientos.decir(pensamiento_equivocada)
 
 
 func abrir() -> void:
@@ -37,6 +50,8 @@ func abrir() -> void:
 		return
 	abierta = true
 	sonido.play()
+	Pensamientos.decir(pensamiento_al_abrir)
+	Pensamientos.fijar_objetivo(objetivo_al_abrir)
 
 	var tween := create_tween()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)

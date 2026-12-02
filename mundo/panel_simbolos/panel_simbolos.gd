@@ -29,6 +29,10 @@ signal resuelto
 ## Grupo del cajón a abrir (el mismo que tiene el cajón en su propiedad `grupo`).
 @export var grupo_cajon: StringName = &"cajon_sala"
 
+@export_group("Pensamientos")
+@export var pensamiento_error := "¡No! Ese no es el orden."
+@export var pensamiento_resuelto := "Algo se abrió… ¿la cómoda?"
+
 var _botones: Array[BotonSimbolo] = []
 var _ingresados: Array[StringName] = []
 var _resuelto: bool = false
@@ -65,6 +69,7 @@ func _on_presionado(simbolo: StringName, boton: BotonSimbolo) -> void:
 		_resuelto = true
 		acierto.emit()
 		resuelto.emit()
+		Pensamientos.decir(pensamiento_resuelto)
 		if cajon:
 			cajon.abrir()
 	else:
@@ -74,6 +79,7 @@ func _error() -> void:
 	_bloqueado = true
 	_ingresados.clear()
 	fallo.emit()
+	Pensamientos.decir(pensamiento_error)
 	for boton in _botones:
 		boton.marcar(Color(1.0, 0.25, 0.25))
 	await get_tree().create_timer(0.5).timeout

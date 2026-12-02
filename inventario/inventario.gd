@@ -7,6 +7,8 @@ signal lleno
 
 const TAMANO := 3
 
+@export var pensamiento_lleno := "No puedo cargar más cosas."
+
 var slots: Array[Item] = []
 var seleccionado: int = 0
 
@@ -22,6 +24,7 @@ func agregar(item: Item) -> bool:
 			cambio_slots.emit()
 			return true
 	lleno.emit()
+	Pensamientos.decir(pensamiento_lleno)
 	return false
 
 

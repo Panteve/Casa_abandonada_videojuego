@@ -13,6 +13,10 @@ signal resuelto
 @export var grupo_cajon: StringName = &"cajon_sotano"
 @export var color_abierto: Color = Color("#B8860B")
 
+@export_group("Pensamientos")
+@export var pensamiento_resuelto := "¡Se abrió! ¡La llave maestra!"
+@export var objetivo_resuelto := "Con esta llave puedo salir por la puerta principal."
+
 var abierto := false
 
 var _ruedas: Array[RuedaCandado] = []
@@ -53,3 +57,5 @@ func _abrir() -> void:
 	if cajon:
 		cajon.abrir()
 	resuelto.emit()
+	Pensamientos.decir(pensamiento_resuelto)
+	Pensamientos.fijar_objetivo(objetivo_resuelto)

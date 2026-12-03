@@ -18,6 +18,7 @@ config/icon="uid://cck16xybv8t7j"
 [autoload]
 
 Pensamientos="*res://ui/pensamientos/pensamientos.gd"
+Sonidos="*uid://cxo4e75fejxpa"
 
 [display]
 

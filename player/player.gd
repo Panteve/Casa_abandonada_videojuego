@@ -41,6 +41,8 @@ func _ready() -> void:
 	Pensamientos.fijar_objetivo.call_deferred(objetivo_inicial)
 	presencia.aviso.connect(_on_presencia_aviso)
 	presencia.alcanzado.connect(_on_presencia_alcanzado)
+	Sonidos.bucle_iniciar("lluvia", -40.0)
+	Sonidos.bucle_iniciar("ambiente_casa", -25.0)
 
 
 func _on_presencia_aviso() -> void:
@@ -48,6 +50,7 @@ func _on_presencia_aviso() -> void:
 
 
 func _on_presencia_alcanzado() -> void:
+	Sonidos.detener_todo()
 	get_tree().change_scene_to_file("res://ui/game_over/game_over.tscn")
 
 

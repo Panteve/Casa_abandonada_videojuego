@@ -75,6 +75,8 @@ func _on_linterna_cambio(encendida: bool) -> void:
 	if persiguiendo:
 		return    # ya no le importa la luz
 	if encendida:
+		if activa:
+			Sonidos.reproducir("respiracion", -20.0)   # una sola vez, cuando la luz la hace desaparecer
 		desactivar()
 	else:
 		activar()
@@ -93,10 +95,12 @@ func activar() -> void:
 		_fantasma.global_position = _jugador.global_position + atras + Vector3.UP * desfase_altura
 		_mirar_hacia(_jugador.global_position)
 		_mostrar_fantasma()
+	Sonidos.bucle_iniciar("latido", -20.0)
 	set_process(true)
 
 
 func desactivar() -> void:
+	Sonidos.bucle_detener("latido")
 	activa = false
 	set_process(false)
 	_aviso_emitido = false
@@ -216,6 +220,7 @@ func _preparar_materiales() -> void:
 func _aplicar_efectos(distancia: float) -> void:
 	var lejos := distancia_persecucion if persiguiendo else distancia_aparicion
 	cercania = clampf(1.0 - distancia / lejos, 0.0, 1.0)
+	Sonidos.bucle_ajustar("latido", lerpf(-20.0, 0.0, cercania), lerpf(0.9, 1.4, cercania))
 	if _env == null:
 		return
 	_env.adjustment_saturation = lerpf(_saturacion_base, saturacion_minima, cercania)

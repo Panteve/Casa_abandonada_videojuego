@@ -17,6 +17,7 @@ func _ready() -> void:
 
 	for boton in [boton_reanudar, boton_configuracion, boton_salir, boton_volver]:
 		boton.focus_mode = Control.FOCUS_NONE
+		boton.pressed.connect(func() -> void: Sonidos.reproducir_ui("clic_boton"))
 		
 	boton_reanudar.pressed.connect(_pausar.bind(false))
 	boton_configuracion.pressed.connect(_mostrar_opciones.bind(true))
@@ -49,6 +50,7 @@ func _mostrar_opciones(mostrar: bool) -> void:
 
 func _salir_al_menu() -> void:
 	get_tree().paused = false
+	Sonidos.detener_todo()
 	get_tree().change_scene_to_file("res://ui/menu_principal/menu_principal.tscn")
 
 func _on_volumen(valor: float) -> void:

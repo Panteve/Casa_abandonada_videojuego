@@ -150,6 +150,7 @@ func alternar() -> void:
 		apagar()
 	else:
 		encender()
+		Sonidos.reproducir("clic_linterna")
 
 
 func _fijar(valor: bool) -> void:

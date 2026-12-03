@@ -16,6 +16,7 @@ func _ready() -> void:
 
 	for boton in [boton_jugar, boton_opciones, boton_salir, boton_volver]:
 		boton.focus_mode = Control.FOCUS_NONE
+		boton.pressed.connect(func() -> void: Sonidos.reproducir_ui("clic_boton"))
 
 	boton_jugar.pressed.connect(_on_jugar)
 	boton_opciones.pressed.connect(_mostrar_opciones.bind(true))
@@ -28,6 +29,7 @@ func _ready() -> void:
 	check_pantalla.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 
 func _on_jugar() -> void:
+	Sonidos.detener_todo()
 	get_tree().change_scene_to_file("res://main.tscn")
 
 func _mostrar_opciones(mostrar: bool) -> void:

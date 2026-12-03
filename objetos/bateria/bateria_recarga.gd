@@ -16,3 +16,4 @@ func interactuar(interactor: Interactor) -> void:
 		return
 	luz.recargar(segundos)
 	queue_free()
+	Sonidos.reproducir("pila")

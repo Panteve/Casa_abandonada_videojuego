@@ -40,8 +40,10 @@ func usar(interactor: Interactor) -> void:
 		interactor.consumir_seleccionado()
 		abrir()
 	elif item == null or llave_requerida == null:
+		Sonidos.reproducir_3d("manija_trabada", global_position)
 		Pensamientos.decir(pensamiento_cerrada)
 	else:
+		Sonidos.reproducir_3d("manija_trabada", global_position)
 		Pensamientos.decir(pensamiento_equivocada)
 
 

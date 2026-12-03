@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c030nkbiuyobm" path="res://assets/objetos/knife/old_simple_knife.glb" id="1_84yac"]
 [ext_resource type="Script" uid="uid://b16xau6b8367m" path="res://inventario/recogible.gd" id="1_b7w8x"]
 [ext_resource type="Resource" uid="uid://bsgp3507f2y4" path="res://objetos/cuchillo/cuchillo.tres" id="2_iiv2w"]
-[ext_resource type="Script" path="res://objetos/nota/destello.gd" id="3_destello"]
+[ext_resource type="Script" uid="uid://b1wjmh1elw2vb" path="res://objetos/nota/destello.gd" id="3_destello"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ostoq"]
 radius = 0.09667969
@@ -20,7 +20,7 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.018467456, 0)
 shape = SubResource("CapsuleShape3D_ostoq")
 
-[node name="Destello" type="Node3D" parent="."]
+[node name="Destello" type="Node3D" parent="." unique_id=583782914]
 script = ExtResource("3_destello")
 intensidad_maxima = 0.5
 intensidad_minima = 0.1

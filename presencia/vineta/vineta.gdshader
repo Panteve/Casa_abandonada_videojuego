@@ -10,5 +10,8 @@ void fragment() {
 	float d = length(uv) * 1.414;           // 0 en el centro, 1 en las esquinas
 	float radio = mix(1.2, 0.35, intensidad);
 	float a = smoothstep(radio - suavidad, radio, d);
-	COLOR = vec4(color_borde.rgb, a * color_borde.a);
+	// Con intensidad 0 (linterna encendida) la viñeta desaparece del todo; antes las esquinas
+	// quedaban teñidas de rojo porque el radio 1.2 seguía cubriendo parte de ellas.
+	float visible = clamp(intensidad * 4.0, 0.0, 1.0);
+	COLOR = vec4(color_borde.rgb, a * color_borde.a * visible);
 }

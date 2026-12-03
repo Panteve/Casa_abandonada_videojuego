@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://vsfyqtbp08kl"]
 
 [ext_resource type="Script" uid="uid://c6nafetqcuq30" path="res://ui/menu_principal/menu_principal.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://lgpo86s2rgxf" path="res://ui/fondo_fantasma/fondo_fantasma.tscn" id="2_j60jt"]
 
 [sub_resource type="StyleBoxEmpty" id="Estilo_vacio"]
 content_margin_left = 14.0
@@ -24,15 +25,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Fondo" type="ColorRect" parent="." unique_id=108499540]
+[node name="FondoFantasma" parent="." unique_id=924696860 instance=ExtResource("2_j60jt")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
 
 [node name="Menu" type="MarginContainer" parent="." unique_id=1621551001]
 layout_mode = 1

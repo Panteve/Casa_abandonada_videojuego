@@ -35,6 +35,9 @@ signal alcanzado
 
 @export_group("Efecto")
 @export var saturacion_minima: float = 0.0
+@export var cercania_suspiro := 0.4
+@export var pausa_suspiro := 20.0          
+var _ultimo_suspiro := -999.0
 
 var activa := false
 ## En la persecución final la luz ya no la detiene.
@@ -76,8 +79,11 @@ func _on_linterna_cambio(encendida: bool) -> void:
 		return    # ya no le importa la luz
 	if encendida:
 		if activa:
-			Sonidos.reproducir("respiracion", -20.0)   # una sola vez, cuando la luz la hace desaparecer
-		desactivar()
+			var ahora := Time.get_ticks_msec() / 100.0
+			if cercania >= cercania_suspiro and ahora - _ultimo_suspiro >= pausa_suspiro:
+				_ultimo_suspiro = ahora
+				Sonidos.reproducir("respiracion", -20.0)
+			desactivar()
 	else:
 		activar()
 

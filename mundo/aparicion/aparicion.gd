@@ -16,6 +16,13 @@ const ESCENA_FANTASMA := preload("res://presencia/presencia.tscn")
 @export_range(0.0, 20.0, 0.5, "suffix:m") var distancia_minima: float = 4.0
 @export_range(0.0, 1.0, 0.05) var opacidad: float = 0.75
 @export var animacion: StringName = &"Take 001"
+## Segundo de la animación en el que se congela la pose (el fantasma no se mueve).
+@export_range(0.0, 10.0, 0.05, "suffix:s") var pose_congelada: float = 0.0
+## Lo que tarda en aparecer y en desaparecer.
+@export_range(0.0, 1.0, 0.01, "suffix:s") var aparecer_en: float = 0.15
+@export_range(0.0, 1.0, 0.01, "suffix:s") var desaparecer_en: float = 0.1
+## Mientras se muestra, si el jugador se acerca a esta distancia se esfuma de inmediato.
+@export_range(0.0, 20.0, 0.5, "suffix:m") var distancia_desaparecer: float = 3.0
 @export var sonido: StringName = &"susurro"
 
 var _fantasma: Node3D
@@ -26,6 +33,8 @@ var _camara: Camera3D
 var _armada := false
 var _usada := false
 var _espera := 0.0
+var _mostrando := false
+var _tween: Tween
 
 
 func _ready() -> void:
@@ -68,7 +77,14 @@ func armar() -> void:
 
 
 func _process(delta: float) -> void:
-	if Engine.is_editor_hint() or not _armada:
+	if Engine.is_editor_hint():
+		return
+	if _mostrando:
+		var d := _jugador.global_position.distance_to(global_position)
+		if d <= distancia_desaparecer:
+			_desaparecer_ya()
+		return
+	if not _armada:
 		return
 	_espera -= delta
 	if _espera > 0.0 or _jugador == null:
@@ -100,7 +116,7 @@ func _se_ve() -> bool:
 func _aparecer() -> void:
 	_armada = false
 	_usada = true
-	set_process(false)
+	_mostrando = true    # sigue procesando para revisar si el jugador se acerca
 
 	var hacia := _jugador.global_position - global_position
 	if Vector2(hacia.x, hacia.z).length() > 0.01:
@@ -108,18 +124,34 @@ func _aparecer() -> void:
 	_fijar_opacidad(0.0)
 	_fantasma.show()
 	if _anim and _anim.has_animation(animacion):
+		# Se reproduce solo para tomar la pose y se congela: sin esto quedaría en pose de T.
 		_anim.play(animacion)
+		_anim.seek(pose_congelada, true)
+		_anim.pause()
 	if sonido != &"":
 		Sonidos.reproducir_3d(sonido, _punto_cara(), -6.0)
 
-	var tween := create_tween()
-	tween.tween_method(_fijar_opacidad, 0.0, opacidad, 0.15)
-	tween.tween_interval(duracion)
-	tween.tween_method(_fijar_opacidad, opacidad, 0.0, 0.4)
-	tween.tween_callback(_terminar)
+	_tween = create_tween()
+	_tween.tween_method(_fijar_opacidad, 0.0, opacidad, aparecer_en)
+	_tween.tween_interval(duracion)
+	_tween.tween_method(_fijar_opacidad, opacidad, 0.0, desaparecer_en)
+	_tween.tween_callback(_terminar)
+
+
+## El jugador se acercó: se corta la espera y se esfuma ya.
+func _desaparecer_ya() -> void:
+	_mostrando = false
+	if _tween:
+		_tween.kill()
+	var actual := _materiales[0].albedo_color.a if not _materiales.is_empty() else opacidad
+	_tween = create_tween()
+	_tween.tween_method(_fijar_opacidad, actual, 0.0, desaparecer_en)
+	_tween.tween_callback(_terminar)
 
 
 func _terminar() -> void:
+	_mostrando = false
+	set_process(false)
 	_fantasma.hide()
 	if _anim:
 		_anim.stop()

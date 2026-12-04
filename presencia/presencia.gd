@@ -45,6 +45,8 @@ var persiguiendo := false
 var cercania := 0.0
 ## Sin batería y muy cerca: ya no hay escape.
 var sentenciado := false
+## El jugador ya salió de la casa: la presencia no vuelve a aparecer por la linterna.
+var terminada := false
 var _espera_sentencia := 0.0
 
 var _jugador: CharacterBody3D
@@ -92,7 +94,7 @@ func _on_linterna_cambio(encendida: bool) -> void:
 
 
 func activar() -> void:
-	if activa or _jugador == null or not is_inside_tree():
+	if terminada or activa or _jugador == null or not is_inside_tree():
 		return
 	activa = true
 	_aviso_emitido = false
@@ -195,6 +197,12 @@ func iniciar_persecucion() -> void:
 func terminar_persecucion() -> void:
 	persiguiendo = false
 	desactivar()
+
+
+## Para el final: se apaga y ya no reacciona a la linterna.
+func terminar_para_siempre() -> void:
+	terminada = true
+	terminar_persecucion()
 
 
 # --- Fantasma (modelo) ---

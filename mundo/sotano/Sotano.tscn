@@ -116,6 +116,7 @@ transform = Transform3D(-0.00488957, 0, 0.135139, 0, 0.198722, 0, -0.135139, 0, 
 transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, -0.781044, 2.28741, -13.0524)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/shelf_53/Object_58" parent_id_path=PackedInt32Array(1268941656, 1709423843) index="0" unique_id=611913768]
+collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/shelf_53/Object_58/StaticBody3D" unique_id=444694778]
 shape = SubResource("ConvexPolygonShape3D_h6phl")

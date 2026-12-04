@@ -30,6 +30,8 @@ extends CharacterBody3D
 
 var _ruido := FastNoiseLite.new()
 var _mirada_forzada: Node3D = null
+## En el final bueno el jugador ya no se mueve ni mira (la pantalla se funde).
+var controles_bloqueados := false
 var _esqueleto_ojos: Skeleton3D = null
 var _hueso_ojos: int = -1
 var _hueso_coronilla: int = -1
@@ -91,7 +93,7 @@ func _on_presencia_alcanzado() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _mirada_forzada:
+	if _mirada_forzada or controles_bloqueados:
 		return    # ya no controla la cámara
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * mouse_sensitivity)
@@ -100,7 +102,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _mirada_forzada:
+	if _mirada_forzada or controles_bloqueados:
 		return    # ni linterna ni interactuar: ya no hay nada que hacer
 
 	if event.is_action_pressed("interactuar"):
@@ -119,6 +121,8 @@ func _physics_process(delta: float) -> void:
 	if _mirada_forzada:
 		direccion = Vector3.ZERO
 		_girar_hacia_forzado(delta)
+	elif controles_bloqueados:
+		direccion = Vector3.ZERO
 	var direction := transform.basis * direccion
 	_actualizar_correr(delta, direccion)
 	var objetivo := direction * (velocidad_correr if corriendo else speed)

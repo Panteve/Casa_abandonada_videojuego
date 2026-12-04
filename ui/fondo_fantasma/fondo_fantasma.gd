@@ -8,7 +8,11 @@ extends Node3D
 @export var escena_fantasma: PackedScene
 @export var animacion: StringName = &"Take 001"
 @export var altura := 18.0                 # m: tamaño del fantasma (más grande = brazos más largos)
-@export var rotacion_y_grados := 180.0     # 180 = mira hacia la cámara
+@export var rotacion_y_grados := 0.0       # 0 = mira hacia la cámara (el modelo mira hacia +Z)
+## Si está apagado, el fantasma se queda quieto en una pose (sin animación).
+@export var animar := true
+## Segundo de la animación del que se toma la pose cuando no se anima.
+@export var pose_congelada := 0.0
 ## Los pies van en el nodo PuntoFantasma: muévelo en Y para subir o bajar al fantasma
 ## respecto al techo (los hombros deben quedar justo en la línea del techo).
 
@@ -76,7 +80,7 @@ func _crear_fantasma() -> void:
 		primero = false
 	if not primero and caja.size.y > 0.001:
 		var escala := altura / caja.size.y
-		fantasma.scale = Vector3.ONE * escala
+		fantasma.scale *= escala    # se multiplica: presencia.tscn ya viene escalada a 0.045
 		fantasma.position = punto.position - Vector3(
 				caja.get_center().x * escala, caja.position.y * escala, 0.0)
 
@@ -84,5 +88,11 @@ func _crear_fantasma() -> void:
 	if not anims.is_empty():
 		var ap := anims[0] as AnimationPlayer
 		if ap.has_animation(animacion):
-			ap.get_animation(animacion).loop_mode = Animation.LOOP_LINEAR
-			ap.play(animacion)
+			if animar:
+				ap.get_animation(animacion).loop_mode = Animation.LOOP_LINEAR
+				ap.play(animacion)
+			else:
+				# Se reproduce solo para tomar la pose y se congela (sin esto queda en pose de T).
+				ap.play(animacion)
+				ap.seek(pose_congelada, true)
+				ap.pause()

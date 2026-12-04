@@ -41,6 +41,7 @@
 [ext_resource type="Resource" uid="uid://d30kqofs3n6tl" path="res://objetos/nota_sotano/nota_sotano.tres" id="92_nota_sotano"]
 [ext_resource type="Script" uid="uid://b2mqu2fphwumk" path="res://mundo/sotano/umbral_persecucion.gd" id="93_umbral"]
 [ext_resource type="Script" uid="uid://hawci4lpomxp" path="res://mundo/aparicion/aparicion.gd" id="94_aparicion"]
+[ext_resource type="Script" uid="uid://bgilvyqs7k48p" path="res://mundo/salida/final.gd" id="95_final"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_uxa2c"]
 
@@ -120,6 +121,41 @@ shadow_mesh = SubResource("ArrayMesh_lun7l")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_zona_pasillo"]
 size = Vector3(2, 2.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_umbral_salida"]
+size = Vector3(1.5, 2.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_meta_salida"]
+size = Vector3(2, 3, 14)
+
+[sub_resource type="Gradient" id="Gradient_suelo_salida"]
+colors = PackedColorArray(0.05, 0.07, 0.03, 1, 0.11, 0.13, 0.06, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_suelo_salida"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_suelo_salida"]
+noise = SubResource("FastNoiseLite_suelo_salida")
+color_ramp = SubResource("Gradient_suelo_salida")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_suelo_salida"]
+albedo_color = Color(0.09, 0.08, 0.07, 1)
+albedo_texture = SubResource("NoiseTexture2D_suelo_salida")
+uv1_scale = Vector3(6, 3, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_suelo_salida"]
+material = SubResource("StandardMaterial3D_suelo_salida")
+size = Vector2(32, 32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_suelo_salida"]
+size = Vector3(32, 0.2, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pared_salida"]
+size = Vector3(32, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fondo_salida"]
+size = Vector3(0.5, 4, 14)
 
 [node name="Main" type="Node3D" unique_id=1245151571]
 
@@ -359,3 +395,41 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.25, -7)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Apariciones/Zona_pasillo" unique_id=1730558218]
 shape = SubResource("BoxShape3D_zona_pasillo")
+
+[node name="Final" type="Node3D" parent="." unique_id=1730558230 node_paths=PackedStringArray("puerta")]
+script = ExtResource("95_final")
+puerta = NodePath("../Puerta")
+
+[node name="Umbral" type="Area3D" parent="Final" unique_id=1730558231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.25, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Final/Umbral" unique_id=1730558232]
+shape = SubResource("BoxShape3D_umbral_salida")
+
+[node name="Meta" type="Area3D" parent="Final" unique_id=1730558233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.5, -6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Final/Meta" unique_id=1730558234]
+shape = SubResource("BoxShape3D_meta_salida")
+
+[node name="Suelo" type="StaticBody3D" parent="Final" unique_id=1730558235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, -0.01, -6)
+
+[node name="Malla" type="MeshInstance3D" parent="Final/Suelo" unique_id=1730558236]
+mesh = SubResource("PlaneMesh_suelo_salida")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Final/Suelo" unique_id=1730558237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_suelo_salida")
+
+[node name="Pared_izquierda" type="CollisionShape3D" parent="Final/Suelo" unique_id=1730558238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 7.25)
+shape = SubResource("BoxShape3D_pared_salida")
+
+[node name="Pared_derecha" type="CollisionShape3D" parent="Final/Suelo" unique_id=1730558239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -7.25)
+shape = SubResource("BoxShape3D_pared_salida")
+
+[node name="Pared_fondo" type="CollisionShape3D" parent="Final/Suelo" unique_id=1730558240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.25, 2, 0)
+shape = SubResource("BoxShape3D_fondo_salida")

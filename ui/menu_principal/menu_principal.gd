@@ -31,7 +31,7 @@ func _ready() -> void:
 
 func _on_jugar() -> void:
 	Sonidos.detener_todo()
-	get_tree().change_scene_to_file("res://main.tscn")
+	get_tree().change_scene_to_file("res://ui/prologo/prologo.tscn")
 
 func _mostrar_opciones(mostrar: bool) -> void:
 	menu.visible = not mostrar

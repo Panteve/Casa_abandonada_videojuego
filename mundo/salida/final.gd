@@ -18,8 +18,7 @@ extends Node3D
 @export var objetivo_afuera := "No mires atrás. Sigue el camino."
 
 @export_group("Final bueno")
-@export_multiline var epilogo := "Camila no miró atrás.\n\nCuando salió el sol, la casa seguía en silencio.\n\nNadie volvió a ver a la abuela Inés."
-@export_file("*.tscn") var escena_menu := "res://ui/menu_principal/menu_principal.tscn"
+@export_file("*.tscn") var escena_epilogo := "res://ui/epilogo/epilogo.tscn"
 
 const ESCENA_FANTASMA := preload("res://presencia/presencia.tscn")
 const ESCENA_GAME_OVER := "res://ui/game_over/game_over.tscn"
@@ -159,6 +158,7 @@ func _on_meta(body: Node3D) -> void:
 	_jugador.controles_bloqueados = true
 	Pensamientos.limpiar()
 
+	# Fundido a negro mientras la lluvia se apaga; el texto va en la escena del epílogo.
 	var capa := CanvasLayer.new()
 	capa.layer = 100
 	add_child(capa)
@@ -167,24 +167,12 @@ func _on_meta(body: Node3D) -> void:
 	negro.set_anchors_preset(Control.PRESET_FULL_RECT)
 	negro.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	capa.add_child(negro)
-	var texto := Label.new()
-	texto.text = epilogo
-	texto.set_anchors_preset(Control.PRESET_FULL_RECT)
-	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	texto.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	texto.add_theme_font_size_override("font_size", 28)
-	texto.modulate.a = 0.0
-	capa.add_child(texto)
 
 	var tween := create_tween()
 	tween.tween_property(negro, "color:a", 1.0, 2.5)
 	tween.parallel().tween_method(func(v: float) -> void: Sonidos.bucle_ajustar("lluvia", v), -18.0, -40.0, 2.5)
-	tween.tween_property(texto, "modulate:a", 1.0, 1.5)
-	tween.tween_interval(6.0)
-	tween.tween_property(texto, "modulate:a", 0.0, 1.5)
+	tween.tween_interval(0.5)
 	tween.tween_callback(func() -> void:
 		Sonidos.detener_todo()
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		get_tree().change_scene_to_file(escena_menu)
+		get_tree().change_scene_to_file(escena_epilogo)
 	)

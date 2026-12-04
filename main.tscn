@@ -79,6 +79,44 @@ emission = Color(0, 0.7921569, 0, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_umbral"]
 size = Vector3(1.8, 2.4, 0.4)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_zona_pasillo"]
+size = Vector3(2, 2.5, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_umbral_salida"]
+size = Vector3(1.5, 2.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_meta_salida"]
+size = Vector3(2, 3, 14)
+
+[sub_resource type="Gradient" id="Gradient_suelo_salida"]
+colors = PackedColorArray(0.05, 0.07, 0.03, 1, 0.11, 0.13, 0.06, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_suelo_salida"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_suelo_salida"]
+noise = SubResource("FastNoiseLite_suelo_salida")
+color_ramp = SubResource("Gradient_suelo_salida")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_suelo_salida"]
+albedo_color = Color(0.09, 0.08, 0.07, 1)
+albedo_texture = SubResource("NoiseTexture2D_suelo_salida")
+uv1_scale = Vector3(6, 3, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_suelo_salida"]
+material = SubResource("StandardMaterial3D_suelo_salida")
+size = Vector2(32, 32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_suelo_salida"]
+size = Vector3(32, 0.2, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pared_salida"]
+size = Vector3(32, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fondo_salida"]
+size = Vector3(0.5, 4, 14)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1qd8b"]
 resource_name = "M_D_Scratches_Door"
 transparency = 4
@@ -118,44 +156,6 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lun7l")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_zona_pasillo"]
-size = Vector3(2, 2.5, 1.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_umbral_salida"]
-size = Vector3(1.5, 2.5, 3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_meta_salida"]
-size = Vector3(2, 3, 14)
-
-[sub_resource type="Gradient" id="Gradient_suelo_salida"]
-colors = PackedColorArray(0.05, 0.07, 0.03, 1, 0.11, 0.13, 0.06, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_suelo_salida"]
-frequency = 0.02
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_suelo_salida"]
-noise = SubResource("FastNoiseLite_suelo_salida")
-color_ramp = SubResource("Gradient_suelo_salida")
-seamless = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_suelo_salida"]
-albedo_color = Color(0.09, 0.08, 0.07, 1)
-albedo_texture = SubResource("NoiseTexture2D_suelo_salida")
-uv1_scale = Vector3(6, 3, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_suelo_salida"]
-material = SubResource("StandardMaterial3D_suelo_salida")
-size = Vector2(32, 32)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_suelo_salida"]
-size = Vector3(32, 0.2, 14)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_pared_salida"]
-size = Vector3(32, 4, 0.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_fondo_salida"]
-size = Vector3(0.5, 4, 14)
 
 [node name="Main" type="Node3D" unique_id=1245151571]
 
@@ -360,20 +360,11 @@ shape = SubResource("BoxShape3D_umbral")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.28, -7.319, 5.3)
 script = ExtResource("34_4k2k6")
 
-[node name="Puerta" parent="." unique_id=1712417416 instance=ExtResource("7_o80qs")]
-transform = Transform3D(-5.2453668e-08, 0, -1, 0, 1, 0, 1.2, 0, -4.371139e-08, -0.0927321, 3.5762787e-07, -6.5164013)
-llave_requerida = ExtResource("91_maestra")
-angulo_apertura = 110.0
-
-[node name="DECAL_Door_Scratch_Main" type="MeshInstance3D" parent="Puerta" unique_id=1396608053]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.46929407, 1.25, -0.03376645)
-mesh = SubResource("ArrayMesh_h8e4i")
-
-[node name="Papel" parent="." unique_id=1442068169 instance=ExtResource("4_cmtxc")]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 15.495363, 0.5, -13.114063)
+[node name="NotaStairs" parent="Sotano" unique_id=1442068169 instance=ExtResource("4_cmtxc")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 15.495363, 0.4459151, -13.114063)
 item = ExtResource("40_h8e4i")
 
-[node name="Bateria2" parent="." unique_id=988811664 instance=ExtResource("21_getpj")]
+[node name="Bateria2" parent="Sotano" unique_id=988811664 instance=ExtResource("21_getpj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.551733, -6.349659, -0.7452629)
 
 [node name="Apariciones" type="Node3D" parent="." unique_id=1730558214]
@@ -398,7 +389,7 @@ shape = SubResource("BoxShape3D_zona_pasillo")
 
 [node name="Final" type="Node3D" parent="." unique_id=1730558230 node_paths=PackedStringArray("puerta")]
 script = ExtResource("95_final")
-puerta = NodePath("../Puerta")
+puerta = NodePath("Puerta")
 
 [node name="Umbral" type="Area3D" parent="Final" unique_id=1730558231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.25, -6)
@@ -433,3 +424,12 @@ shape = SubResource("BoxShape3D_pared_salida")
 [node name="Pared_fondo" type="CollisionShape3D" parent="Final/Suelo" unique_id=1730558240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.25, 2, 0)
 shape = SubResource("BoxShape3D_fondo_salida")
+
+[node name="Puerta" parent="Final" unique_id=1712417416 instance=ExtResource("7_o80qs")]
+transform = Transform3D(-5.2453668e-08, 0, -1, 0, 1, 0, 1.2, 0, -4.371139e-08, -0.0927321, 3.5762787e-07, -6.5164013)
+llave_requerida = ExtResource("91_maestra")
+angulo_apertura = 110.0
+
+[node name="DECAL_Door_Scratch_Main" type="MeshInstance3D" parent="Final/Puerta" unique_id=1396608053]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.46929407, 1.25, -0.03376645)
+mesh = SubResource("ArrayMesh_h8e4i")

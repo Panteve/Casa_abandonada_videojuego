@@ -20,6 +20,12 @@ signal alcanzado
 @export_range(0.5, 15.0, 0.5, "suffix:m") var distancia_aviso: float = 3.0
 @export_range(0.2, 3.0, 0.1, "suffix:m") var distancia_atrapa: float = 1.0
 
+@export_group("Sin batería")
+@export_range(1.0, 20.0, 0.5, "suffix:m") var distancia_sentencia: float = 5.0
+@export_range(0.0, 3.0, 0.05, "suffix:s") var espera_sentencia: float = 0.6
+@export_range(1.0, 20.0, 0.5, "suffix:m/s") var velocidad_sentencia: float = 7.0
+@export_group("")
+
 @export_group("Persecución final")
 @export var objeto_persecucion: Item = preload("res://objetos/llave_maestra/llave_maestra.tres")
 @export var retraso_persecucion: float = 0.5
@@ -37,6 +43,9 @@ var _ultimo_suspiro := -999.0
 var activa := false
 var persiguiendo := false
 var cercania := 0.0
+## Sin batería y muy cerca: ya no hay escape.
+var sentenciado := false
+var _espera_sentencia := 0.0
 
 var _jugador: CharacterBody3D
 var _fantasma: Node3D
@@ -69,7 +78,7 @@ func _preparar() -> void:
 
 
 func _on_linterna_cambio(encendida: bool) -> void:
-	if persiguiendo:
+	if persiguiendo or sentenciado:
 		return    # ya no le importa la luz
 	if encendida:
 		if activa:
@@ -105,6 +114,7 @@ func activar() -> void:
 
 
 func desactivar() -> void:
+	sentenciado = false
 	Sonidos.bucle_detener("latido")
 	activa = false
 	set_process(false)
@@ -127,7 +137,13 @@ func _process(delta: float) -> void:
 	var caminar = _jugador.get("speed")
 	if caminar != null:
 		vel_jugador = minf(vel_jugador, float(caminar))
-	if persiguiendo:
+	if not sentenciado and not persiguiendo and _luz and _luz.bateria <= 0.0 \
+			and distancia <= distancia_sentencia:
+		_sentenciar()
+	if sentenciado:
+		_espera_sentencia -= delta
+		v = 0.0 if _espera_sentencia > 0.0 else velocidad_sentencia
+	elif persiguiendo:
 		v = velocidad_persecucion
 	elif vel_jugador > 0.5:
 		v = maxf(velocidad * multiplicador_moviendose, vel_jugador * ventaja_sobre_jugador)
@@ -149,6 +165,17 @@ func _process(delta: float) -> void:
 		return
 	_aplicar_efectos(distancia)
 
+
+
+## Sin batería y la presencia ya está encima: se acabó. Voltea la cámara del jugador hacia ella,
+## la deja quieta un instante para que la vea y luego se lanza.
+func _sentenciar() -> void:
+	sentenciado = true
+	_espera_sentencia = espera_sentencia
+	if _jugador.has_method("forzar_mirada"):
+		_jugador.forzar_mirada(_fantasma)
+	Sonidos.bucle_ajustar("latido", 0.0, 1.6)
+	Sonidos.reproducir("grito")
 
 
 func iniciar_persecucion() -> void:

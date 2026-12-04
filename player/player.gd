@@ -19,24 +19,21 @@ extends CharacterBody3D
 @export_range(0.0, 5.0, 0.1, "suffix:s") var corte_luz_al_agotarse: float = 1.5
 
 @export_group("Sacudida por la presencia")
-## Cuánto se desplaza la cámara con la presencia encima (en metros).
 @export_range(0.0, 0.2, 0.005, "suffix:m") var sacudida_desplazamiento: float = 0.03
-## Cuánto se ladea la cámara con la presencia encima.
 @export_range(0.0, 10.0, 0.1, "suffix:°") var sacudida_giro: float = 1.5
-## Qué tan rápido tiembla (más alto = más nervioso).
 @export_range(1.0, 60.0, 0.5) var sacudida_rapidez: float = 18.0
-## Curva: 1 = crece parejo con la cercanía; 2 = casi nada lejos y fuerte al final.
 @export_range(0.5, 4.0, 0.1) var sacudida_curva: float = 2.0
+@export_range(1.0, 30.0, 0.5) var rapidez_giro_forzado: float = 8.0
 @export_group("")
 
 var _ruido := FastNoiseLite.new()
+var _mirada_forzada: Node3D = null
 var _sacudida: float = 0.0
 var _tiempo_sacudida: float = 0.0
 
 var aguante: float = 1.0
 var corriendo: bool = false
 var _agotado: bool = false
-## Después de agotarse hay que soltar Shift para volver a correr.
 var _esperar_soltar: bool = false
 var _espera: float = 0.0
 var _fov_base: float = 75.0
@@ -66,12 +63,11 @@ var _punto_reinicio: Vector3
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
 	_punto_reinicio = global_position
 	_fov_base = camera.fov
 	_ruido.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	_ruido.seed = randi()
-	_ruido.frequency = 0.5    # con sacudida_rapidez 18 da unos 9 temblores por segundo
+	_ruido.frequency = 0.5
 	Pensamientos.objetivo = ""
 	Pensamientos.fijar_objetivo.call_deferred(objetivo_inicial)
 	presencia.aviso.connect(_on_presencia_aviso)
@@ -90,6 +86,8 @@ func _on_presencia_alcanzado() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _mirada_forzada:
+		return    # ya no controla la cámara
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -97,6 +95,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _mirada_forzada:
+		return    # ni linterna ni interactuar: ya no hay nada que hacer
 
 	if event.is_action_pressed("abrir"):
 		interactor.usar()
@@ -114,6 +114,9 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	var direccion := lector.leer_direccion()
+	if _mirada_forzada:
+		direccion = Vector3.ZERO
+		_girar_hacia_forzado(delta)
 	var direction := transform.basis * direccion
 	_actualizar_correr(delta, direccion)
 	var objetivo := direction * (velocidad_correr if corriendo else speed)
@@ -157,8 +160,20 @@ func _actualizar_correr(delta: float, direccion: Vector3) -> void:
 	pasos.pitch_scale = ritmo_pasos_correr if corriendo else 1.0
 
 
-## La cámara tiembla más mientras más cerca está la presencia. Usa h_offset/v_offset y el
-## giro en Z de la cámara, así no choca con el balanceo de los pasos (posición) ni con el mouse.
+func forzar_mirada(objetivo: Node3D) -> void:
+	_mirada_forzada = objetivo
+
+
+func _girar_hacia_forzado(delta: float) -> void:
+	if not is_instance_valid(_mirada_forzada):
+		return
+	var hacia := _mirada_forzada.global_position - global_position
+	var giro := atan2(-hacia.x, -hacia.z)    # el frente del jugador es -Z
+	var t := 1.0 - exp(-delta * rapidez_giro_forzado)
+	rotation.y = lerp_angle(rotation.y, giro, t)
+	head.rotation.x = lerpf(head.rotation.x, 0.0, t)
+
+
 func _sacudir(delta: float) -> void:
 	var meta := 0.0
 	if presencia and presencia.activa:

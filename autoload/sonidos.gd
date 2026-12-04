@@ -22,6 +22,7 @@ const CATALOGO := {
 	# Presencia
 	"latido": "latidos",
 	"respiracion": "respiracion_agitada",
+	"grito": "grito",    # opcional: susto cuando ya no hay escape (si no existe, solo avisa)
 	# Linterna y batería
 	"clic_linterna": "click_linterna",
 	"pila": "insertar_bateria",

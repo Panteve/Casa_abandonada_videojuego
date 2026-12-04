@@ -49,4 +49,3 @@ func configurar(i: int) -> void:
 			((filas - 1) / 2.0 - fila) * tam_pieza.y,
 			0.005   # ligeramente delante del fondo para evitar parpadeo
 		)
-		

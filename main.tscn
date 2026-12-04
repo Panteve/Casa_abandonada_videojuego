@@ -332,3 +332,9 @@ mesh = SubResource("ArrayMesh_h8e4i")
 [node name="Papel" parent="." unique_id=1442068169 instance=ExtResource("4_cmtxc")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 15.495363, 0.5, -13.114063)
 item = ExtResource("40_h8e4i")
+
+[node name="Bateria" parent="." unique_id=1202569932 instance=ExtResource("21_getpj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7867985, 0.77912986, -13.2377205)
+
+[node name="Bateria2" parent="." unique_id=988811664 instance=ExtResource("21_getpj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.772598, -6.349659, -0.7452629)

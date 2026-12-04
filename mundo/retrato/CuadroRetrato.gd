@@ -52,6 +52,7 @@ func interactuar(interactor: Interactor) -> void:
 	# Colocar el fragmento.
 	piezas_colocadas[id] = true
 	visuales[id].visible = true
+	Sonidos.reproducir("madera", 10.0)
 	# Eliminarlo del inventario.
 	interactor.consumir_seleccionado()
 	fragmento_colocado.emit(id)

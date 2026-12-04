@@ -1,42 +1,41 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dd0jvr0c534s6"]
 
-[ext_resource type="Script" path="res://mundo/panel_simbolos/panel_simbolos.gd" id="1_panel"]
-[ext_resource type="PackedScene" path="res://mundo/panel_simbolos/boton_simbolo.tscn" id="2_boton"]
-[ext_resource type="Texture2D" path="res://assets/texturas/simbolo_mano.png" id="3_mano"]
-[ext_resource type="Texture2D" path="res://assets/texturas/simbolo_luna.png" id="4_luna"]
-[ext_resource type="Texture2D" path="res://assets/texturas/simbolo_puerta.png" id="5_puerta"]
-[ext_resource type="Texture2D" path="res://assets/texturas/simbolo_ojo.png" id="6_ojo"]
+[ext_resource type="Script" uid="uid://c4nrd1ubkp1pp" path="res://mundo/panel_simbolos/panel_simbolos.gd" id="1_panel"]
+[ext_resource type="PackedScene" uid="uid://b764ssy2lodsv" path="res://mundo/panel_simbolos/boton_simbolo.tscn" id="2_boton"]
+[ext_resource type="Texture2D" uid="uid://cvvowsup6tx5i" path="res://assets/texturas/simbolo_mano.png" id="3_mano"]
+[ext_resource type="Texture2D" uid="uid://d1ycq350df5ce" path="res://assets/texturas/simbolo_luna.png" id="4_luna"]
+[ext_resource type="Texture2D" uid="uid://ck52ltpqgrrwv" path="res://assets/texturas/simbolo_puerta.png" id="5_puerta"]
+[ext_resource type="Texture2D" uid="uid://cqfol0swf8pq8" path="res://assets/texturas/simbolo_ojo.png" id="6_ojo"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_base"]
 size = Vector3(1.1, 0.3, 0.03)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
 albedo_color = Color(0.08, 0.07, 0.06, 1)
-roughness = 1.0
 
-[node name="PanelSimbolos" type="Node3D"]
+[node name="PanelSimbolos" type="Node3D" unique_id=217660521]
 script = ExtResource("1_panel")
 
-[node name="Base" type="MeshInstance3D" parent="."]
+[node name="Base" type="MeshInstance3D" parent="." unique_id=2012120498]
 mesh = SubResource("BoxMesh_base")
 surface_material_override/0 = SubResource("StandardMaterial3D_base")
 
-[node name="Boton_mano" parent="." instance=ExtResource("2_boton")]
+[node name="Boton_mano" parent="." unique_id=249556352 instance=ExtResource("2_boton")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0, 0.02)
 simbolo = &"mano"
 textura = ExtResource("3_mano")
 
-[node name="Boton_luna" parent="." instance=ExtResource("2_boton")]
+[node name="Boton_luna" parent="." unique_id=641546983 instance=ExtResource("2_boton")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0, 0.02)
 simbolo = &"luna"
 textura = ExtResource("4_luna")
 
-[node name="Boton_puerta" parent="." instance=ExtResource("2_boton")]
+[node name="Boton_puerta" parent="." unique_id=889184741 instance=ExtResource("2_boton")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0, 0.02)
 simbolo = &"puerta"
 textura = ExtResource("5_puerta")
 
-[node name="Boton_ojo" parent="." instance=ExtResource("2_boton")]
+[node name="Boton_ojo" parent="." unique_id=628382822 instance=ExtResource("2_boton")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, 0, 0.02)
 simbolo = &"ojo"
 textura = ExtResource("6_ojo")

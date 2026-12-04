@@ -13,6 +13,7 @@ extends Control
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE   # el juego captura el mouse
+	Sonidos.bucle_iniciar("musica_menu_principal", -10.0)
 
 	for boton in [boton_jugar, boton_opciones, boton_salir, boton_volver]:
 		boton.focus_mode = Control.FOCUS_NONE

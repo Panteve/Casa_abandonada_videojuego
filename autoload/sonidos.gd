@@ -28,6 +28,8 @@ const CATALOGO := {
 	# Puertas
 	"puerta_abrir": "dragon-studio-opening-door",
 	"manija_trabada": "puerta_bloqueada",
+	"madera": "madera",
+	"boton_puzzle": "boton_puzzle",
 	# Objetos e inventario
 	"recoger": "item_pickup",
 	"clic_casilla": "click",
@@ -36,6 +38,7 @@ const CATALOGO := {
 	"lluvia": "lluvia",
 	"pasos": "koiroylers-perfect-footsteps",
 	"musica_game_over": "atmosferico",
+	"musica_menu_principal": "musica_menu_principal",
 	# Interfaz
 	"clic_boton": "click",
 	"musica_menu": "atmosferico",

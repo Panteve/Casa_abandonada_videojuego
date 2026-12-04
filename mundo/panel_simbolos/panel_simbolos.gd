@@ -56,6 +56,7 @@ func _buscar_botones(nodo: Node) -> void:
 		_buscar_botones(hijo)
 
 func _on_presionado(simbolo: StringName, boton: BotonSimbolo) -> void:
+	Sonidos.reproducir("boton_puzzle", 10.0)
 	if _resuelto or _bloqueado:
 		return
 

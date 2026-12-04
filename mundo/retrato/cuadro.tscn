@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bn7lsu1mpwbm3" path="res://mundo/retrato/CuadroRetrato.gd" id="1_p3pc7"]
 [ext_resource type="Script" uid="uid://k3f1cmcexkun" path="res://objetos/fragmento/PiezaRetrato.gd" id="3_dcxsy"]
 [ext_resource type="Texture2D" uid="uid://daailc7d7mfrl" path="res://assets/texturas/imag.png" id="4_8qy42"]
+[ext_resource type="Script" path="res://mundo/resaltado/resaltado.gd" id="5_resal"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dcxsy"]
 points = PackedVector3Array(3.3405135, 4.0388303, -1.2819694, 2.9876711, 3.827118, -1.0539422, 3.3405135, 0.6070395, 2.1498213, 3.4527204, 4.021377, -1.4401847, -3.3411896, 4.0388303, -1.2819694, 2.9876711, 0.8350668, 1.9381089, -2.988347, 3.827118, -1.0539422, 3.4527204, 0.4488243, 2.1323683, -3.3411896, 0.6070395, 2.1498213, 3.4527204, 3.7349205, -1.7262621, -3.4527204, 4.021377, -1.4401847, -2.988347, 0.8350668, 1.9381089, 3.4527204, 0.16274689, 1.8459115, -3.4527204, 0.4488243, 2.1323683, 3.310096, 1.820023, 0.068740845, 2.6071146, 2.3166747, -0.42829013, -2.545604, 2.4009042, -0.51251984, -3.4527204, 3.7349205, -1.7262621, 3.0782473, 1.6557372, 0.2326473, -3.4527204, 0.16274689, 1.8459115, -3.2485855, 1.9038732, -0.015488744, -3.0167367, 1.7399669, 0.14841759)
@@ -70,5 +71,10 @@ script = ExtResource("3_dcxsy")
 textura = ExtResource("4_8qy42")
 indice = 5
 posicionar_en_cuadro = true
+
+[node name="Resaltado" type="Node3D" parent="." unique_id=1826403517]
+script = ExtResource("5_resal")
+senal_apagar = &"retrato_completado"
+solo_en = NodePath("../Sketchfab_Scene")
 
 [editable path="Sketchfab_Scene"]

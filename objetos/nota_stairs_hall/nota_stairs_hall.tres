@@ -5,15 +5,13 @@
 
 [resource]
 script = ExtResource("1_ae6bh")
-nombre = "¡Nunca olvides!"
+nombre = "Tu propio camino"
 icono = ExtResource("1_qmwa3")
 tipo = "nota"
-contenido = "Hay respuestas que ya encontraste, aunque quizás no recuerdes haberlas visto.
+contenido = "La casa te fue dejando su secreto en rojo, cuarto por cuarto, aunque quizás no te diste cuenta.
 
-Cada puerta, cada secreto y cada cosa que creíste dejar atrás tiene un propósito.
+Recuérdalo en el orden en que lo viste, del primero al último.
 
-La casa no olvida lo que haces... y pronto te pedirá recordarlo.
-
-No cometas el mismo error que yo.
+Lo que guardé en el sótano solo se abre así. Es lo único que puede sacarte de aquí.
 
 — Abuela Inés"

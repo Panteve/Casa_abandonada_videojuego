@@ -2,6 +2,8 @@ class_name Interactor
 extends Node
 
 signal apuntando_cambio(interactuable: bool)
+## El objeto interactuable al que apunta la mira (null si ninguno). Lo usa Resaltado.
+signal objetivo_cambio(objetivo: Object)
 
 
 @onready var rayo: RayCast3D = $"../Head/Camera3D/RayCast3D"
@@ -11,16 +13,23 @@ signal apuntando_cambio(interactuable: bool)
 
 
 var apuntando := false
+var _objetivo_actual: Object = null
 
 
 func _ready() -> void:
+	add_to_group("interactor")
 	rayo.add_exception(get_parent())
 
 func _process(_delta: float) -> void:
-	var ahora := es_interactuable(objetivo())
+	var o := objetivo()
+	var ahora := es_interactuable(o)
 	if ahora != apuntando:
 		apuntando = ahora
 		apuntando_cambio.emit(ahora)
+	var actual: Object = o if ahora else null
+	if actual != _objetivo_actual:
+		_objetivo_actual = actual
+		objetivo_cambio.emit(actual)
 
 func es_interactuable(o: Object) -> bool:
 	return o != null and (o.has_method("interactuar") or o.has_method("leer") or o.has_method("usar"))

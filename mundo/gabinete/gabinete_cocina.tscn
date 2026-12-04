@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://8k1oo777xje7" path="res://mundo/gabinete/gabinete.gd" id="1_5ma7m"]
 [ext_resource type="PackedScene" uid="uid://y36kdd8s32lo" path="res://assets/objetos/gabinet/gabinet.glb" id="1_ho4eu"]
 [ext_resource type="Script" uid="uid://cqj1dimanaptf" path="res://mundo/gabinete/PuertaGabinete.gd" id="3_50lf7"]
+[ext_resource type="Script" path="res://mundo/resaltado/resaltado.gd" id="4_resal"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fpbmp"]
 size = Vector3(1.9024658, 0.099121094, 2.8124695)
@@ -56,5 +57,9 @@ shape = SubResource("BoxShape3D_0wwjk")
 [node name="Piso" type="CollisionShape3D" parent="." unique_id=1023207972]
 transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, -0.0021311215, 0.69540465, 0.0089555085)
 shape = SubResource("BoxShape3D_g6jdx")
+
+[node name="Resaltado" type="Node3D" parent="." unique_id=1387520946]
+script = ExtResource("4_resal")
+senal_apagar = &"gabinete_abierto"
 
 [editable path="Sketchfab_Scene"]

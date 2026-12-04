@@ -36,6 +36,8 @@ var _parpadeo := 1.0
 var _proximo_parpadeo := 0.0
 var _muriendo := false
 var encendida := false             # estado real de la linterna (visible es solo el efecto)
+## La luz está cortada porque el jugador se agotó corriendo (la presencia lo usa para salir más cerca).
+var corte_cansancio := false
 
 func _ready() -> void:
 	spot_angle_attenuation = suavidad_borde
@@ -146,11 +148,37 @@ func apagar() -> void:
 
 
 func alternar() -> void:
+	if corte_cansancio:
+		return                      # le tiemblan las manos: no puede prenderla hasta que pase
 	if encendida:
 		apagar()
 	else:
 		encender()
 		Sonidos.reproducir("clic_linterna")
+
+
+## El jugador se agotó corriendo: la luz titila y se apaga un momento (le tiemblan las manos).
+## Es un apagado real, así que la presencia puede aparecer a su espalda mientras dura.
+func cortar_por_cansancio(segundos: float) -> void:
+	if not encendida or _muriendo or corte_cansancio:
+		return
+	corte_cansancio = true
+	var tween := create_tween()
+	tween.tween_callback(_titilar.bind(0.2))
+	tween.tween_interval(0.08)
+	tween.tween_callback(_titilar.bind(1.0))
+	tween.tween_interval(0.12)
+	tween.tween_callback(apagar)
+	tween.tween_interval(segundos)
+	tween.tween_callback(func() -> void:
+		corte_cansancio = false
+		encender()                  # si la batería se acabó, encender() no hace nada
+	)
+
+
+func _titilar(valor: float) -> void:
+	_parpadeo = valor
+	_actualizar()
 
 
 func _fijar(valor: bool) -> void:

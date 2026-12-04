@@ -1,18 +1,10 @@
 class_name Relato
 extends Control
-## Pantalla de texto narrado (prólogo y epílogo): todas las frases aparecen juntas, de una vez,
-## con un desvanecido. Al final puede mostrar una "página final" (por ejemplo, los controles)
-## que espera un clic, y después cambia de escena.
-##
-## Espacio, Enter o clic: continúa.  Esc: salta todo.
 
 @export_multiline var frases: PackedStringArray = []
-## Texto que queda fijo al final hasta que el jugador haga clic (vacío = no hay).
-## Si el nodo "Pagina" no es una etiqueta sino un diseño propio (como los controles del
-## prólogo), se muestra ese diseño y este texto no se usa.
+
 @export_multiline var pagina_final := ""
 @export_file("*.tscn") var escena_siguiente := ""
-## Bucle del catálogo de Sonidos que suena de fondo (vacío = ninguno).
 @export var musica: StringName = &""
 @export var volumen_musica := -12.0
 
@@ -20,12 +12,11 @@ extends Control
 @export_range(0.0, 3.0, 0.05, "suffix:s") var espera_inicial: float = 0.8
 @export_range(0.05, 3.0, 0.05, "suffix:s") var aparecer: float = 0.8
 @export_range(0.05, 3.0, 0.05, "suffix:s") var desvanecer: float = 0.4
-## Cuánto se queda el texto en pantalla: un mínimo, más un poco por cada letra.
 @export_range(0.5, 20.0, 0.1, "suffix:s") var minimo_en_pantalla: float = 4.0
 @export_range(0.0, 0.2, 0.005, "suffix:s") var por_letra: float = 0.04
 
 @onready var lineas: VBoxContainer = $Lineas
-@onready var molde: Label = $Lineas/Molde    # cada frase es una copia de esta etiqueta
+@onready var molde: Label = $Lineas/Molde  
 @onready var pagina: Control = $Pagina
 @onready var pista: Label = $Pista
 
@@ -96,7 +87,6 @@ func _nuevo_tween() -> void:
 	_tween = create_tween()
 
 
-# Se usa _input y no _unhandled_input: los nodos de la pantalla (Control) se quedaban con el clic.
 func _input(event: InputEvent) -> void:
 	if _saliendo:
 		return

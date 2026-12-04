@@ -1,6 +1,9 @@
 class_name Puerta
 extends AnimatableBody3D
 
+## Se emite al empezar a abrirse (la usa, por ejemplo, una Aparicion).
+signal se_abrio
+
 @export var llave_requerida: Item
 @export var cuadro_que_abre: CuadroRetrato
 @export_range(-180.0, 180.0, 1.0, "suffix:°") var angulo_apertura: float = -110.0
@@ -51,6 +54,7 @@ func abrir() -> void:
 	if abierta:
 		return
 	abierta = true
+	se_abrio.emit()
 	sonido.play()
 	Pensamientos.decir(pensamiento_al_abrir)
 	Pensamientos.fijar_objetivo(objetivo_al_abrir)

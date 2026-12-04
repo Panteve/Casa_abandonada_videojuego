@@ -40,6 +40,7 @@
 [ext_resource type="Resource" path="res://objetos/llave_maestra/llave_maestra.tres" id="91_maestra"]
 [ext_resource type="Resource" uid="uid://d30kqofs3n6tl" path="res://objetos/nota_sotano/nota_sotano.tres" id="92_nota_sotano"]
 [ext_resource type="Script" uid="uid://b2mqu2fphwumk" path="res://mundo/sotano/umbral_persecucion.gd" id="93_umbral"]
+[ext_resource type="Script" uid="uid://hawci4lpomxp" path="res://mundo/aparicion/aparicion.gd" id="94_aparicion"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_uxa2c"]
 
@@ -116,6 +117,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lun7l")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zona_pasillo"]
+size = Vector3(2, 2.5, 1.5)
 
 [node name="Main" type="Node3D" unique_id=1245151571]
 
@@ -335,3 +339,23 @@ item = ExtResource("40_h8e4i")
 
 [node name="Bateria2" parent="." unique_id=988811664 instance=ExtResource("21_getpj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.551733, -6.349659, -0.7452629)
+
+[node name="Apariciones" type="Node3D" parent="." unique_id=1730558214]
+
+[node name="Aparicion_sala" type="Node3D" parent="Apariciones" unique_id=1730558215 node_paths=PackedStringArray("origen")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -2.9)
+script = ExtResource("94_aparicion")
+origen = NodePath("../../Cocina/Puerta_cocina")
+
+[node name="Aparicion_pasillo" type="Node3D" parent="Apariciones" unique_id=1730558216 node_paths=PackedStringArray("zona")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, -7.4)
+script = ExtResource("94_aparicion")
+zona = NodePath("../Zona_pasillo")
+retraso = 0.0
+duracion = 1.5
+
+[node name="Zona_pasillo" type="Area3D" parent="Apariciones" unique_id=1730558217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.25, -7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Apariciones/Zona_pasillo" unique_id=1730558218]
+shape = SubResource("BoxShape3D_zona_pasillo")

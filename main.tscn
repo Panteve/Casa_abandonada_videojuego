@@ -11,7 +11,7 @@
 [ext_resource type="Resource" uid="uid://bk4b28daoofkf" path="res://objetos/llave_cocina/llave_primer_nivel.tres" id="9_llave"]
 [ext_resource type="PackedScene" uid="uid://ecvculwpm1qv" path="res://mundo/comoda/comoda.tscn" id="10_4c57u"]
 [ext_resource type="Texture2D" uid="uid://cqfol0swf8pq8" path="res://assets/texturas/simbolo_ojo.png" id="11_efxa6"]
-[ext_resource type="PackedScene" uid="uid://dd0jvr0c534s6" path="res://mundo/panel_simbolos/panel_simbolos.tscn" id="12_cegan"]
+[ext_resource type="PackedScene" path="res://mundo/panel_simbolos/panel_simbolos.tscn" id="12_cegan"]
 [ext_resource type="Script" uid="uid://blbc1uspgt1fw" path="res://mundo/simbolos.gd" id="12_vivmo"]
 [ext_resource type="Texture2D" uid="uid://d1ycq350df5ce" path="res://assets/texturas/simbolo_luna.png" id="12_w48qg"]
 [ext_resource type="Texture2D" uid="uid://ck52ltpqgrrwv" path="res://assets/texturas/simbolo_puerta.png" id="13_vivmo"]
@@ -36,6 +36,9 @@
 [ext_resource type="PackedScene" uid="uid://bjqauh7tpmac4" path="res://mundo/cofre/cofre.tscn" id="35_0rl1p"]
 [ext_resource type="Texture2D" uid="uid://c7lsj72ftscde" path="res://assets/escenarios/free-abandoned-apartment/source/Abandoned_Apartment_Floor_01_D_Scratches_Door.png" id="39_come4"]
 [ext_resource type="Resource" uid="uid://b0hepbttj4duh" path="res://objetos/nota_stairs_hall/nota_stairs_hall.tres" id="40_h8e4i"]
+[ext_resource type="Script" uid="uid://cg8ri5ch1cxqx" path="res://Maniqui_manager.gd" id="43_gngh3"]
+[ext_resource type="PackedScene" uid="uid://dfplxhfl07268" path="res://mundo/maniqui/maniqui.tscn" id="44_0n3wm"]
+[ext_resource type="Script" uid="uid://ckmeumq3x17nq" path="res://ZonaManiqui.gd" id="45_0n3wm"]
 [ext_resource type="PackedScene" path="res://mundo/candado/candado.tscn" id="90_candado"]
 [ext_resource type="Resource" path="res://objetos/llave_maestra/llave_maestra.tres" id="91_maestra"]
 [ext_resource type="Resource" uid="uid://d30kqofs3n6tl" path="res://objetos/nota_sotano/nota_sotano.tres" id="92_nota_sotano"]
@@ -157,9 +160,18 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lun7l")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ostoq"]
+size = Vector3(0.7450714, 2.056015, 0.028839111)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0n3wm"]
+size = Vector3(0.9075203, 2.056015, 0.028839111)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ajtct"]
+size = Vector3(0.7805176, 2.0361633, 0.033203125)
+
 [node name="Main" type="Node3D" unique_id=1245151571]
 
-[node name="CharacterBody3D" parent="." unique_id=1546771484 instance=ExtResource("1_pjrb6")]
+[node name="CharacterBody3D" parent="." unique_id=1546771484 groups=["jugador"] instance=ExtResource("1_pjrb6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.354127, 0.88320637, -2.09017)
 
 [node name="Escenario" parent="." unique_id=373970047 instance=ExtResource("2_wbnyf")]
@@ -433,3 +445,57 @@ angulo_apertura = 110.0
 [node name="DECAL_Door_Scratch_Main" type="MeshInstance3D" parent="Final/Puerta" unique_id=1396608053]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.46929407, 1.25, -0.03376645)
 mesh = SubResource("ArrayMesh_h8e4i")
+
+[node name="Posiciones_maniqui" type="Node3D" parent="." unique_id=2077832248]
+
+[node name="posicion1" type="Marker3D" parent="Posiciones_maniqui" unique_id=2062649444]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.871, 0.85, -13.682)
+
+[node name="posicion2" type="Marker3D" parent="Posiciones_maniqui" unique_id=697449622]
+transform = Transform3D(0.23540096, 0, 0.9718983, 0, 1, 0, -0.9718983, 0, 0.23540096, 2.378, 0.85, -9.755)
+
+[node name="posicion3" type="Marker3D" parent="Posiciones_maniqui" unique_id=380706604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.981, 0.85, -9.225)
+
+[node name="ManiquiManager" type="Node3D" parent="." unique_id=680491963 node_paths=PackedStringArray("maniqui", "posiciones")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9424489, 0.86906886, -13.5684185)
+script = ExtResource("43_gngh3")
+maniqui = NodePath("Maniqui")
+posiciones = [NodePath("../Posiciones_maniqui/posicion1"), NodePath("../Posiciones_maniqui/posicion2"), NodePath("../Posiciones_maniqui/posicion3")]
+metadata/_custom_type_script = "uid://cg8ri5ch1cxqx"
+
+[node name="Maniqui" parent="ManiquiManager" unique_id=175214317 instance=ExtResource("44_0n3wm")]
+transform = Transform3D(-0.99953383, 0, 0.03053039, 0, 1, 0, -0.03053039, 0, -0.99953383, 0, 0, -0.039852142)
+visible = false
+
+[node name="Zonas" type="Node3D" parent="." unique_id=1245650089]
+
+[node name="ZonaBaño" type="Area3D" parent="Zonas" unique_id=882030528 node_paths=PackedStringArray("manager")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4073715, 0, -8.293726)
+script = ExtResource("45_0n3wm")
+tipo = 1
+activar_al_salir = true
+manager = NodePath("../../ManiquiManager")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zonas/ZonaBaño" unique_id=847300789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09525299, 1.029335, 0.29899406)
+shape = SubResource("BoxShape3D_ostoq")
+
+[node name="ZonaHabitacion" type="Area3D" parent="Zonas" unique_id=2002449431 node_paths=PackedStringArray("manager")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9761066, 0, -8.293726)
+script = ExtResource("45_0n3wm")
+manager = NodePath("../../ManiquiManager")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zonas/ZonaHabitacion" unique_id=1902585550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007825851, 1.029335, 0.29899406)
+shape = SubResource("BoxShape3D_0n3wm")
+
+[node name="ZonaUtiles" type="Area3D" parent="Zonas" unique_id=1048124566 node_paths=PackedStringArray("manager")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.028772, 0, -8.296515)
+script = ExtResource("45_0n3wm")
+tipo = 1
+manager = NodePath("../../ManiquiManager")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zonas/ZonaUtiles" unique_id=1622039082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028442383, 1.0405426, 0.27083874)
+shape = SubResource("BoxShape3D_ajtct")

@@ -11,7 +11,7 @@
 [ext_resource type="Resource" uid="uid://bk4b28daoofkf" path="res://objetos/llave_cocina/llave_primer_nivel.tres" id="9_llave"]
 [ext_resource type="PackedScene" uid="uid://ecvculwpm1qv" path="res://mundo/comoda/comoda.tscn" id="10_4c57u"]
 [ext_resource type="Texture2D" uid="uid://cqfol0swf8pq8" path="res://assets/texturas/simbolo_ojo.png" id="11_efxa6"]
-[ext_resource type="PackedScene" path="res://mundo/panel_simbolos/panel_simbolos.tscn" id="12_cegan"]
+[ext_resource type="PackedScene" uid="uid://dd0jvr0c534s6" path="res://mundo/panel_simbolos/panel_simbolos.tscn" id="12_cegan"]
 [ext_resource type="Script" uid="uid://blbc1uspgt1fw" path="res://mundo/simbolos.gd" id="12_vivmo"]
 [ext_resource type="Texture2D" uid="uid://d1ycq350df5ce" path="res://assets/texturas/simbolo_luna.png" id="12_w48qg"]
 [ext_resource type="Texture2D" uid="uid://ck52ltpqgrrwv" path="res://assets/texturas/simbolo_puerta.png" id="13_vivmo"]
@@ -333,8 +333,5 @@ mesh = SubResource("ArrayMesh_h8e4i")
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 15.495363, 0.5, -13.114063)
 item = ExtResource("40_h8e4i")
 
-[node name="Bateria" parent="." unique_id=1202569932 instance=ExtResource("21_getpj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7867985, 0.77912986, -13.2377205)
-
 [node name="Bateria2" parent="." unique_id=988811664 instance=ExtResource("21_getpj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.772598, -6.349659, -0.7452629)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.551733, -6.349659, -0.7452629)

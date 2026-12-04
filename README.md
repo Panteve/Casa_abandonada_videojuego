@@ -26,10 +26,9 @@ No hay combate. Se explora cada habitación, se examinan los objetos que no tien
 |---|---|
 | Moverse | `W` `A` `S` `D` |
 | Mirar | Mouse |
-| Interactuar / recoger | Clic izquierdo |
-| Usar el objeto seleccionado (por ejemplo, una llave en una puerta) | `E` |
+| Correr (mientras dure el aguante) | `Shift` |
+| Interactuar, recoger, leer notas y usar el objeto seleccionado (por ejemplo, una llave en una puerta) | Clic izquierdo |
 | Linterna | `F` |
-| Leer una nota | Clic derecho |
 | Pausa y opciones | `Esc` |
 
 ## Estado actual

@@ -43,12 +43,15 @@ func item_seleccionado() -> Item:
 func consumir_seleccionado() -> void:
 	inventario.quitar(inventario.seleccionado)
 
+## Todo va con el clic izquierdo: recoger/interactuar, leer o usar el objeto seleccionado.
 func interactuar() -> void:
 	var o := objetivo()
 	if o != null and o.has_method("interactuar"):
 		o.call("interactuar", self)
 	elif o != null and o.has_method("leer"):
 		o.call("leer", self)
+	elif o != null and o.has_method("usar"):
+		o.call("usar", self)    # puertas, gabinete: usa el objeto seleccionado del inventario
 
 func usar() -> void:
 	var o := objetivo()

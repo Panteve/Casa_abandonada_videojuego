@@ -98,9 +98,6 @@ func _input(event: InputEvent) -> void:
 	if _mirada_forzada:
 		return    # ni linterna ni interactuar: ya no hay nada que hacer
 
-	if event.is_action_pressed("abrir"):
-		interactor.usar()
-
 	if event.is_action_pressed("interactuar"):
 		interactor.interactuar()
 

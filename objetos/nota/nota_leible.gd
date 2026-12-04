@@ -1,6 +1,6 @@
 class_name NotaLeible
 extends Area3D
-## Nota fija en el mundo: no se recoge, se lee con clic derecho.
+## Nota fija en el mundo: no se recoge, se lee con clic izquierdo.
 
 ## Item de tipo "nota" que aporta el título y el texto.
 @export var item: Item

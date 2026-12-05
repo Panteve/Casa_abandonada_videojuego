@@ -163,9 +163,6 @@ shadow_mesh = SubResource("ArrayMesh_lun7l")
 [sub_resource type="BoxShape3D" id="BoxShape3D_ostoq"]
 size = Vector3(0.7450714, 2.056015, 0.028839111)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_0n3wm"]
-size = Vector3(0.9075203, 2.056015, 0.028839111)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_ajtct"]
 size = Vector3(0.7805176, 2.0361633, 0.033203125)
 
@@ -473,7 +470,6 @@ visible = false
 [node name="ZonaBaño" type="Area3D" parent="Zonas" unique_id=882030528 node_paths=PackedStringArray("manager")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4073715, 0, -8.293726)
 script = ExtResource("45_0n3wm")
-tipo = 1
 activar_al_salir = true
 manager = NodePath("../../ManiquiManager")
 
@@ -481,19 +477,9 @@ manager = NodePath("../../ManiquiManager")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09525299, 1.029335, 0.29899406)
 shape = SubResource("BoxShape3D_ostoq")
 
-[node name="ZonaHabitacion" type="Area3D" parent="Zonas" unique_id=2002449431 node_paths=PackedStringArray("manager")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9761066, 0, -8.293726)
-script = ExtResource("45_0n3wm")
-manager = NodePath("../../ManiquiManager")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Zonas/ZonaHabitacion" unique_id=1902585550]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007825851, 1.029335, 0.29899406)
-shape = SubResource("BoxShape3D_0n3wm")
-
 [node name="ZonaUtiles" type="Area3D" parent="Zonas" unique_id=1048124566 node_paths=PackedStringArray("manager")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.028772, 0, -8.296515)
 script = ExtResource("45_0n3wm")
-tipo = 1
 manager = NodePath("../../ManiquiManager")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Zonas/ZonaUtiles" unique_id=1622039082]

@@ -1,13 +1,6 @@
 
 extends Area3D
 
-enum TipoActivacion {
-	PRIMERA_APARICION,
-	SIGUIENTE_APARICION
-}
-
-@export var tipo: TipoActivacion
-
 @export var activar_al_salir: bool = false
 
 @export var manager: ManiquiManager
@@ -42,8 +35,4 @@ func activar_zona(body):
 		return
 
 	ya_activada = true
-
-	if tipo == TipoActivacion.PRIMERA_APARICION:
-		manager.primera_aparicion()
-	else:
-		manager.siguiente_aparicion()
+	manager.siguiente_aparicion()

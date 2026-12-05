@@ -1,4 +1,3 @@
-
 extends Area3D
 
 @export var activar_al_salir: bool = false

@@ -17,6 +17,8 @@ signal retrato_completado
 
 var piezas_colocadas: Array[bool] = []
 
+func esta_completo() -> bool:
+	return not piezas_colocadas.has(false)
 
 func _ready() -> void:
 	piezas_colocadas.resize(visuales.size())
@@ -26,7 +28,10 @@ func _ready() -> void:
 
 
 func interactuar(interactor: Interactor) -> void:
-
+	if esta_completo():
+		Pensamientos.decir(pensamiento_completo)
+		return
+		
 	var item := interactor.item_seleccionado()
 
 	# Comprobar que hay un objeto seleccionado.
@@ -59,7 +64,7 @@ func interactuar(interactor: Interactor) -> void:
 
 
 
-	if not piezas_colocadas.has(false):
+	if esta_completo():
 		Pensamientos.decir(pensamiento_completo)
 		retrato_completado.emit()
 	else:

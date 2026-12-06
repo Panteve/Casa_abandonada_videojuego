@@ -474,6 +474,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4073715, 0, -8.293726)
 script = ExtResource("45_0n3wm")
 activar_al_salir = true
 manager = NodePath("../../ManiquiManager")
+aparicion = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Zonas/ZonaBaño" unique_id=847300789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09525299, 1.029335, 0.29899406)
@@ -483,6 +484,7 @@ shape = SubResource("BoxShape3D_ostoq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.028772, 0, -8.296515)
 script = ExtResource("45_0n3wm")
 manager = NodePath("../../ManiquiManager")
+aparicion = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Zonas/ZonaUtiles" unique_id=1622039082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028442383, 1.0405426, 0.27083874)

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cfo555l15vieg"]
 
 [ext_resource type="PackedScene" uid="uid://c030nkbiuyobm" path="res://assets/objetos/knife/old_simple_knife.glb" id="1_84yac"]
-[ext_resource type="Script" uid="uid://b16xau6b8367m" path="res://inventario/recogible.gd" id="1_b7w8x"]
+[ext_resource type="Script" uid="uid://b16xau6b8367m" path="res://sistemas/inventario/recogible.gd" id="1_b7w8x"]
 [ext_resource type="Resource" uid="uid://bsgp3507f2y4" path="res://objetos/cuchillo/cuchillo.tres" id="2_iiv2w"]
-[ext_resource type="Script" uid="uid://b1wjmh1elw2vb" path="res://objetos/nota/destello.gd" id="3_destello"]
+[ext_resource type="Script" uid="uid://b1wjmh1elw2vb" path="res://sistemas/interaccion/destello.gd" id="3_destello"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ostoq"]
 radius = 0.09667969

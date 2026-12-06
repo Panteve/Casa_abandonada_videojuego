@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdbr6oahrs7nd" path="res://objetos/bateria/bateria_recarga.gd" id="1_38tr3"]
 [ext_resource type="PackedScene" uid="uid://dywbuek4yddso" path="res://assets/objetos/bateria/battery.glb" id="2_kls0n"]
-[ext_resource type="Script" path="res://objetos/nota/destello.gd" id="3_destello"]
+[ext_resource type="Script" uid="uid://b1wjmh1elw2vb" path="res://sistemas/interaccion/destello.gd" id="3_destello"]
 
 [sub_resource type="SphereShape3D" id="Forma_pila"]
 radius = 0.18

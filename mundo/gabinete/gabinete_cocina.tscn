@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://8k1oo777xje7" path="res://mundo/gabinete/gabinete.gd" id="1_5ma7m"]
 [ext_resource type="PackedScene" uid="uid://y36kdd8s32lo" path="res://assets/objetos/gabinet/gabinet.glb" id="1_ho4eu"]
 [ext_resource type="Script" uid="uid://cqj1dimanaptf" path="res://mundo/gabinete/PuertaGabinete.gd" id="3_50lf7"]
-[ext_resource type="Script" path="res://mundo/resaltado/resaltado.gd" id="4_resal"]
+[ext_resource type="Script" uid="uid://ne4cb6qa0qj3" path="res://sistemas/interaccion/resaltado.gd" id="4_resal"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fpbmp"]
 size = Vector3(1.9024658, 0.099121094, 2.8124695)

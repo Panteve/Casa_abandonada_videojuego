@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://hfqdhp0w3kva" path="res://assets/objetos/paper.glb" id="1_krmi2"]
 [ext_resource type="Script" uid="uid://2fo0hkmi8k81" path="res://objetos/nota/nota_leible.gd" id="1_r3rr0"]
-[ext_resource type="Script" uid="uid://b1wjmh1elw2vb" path="res://objetos/nota/destello.gd" id="2_destello"]
+[ext_resource type="Script" uid="uid://b1wjmh1elw2vb" path="res://sistemas/interaccion/destello.gd" id="2_destello"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ajtct"]
 size = Vector3(7.584, 0.2, 5.762)

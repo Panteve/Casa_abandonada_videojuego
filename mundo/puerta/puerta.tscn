@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://scrot3rkbn31" path="res://assets/escenarios/free-abandoned-apartment/source/Abandoned_Apartment_Floor_01_painted_plaster_wall_R.png" id="2_7al5a"]
 [ext_resource type="Texture2D" uid="uid://cg765fays7rnm" path="res://assets/escenarios/free-abandoned-apartment/source/Abandoned_Apartment_Floor_01_painted_plaster_wall_N.png" id="3_b8x6m"]
 [ext_resource type="Script" uid="uid://cspvqff1ijx0g" path="res://mundo/puerta/puerta.gd" id="4_7al5a"]
-[ext_resource type="AudioStream" uid="uid://cvqgu0prdyn3m" path="res://assets/Audios/dragon-studio-opening-door-450444.mp3" id="5_5hqav"]
+[ext_resource type="AudioStream" uid="uid://cvqgu0prdyn3m" path="res://assets/audio/sfx/mundo/dragon-studio-opening-door-450444.mp3" id="5_5hqav"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbc26"]
 resource_name = "M_Wood_Door"

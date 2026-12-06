@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://b0hepbttj4duh"]
 
-[ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://inventario/item.gd" id="1_ae6bh"]
+[ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://sistemas/inventario/item.gd" id="1_ae6bh"]
 [ext_resource type="Texture2D" uid="uid://b0pxxcyira54n" path="res://objetos/nota/nota.png" id="1_qmwa3"]
 
 [resource]

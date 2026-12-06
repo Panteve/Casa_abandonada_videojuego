@@ -25,7 +25,7 @@ extends Node3D
 
 const RUTAS_POR_DEFECTO := [
 	"res://assets/modelos/personajes/fantasma/fantasma_animado.glb",
-	"res://presencia/presencia.tscn",
+	"res://presencia/fantasma.tscn",
 	"res://fantasma_animado.glb",
 ]
 
@@ -80,7 +80,7 @@ func _crear_fantasma() -> void:
 		primero = false
 	if not primero and caja.size.y > 0.001:
 		var escala := altura / caja.size.y
-		fantasma.scale *= escala    # se multiplica: presencia.tscn ya viene escalada a 0.045
+		fantasma.scale *= escala    # se multiplica: fantasma.tscn ya viene escalada a 0.045
 		fantasma.position = punto.position - Vector3(
 				caja.get_center().x * escala, caja.position.y * escala, 0.0)
 

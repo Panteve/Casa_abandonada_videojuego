@@ -1,11 +1,29 @@
 class_name Presencia
 extends Node
+## La presencia: cuando la linterna se apaga, el fantasma aparece a la espalda del jugador
+## y lo sigue hasta alcanzarlo. Aquí están solo las reglas y el movimiento.
+## El modelo es fantasma.gd y lo que se siente (latido, color) es efectos_presencia.gd.
 
-signal aviso  
-signal alcanzado 
+signal aparecio
+signal se_fue
+## La luz la espantó estando a esta cercanía (0 = lejos, 1 = encima).
+signal espantada(cercania: float)
+signal aviso
+signal alcanzado
+## Pasó el retraso y arrancó la persecución final.
+signal persecucion_empezo
+
+enum Estado {
+	DORMIDA,                ## Linterna encendida: no está.
+	ACECHANDO,              ## Linterna apagada: sigue al jugador.
+	SENTENCIA,              ## Sin batería y muy cerca: ya no hay escape.
+	ESPERANDO_PERSECUCION,  ## Cruzó el sótano con la llave: arranca en un momento.
+	PERSECUCION,            ## Lo persigue sin importar la luz.
+	TERMINADA,              ## El jugador salió de la casa: no vuelve.
+}
 
 @export_group("Fantasma")
-@export var escena_fantasma: PackedScene = preload("res://presencia/presencia.tscn")
+@export var escena_fantasma: PackedScene = preload("res://presencia/fantasma.tscn")
 @export var animacion: StringName = &"Take 001"
 @export var visible_en_oscuridad := true
 @export_range(0.0, 1.0) var opacidad := 0.75
@@ -24,244 +42,176 @@ signal alcanzado
 @export_range(1.0, 20.0, 0.5, "suffix:m") var distancia_sentencia: float = 5.0
 @export_range(0.0, 3.0, 0.05, "suffix:s") var espera_sentencia: float = 0.6
 @export_range(1.0, 20.0, 0.5, "suffix:m/s") var velocidad_sentencia: float = 7.0
-@export_group("")
 
 @export_group("Persecución final")
-@export var objeto_persecucion: Item = preload("res://recogibles/datos/llaves/llave_maestra.tres")
 @export var retraso_persecucion: float = 0.5
 @export_range(1.0, 30.0, 0.5, "suffix:m") var distancia_persecucion: float = 7.0
 @export_range(0.5, 5.0, 0.05, "suffix:m/s") var velocidad_persecucion: float = 2.0
-@export var pensamiento_persecucion := "¿Qué fue eso…? ¡Tengo que salir ya!"
-@export var objetivo_persecucion := "Tengo que llegar a la puerta principal. Sin detenerme."
+@export_group("")
 
-@export_group("Efecto")
-@export var saturacion_minima: float = 0.0
-@export var cercania_suspiro := 0.4
-@export var pausa_suspiro := 20.0          
-var _ultimo_suspiro := -999.0
-
-var activa := false
-var persiguiendo := false
+var estado := Estado.DORMIDA
+## Qué tan cerca está, de 0 (lejos) a 1 (encima). Lo leen la cámara, la viñeta y los efectos.
 var cercania := 0.0
-## Sin batería y muy cerca: ya no hay escape.
-var sentenciado := false
-## El jugador ya salió de la casa: la presencia no vuelve a aparecer por la linterna.
-var terminada := false
-var _espera_sentencia := 0.0
+## Si el fantasma está afuera y moviéndose.
+var activa: bool:
+	get:
+		return estado in [Estado.ACECHANDO, Estado.SENTENCIA, Estado.PERSECUCION]
 
-var _jugador: CharacterBody3D
-var _fantasma: Node3D
-var _anim: AnimationPlayer
+var _jugador: Jugador
+var _fantasma: Fantasma
 var _luz: LuzJugador
 var _aviso_emitido := false
-var _env: Environment
-var _saturacion_base := 0.8
+var _espera_sentencia := 0.0
 
 
 func _ready() -> void:
-	_jugador = get_parent() as CharacterBody3D
-	set_process(false)  
+	_jugador = get_parent() as Jugador
+	set_process(false)
 	_crear_fantasma()
 	_preparar.call_deferred()
 
 
 func _preparar() -> void:
-	var nodo := get_tree().root.find_child("WorldEnvironment", true, false)
-	if nodo is WorldEnvironment and nodo.environment:
-		_env = nodo.environment
-		_saturacion_base = _env.adjustment_saturation
-
-	_luz = get_tree().get_first_node_in_group("linterna") as LuzJugador
+	_luz = _jugador.luz
 	if _luz == null:
 		return
 	_luz.cambio_encendida.connect(_on_linterna_cambio)
 	if not _luz.encendida:
-		activar()
+		_aparecer(Estado.ACECHANDO)
 
 
 func _on_linterna_cambio(encendida: bool) -> void:
-	if persiguiendo or sentenciado:
-		return    # ya no le importa la luz
-	if encendida:
-		if activa:
-			var ahora := Time.get_ticks_msec() / 100.0
-			if cercania >= cercania_suspiro and ahora - _ultimo_suspiro >= pausa_suspiro:
-				_ultimo_suspiro = ahora
-				Sonidos.reproducir("respiracion", -20.0)
-			desactivar()
-	else:
-		activar()
+	match estado:
+		Estado.DORMIDA:
+			if not encendida:
+				_aparecer(Estado.ACECHANDO)
+		Estado.ACECHANDO:
+			if encendida:
+				espantada.emit(cercania)
+				_irse()
+		# En sentencia, persecución o terminada la luz ya no le importa.
 
 
-func activar() -> void:
-	if terminada or activa or _jugador == null or not is_inside_tree():
+# --- Persecución final y final del juego (los llaman umbral_persecucion.gd y final_salida.gd) ---
+
+func iniciar_persecucion() -> void:
+	if estado in [Estado.ESPERANDO_PERSECUCION, Estado.PERSECUCION, Estado.TERMINADA]:
 		return
-	activa = true
+	_irse(Estado.ESPERANDO_PERSECUCION)
+	await get_tree().create_timer(retraso_persecucion, false).timeout
+	if not is_inside_tree() or estado != Estado.ESPERANDO_PERSECUCION:
+		return
+	_aparecer(Estado.PERSECUCION)
+	persecucion_empezo.emit()
+
+
+## Para cuando el jugador escapa por la puerta principal.
+func terminar_persecucion() -> void:
+	_irse(Estado.DORMIDA)
+
+
+## Para el final: se apaga y ya no reacciona a la linterna.
+func terminar_para_siempre() -> void:
+	_irse(Estado.TERMINADA)
+
+
+# --- Aparecer, moverse e irse ---
+
+func _aparecer(nuevo: Estado) -> void:
+	if not is_inside_tree():
+		return
+	estado = nuevo
 	_aviso_emitido = false
 	if _fantasma:
 		# Aparece a la espalda del jugador (+Z local es "atrás").
 		var atras := _jugador.global_transform.basis.z
 		atras.y = 0.0
 		var distancia := distancia_aparicion
-		if persiguiendo:
+		if estado == Estado.PERSECUCION:
 			distancia = distancia_persecucion
 		elif _luz and _luz.corte_cansancio:
 			distancia = distancia_aparicion_cansancio    # se agotó corriendo: sale más cerca
-		atras = atras.normalized() * distancia
-		_fantasma.global_position = _jugador.global_position + atras + Vector3.UP * desfase_altura
-		_mirar_hacia(_jugador.global_position)
-		_mostrar_fantasma()
-	Sonidos.bucle_iniciar("latido", -20.0)
+		_fantasma.global_position = _jugador.global_position + atras.normalized() * distancia \
+				+ Vector3.UP * desfase_altura
+		_fantasma.mirar_hacia(_jugador.global_position)
+		_fantasma.mostrar(animacion)
 	set_process(true)
+	aparecio.emit()
 
 
-func desactivar() -> void:
-	sentenciado = false
-	Sonidos.bucle_detener("latido")
-	activa = false
+func _irse(siguiente := Estado.DORMIDA) -> void:
+	estado = siguiente
 	set_process(false)
 	_aviso_emitido = false
-	_ocultar_fantasma()
-	_aplicar_efectos(distancia_aparicion)
+	cercania = 0.0
+	if _fantasma:
+		_fantasma.ocultar()
+	se_fue.emit()
 
 
 func _process(delta: float) -> void:
 	if _fantasma == null:
 		return
-
 	var objetivo := _jugador.global_position
 	var hacia := objetivo - _fantasma.global_position
 	hacia.y = 0.0
 	var distancia := hacia.length()
 
-	var v := velocidad
-	var vel_jugador := Vector2(_jugador.velocity.x, _jugador.velocity.z).length()
-	var caminar = _jugador.get("speed")
-	if caminar != null:
-		vel_jugador = minf(vel_jugador, float(caminar))
-	if not sentenciado and not persiguiendo and _luz and _luz.bateria <= 0.0 \
-			and distancia <= distancia_sentencia:
+	if estado == Estado.ACECHANDO and _luz and _luz.bateria <= 0.0 and distancia <= distancia_sentencia:
 		_sentenciar()
-	if sentenciado:
-		_espera_sentencia -= delta
-		v = 0.0 if _espera_sentencia > 0.0 else velocidad_sentencia
-	elif persiguiendo:
-		v = velocidad_persecucion
-	elif vel_jugador > 0.5:
-		v = maxf(velocidad * multiplicador_moviendose, vel_jugador * ventaja_sobre_jugador)
+
+	var v := _velocidad(delta)
 	if distancia > 0.001:
 		_fantasma.global_position += hacia / distancia * minf(v * delta, distancia)
 	_fantasma.global_position.y = objetivo.y + desfase_altura
-	_mirar_hacia(objetivo)
+	_fantasma.mirar_hacia(objetivo)
+
+	var lejos := distancia_persecucion if estado == Estado.PERSECUCION else distancia_aparicion
+	cercania = clampf(1.0 - distancia / lejos, 0.0, 1.0)
 
 	if not _aviso_emitido and distancia <= distancia_aviso:
 		_aviso_emitido = true
 		aviso.emit()
-
 	if distancia <= distancia_atrapa:
-		desactivar()
-		
+		_irse()
 		alcanzado.emit()
-		if not persiguiendo and _luz and not _luz.encendida:
-			activar.call_deferred()
-		return
-	_aplicar_efectos(distancia)
 
+
+func _velocidad(delta: float) -> float:
+	match estado:
+		Estado.SENTENCIA:
+			_espera_sentencia -= delta
+			return 0.0 if _espera_sentencia > 0.0 else velocidad_sentencia
+		Estado.PERSECUCION:
+			return velocidad_persecucion
+	# Acechando: si el jugador se mueve, va un poco más rápido que él (sin contar si corre).
+	var vel_jugador := minf(Vector2(_jugador.velocity.x, _jugador.velocity.z).length(), _jugador.speed)
+	if vel_jugador > 0.5:
+		return maxf(velocidad * multiplicador_moviendose, vel_jugador * ventaja_sobre_jugador)
+	return velocidad
 
 
 ## Sin batería y la presencia ya está encima: se acabó. Voltea la cámara del jugador hacia ella,
 ## la deja quieta un instante para que la vea y luego se lanza.
 func _sentenciar() -> void:
-	sentenciado = true
+	estado = Estado.SENTENCIA
 	_espera_sentencia = espera_sentencia
-	if _jugador.has_method("forzar_mirada"):
-		_jugador.forzar_mirada(_fantasma)
-	Sonidos.bucle_ajustar("latido", 0.0, 1.6)
+	_jugador.forzar_mirada(_fantasma)
 	Sonidos.reproducir("grito")
 
 
-func iniciar_persecucion() -> void:
-	if persiguiendo:
-		return
-	persiguiendo = true
-	desactivar() 
-	await get_tree().create_timer(retraso_persecucion, false).timeout
-	if not is_inside_tree():
-		return
-	Pensamientos.decir(pensamiento_persecucion)
-	Pensamientos.fijar_objetivo(objetivo_persecucion)
-	activar()
-
-
-## Para cuando el jugador escapa por la puerta principal.
-func terminar_persecucion() -> void:
-	persiguiendo = false
-	desactivar()
-
-
-## Para el final: se apaga y ya no reacciona a la linterna.
-func terminar_para_siempre() -> void:
-	terminada = true
-	terminar_persecucion()
-
-
-# --- Fantasma (modelo) ---
 #PROMPT: Como podria hacer una mecanica para que la escena del fantasma siga al jugador
 #cada vez que apago la linterna
 func _crear_fantasma() -> void:
 	if escena_fantasma == null:
 		push_warning("Presencia: falta la escena del fantasma.")
 		return
-	_fantasma = escena_fantasma.instantiate() as Node3D
-	_fantasma.top_level = true 
+	_fantasma = escena_fantasma.instantiate() as Fantasma
+	if _fantasma == null:
+		push_warning("Presencia: la escena del fantasma no tiene el script fantasma.gd.")
+		return
+	_fantasma.top_level = true
 	add_child(_fantasma)
 	_fantasma.hide()
-
-	var anims := _fantasma.find_children("*", "AnimationPlayer", true, false)
-	if not anims.is_empty():
-		_anim = anims[0] as AnimationPlayer
 	if visible_en_oscuridad:
-		_preparar_materiales()
-
-
-func _mostrar_fantasma() -> void:
-	_fantasma.show()
-	if _anim and _anim.has_animation(animacion):
-		_anim.get_animation(animacion).loop_mode = Animation.LOOP_LINEAR
-		_anim.play(animacion)
-
-
-func _ocultar_fantasma() -> void:
-	if _fantasma:
-		_fantasma.hide()
-	if _anim:
-		_anim.stop()
-
-func _mirar_hacia(punto: Vector3) -> void:
-	var dir := punto - _fantasma.global_position
-	if Vector2(dir.x, dir.z).length() > 0.01:
-		_fantasma.global_rotation.y = atan2(dir.x, dir.z)
-
-#PROMPT: Necesito que el fantasma se vea en la oscuridad
-func _preparar_materiales() -> void:
-	for malla: MeshInstance3D in _fantasma.find_children("*", "MeshInstance3D", true, false):
-		if malla.mesh == null:
-			continue
-		for i in malla.mesh.get_surface_count():
-			var base := malla.get_active_material(i) as BaseMaterial3D
-			if base == null:
-				continue
-			var m := base.duplicate() as BaseMaterial3D
-			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			m.albedo_color.a = opacidad
-			m.cull_mode = BaseMaterial3D.CULL_DISABLED
-			malla.set_surface_override_material(i, m)
-
-func _aplicar_efectos(distancia: float) -> void:
-	var lejos := distancia_persecucion if persiguiendo else distancia_aparicion
-	cercania = clampf(1.0 - distancia / lejos, 0.0, 1.0)
-	Sonidos.bucle_ajustar("latido", lerpf(-20.0, 0.0, cercania), lerpf(0.9, 1.4, cercania))
-	if _env == null:
-		return
-	_env.adjustment_saturation = lerpf(_saturacion_base, saturacion_minima, cercania)
+		_fantasma.hacer_visible_en_oscuridad(opacidad)

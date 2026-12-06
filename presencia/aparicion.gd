@@ -2,7 +2,7 @@
 class_name Aparicion
 extends Node3D
 
-const ESCENA_FANTASMA := preload("res://presencia/presencia.tscn")
+const ESCENA_FANTASMA := preload("res://presencia/fantasma.tscn")
 
 @export_group("Disparo")
 @export var origen: Node
@@ -25,9 +25,7 @@ const ESCENA_FANTASMA := preload("res://presencia/presencia.tscn")
 @export_range(0.0, 20.0, 0.5, "suffix:m") var distancia_desaparecer: float = 3.0
 @export var sonido: StringName = &"susurro"
 
-var _fantasma: Node3D
-var _anim: AnimationPlayer
-var _materiales: Array[BaseMaterial3D] = []
+var _fantasma: Fantasma
 var _jugador: Node3D
 var _camara: Camera3D
 var _armada := false
@@ -38,15 +36,13 @@ var _tween: Tween
 
 
 func _ready() -> void:
-	_fantasma = ESCENA_FANTASMA.instantiate() as Node3D
-	add_child(_fantasma)
+	var modelo := ESCENA_FANTASMA.instantiate() as Node3D
+	add_child(modelo)
 	if Engine.is_editor_hint():
 		return    # en el editor solo sirve de vista previa
-	_preparar_materiales()
+	_fantasma = modelo as Fantasma
+	_fantasma.hacer_visible_en_oscuridad(opacidad)
 	_fantasma.hide()
-	var anims := _fantasma.find_children("*", "AnimationPlayer", true, false)
-	if not anims.is_empty():
-		_anim = anims[0] as AnimationPlayer
 	if origen and origen.has_signal(senal):
 		origen.connect(senal, armar)
 	if zona:
@@ -118,16 +114,9 @@ func _aparecer() -> void:
 	_usada = true
 	_mostrando = true    # sigue procesando para revisar si el jugador se acerca
 
-	var hacia := _jugador.global_position - global_position
-	if Vector2(hacia.x, hacia.z).length() > 0.01:
-		_fantasma.global_rotation.y = atan2(hacia.x, hacia.z)    # el modelo mira hacia +Z
-	_fijar_opacidad(0.0)
-	_fantasma.show()
-	if _anim and _anim.has_animation(animacion):
-		# Se reproduce solo para tomar la pose y se congela: sin esto quedaría en pose de T.
-		_anim.play(animacion)
-		_anim.seek(pose_congelada, true)
-		_anim.pause()
+	_fantasma.mirar_hacia(_jugador.global_position)
+	_fantasma.set_opacidad(0.0)
+	_fantasma.mostrar_pose(animacion, pose_congelada)
 	if sonido != &"":
 		Sonidos.reproducir_3d(sonido, _punto_cara(), -6.0)
 
@@ -143,7 +132,7 @@ func _desaparecer_ya() -> void:
 	_mostrando = false
 	if _tween:
 		_tween.kill()
-	var actual := _materiales[0].albedo_color.a if not _materiales.is_empty() else opacidad
+	var actual := _fantasma.get_opacidad(opacidad)
 	_tween = create_tween()
 	_tween.tween_method(_fijar_opacidad, actual, 0.0, desaparecer_en)
 	_tween.tween_callback(_terminar)
@@ -152,26 +141,8 @@ func _desaparecer_ya() -> void:
 func _terminar() -> void:
 	_mostrando = false
 	set_process(false)
-	_fantasma.hide()
-	if _anim:
-		_anim.stop()
+	_fantasma.ocultar()
 
 
 func _fijar_opacidad(valor: float) -> void:
-	for m in _materiales:
-		m.albedo_color.a = valor
-
-func _preparar_materiales() -> void:
-	for malla: MeshInstance3D in _fantasma.find_children("*", "MeshInstance3D", true, false):
-		if malla.mesh == null:
-			continue
-		for i in malla.mesh.get_surface_count():
-			var base := malla.get_active_material(i) as BaseMaterial3D
-			if base == null:
-				continue
-			var m := base.duplicate() as BaseMaterial3D
-			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			m.cull_mode = BaseMaterial3D.CULL_DISABLED
-			malla.set_surface_override_material(i, m)
-			_materiales.append(m)
+	_fantasma.set_opacidad(valor)

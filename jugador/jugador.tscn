@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://jugador/vista_jugador.gd" id="14_vista"]
 [ext_resource type="Script" path="res://jugador/efectos_camara.gd" id="15_efectos"]
 [ext_resource type="Script" path="res://jugador/pasos_jugador.gd" id="16_pasos"]
+[ext_resource type="Script" path="res://presencia/efectos_presencia.gd" id="17_efectos_presencia"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0kdyo"]
 radius = 0.36
@@ -61,6 +62,9 @@ script = ExtResource("10_notas")
 
 [node name="Presencia" type="Node" parent="." unique_id=672935970]
 script = ExtResource("11_presencia")
+
+[node name="Efectos" type="Node" parent="Presencia"]
+script = ExtResource("17_efectos_presencia")
 
 [node name="Interactor" type="Node" parent="." unique_id=757364013]
 script = ExtResource("9_interactor")

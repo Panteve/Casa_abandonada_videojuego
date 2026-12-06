@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c62cpj8vj2rok" path="res://ui/menus/fondo_fantasma/fondo_fantasma.gd" id="1_fondo"]
 [ext_resource type="Texture2D" uid="uid://c30qvq1wh1jy5" path="res://ui/menus/fondo_fantasma/casa.png" id="2_casa"]
-[ext_resource type="PackedScene" uid="uid://djmqyug2bphx" path="res://presencia/presencia.tscn" id="3_x17x8"]
+[ext_resource type="PackedScene" uid="uid://djmqyug2bphx" path="res://presencia/fantasma.tscn" id="3_x17x8"]
 
 [sub_resource type="Gradient" id="Degradado"]
 offsets = PackedFloat32Array(0.55, 1)

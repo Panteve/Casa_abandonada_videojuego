@@ -20,7 +20,7 @@ extends Node3D
 @export_group("Final bueno")
 @export_file("*.tscn") var escena_epilogo := "res://ui/narrativa/epilogo/epilogo.tscn"
 
-const ESCENA_FANTASMA := preload("res://presencia/presencia.tscn")
+const ESCENA_FANTASMA := preload("res://presencia/fantasma.tscn")
 const ESCENA_GAME_OVER := "res://ui/menus/game_over/game_over.tscn"
 
 var _jugador: CharacterBody3D
@@ -108,17 +108,14 @@ func _poner_niebla() -> void:
 
 func _final_malo() -> void:
 	_terminado = true
-	var fantasma := ESCENA_FANTASMA.instantiate() as Node3D
+	var fantasma := ESCENA_FANTASMA.instantiate() as Fantasma
 	get_parent().add_child(fantasma)
-	_volver_visible(fantasma)
+	fantasma.hacer_visible_en_oscuridad(1.0, false)    # opaco: aquí ya no es una sombra
 	var salida := puerta.global_position
 	salida.y = _jugador.global_position.y - 0.75    
 	fantasma.global_position = salida
-	var hacia := _jugador.global_position - salida
-	fantasma.global_rotation.y = atan2(hacia.x, hacia.z)  
-	var anims := fantasma.find_children("*", "AnimationPlayer", true, false)
-	if not anims.is_empty():
-		(anims[0] as AnimationPlayer).play(&"Take 001")
+	fantasma.mirar_hacia(_jugador.global_position)
+	fantasma.mostrar(Fantasma.ANIMACION, false)
 
 	_jugador.forzar_mirada(fantasma)
 	Sonidos.reproducir("grito")
@@ -133,20 +130,6 @@ func _final_malo() -> void:
 		Sonidos.detener_todo()
 		get_tree().change_scene_to_file(ESCENA_GAME_OVER)
 	)
-
-
-func _volver_visible(fantasma: Node3D) -> void:
-	for malla: MeshInstance3D in fantasma.find_children("*", "MeshInstance3D", true, false):
-		if malla.mesh == null:
-			continue
-		for i in malla.mesh.get_surface_count():
-			var base := malla.get_active_material(i) as BaseMaterial3D
-			if base == null:
-				continue
-			var m := base.duplicate() as BaseMaterial3D
-			m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			m.cull_mode = BaseMaterial3D.CULL_DISABLED
-			malla.set_surface_override_material(i, m)
 
 
 # --- Final bueno: llegó sin mirar atrás ---

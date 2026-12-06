@@ -1,18 +1,24 @@
 class_name ManiquiManager
 extends Node3D
-## El maniquí que cambia de lugar. Empieza en la primera posición y, cada vez que una
-## ZonaManiqui lo pide, pasa a la siguiente (hasta la tercera).
+## El maniquí que cambia de lugar. Empieza en `posicion_inicial` y, cada vez que pasa algo
+## (lo dicen sus hijos DisparadorManiqui, o una ZonaManiqui), aparece en otro sitio.
 ## Nunca se mueve a la vista: espera a que el jugador no esté mirando ni el lugar donde está
-## ni el lugar al que va. Al moverse cruje la madera, y la primera vez que el jugador lo ve
-## en su nuevo sitio, Camila lo comenta.
+## ni el lugar al que va. Al aparecer queda mirando al jugador y cruje la madera. Cada vez
+## que el jugador lo ve en su nuevo sitio suena un golpe de tensión, y la primera vez Camila
+## además lo comenta.
 
 @export var maniqui: Node3D
-@export var posiciones: Array[Marker3D]
+@export var posicion_inicial: Marker3D
 
 @export_group("Susto")
+## Al aparecer, gira para quedar de frente al jugador (si no, usa el giro del marcador).
+@export var mirar_al_jugador := true
 ## Sonido del catálogo de Sonidos que suena donde aparece (vacío = ninguno).
 @export var sonido_al_moverse: StringName = &"madera"
 @export var volumen_sonido := -4.0
+## Sonido del catálogo que suena cada vez que el jugador lo ve en un sitio nuevo (vacío = ninguno).
+@export var sonido_al_verlo: StringName = &"maniqui_visto"
+@export var volumen_al_verlo := -6.0
 ## Lo que piensa Camila la primera vez que lo ve en un sitio nuevo (vacío = nada).
 @export var pensamiento_al_verlo := "¿Eso estaba ahí antes?"
 ## Solo cuenta como "lo vio" si está a esta distancia o menos.
@@ -20,8 +26,8 @@ extends Node3D
 ## Altura (desde el marcador) del punto que se revisa para saber si se ve el maniquí.
 @export_range(0.0, 2.0, 0.05, "suffix:m") var altura_revision: float = 0.6
 
-var aparicion_actual: int = 1
-var _pendiente := 0                 # aparición a la que tiene que ir (0 = ninguna)
+var _actual: Marker3D
+var _pendiente: Marker3D             # a dónde tiene que ir (null = a ninguna parte)
 var _esperando_que_lo_vea := false
 var _ya_comento := false
 var _camara: Camera3D
@@ -30,9 +36,13 @@ var _cuerpos_maniqui: Array[RID] = []
 
 
 func _ready() -> void:
-	colocar_maniqui()
+	_actual = posicion_inicial
+	_colocar(_actual, false)
 	for cuerpo: CollisionObject3D in maniqui.find_children("*", "CollisionObject3D", true, false):
 		_cuerpos_maniqui.append(cuerpo.get_rid())
+	for hijo in get_children():
+		if hijo is DisparadorManiqui:
+			(hijo as DisparadorManiqui).conectar(self)
 	_buscar_jugador.call_deferred()
 	set_process(false)
 
@@ -44,39 +54,32 @@ func _buscar_jugador() -> void:
 		_camara = _jugador.get_node_or_null("Head/Camera3D") as Camera3D
 
 
-## La pide una ZonaManiqui. `numero` es la aparición que activa esa zona (2 o 3); con 0 pasa
-## a la siguiente, sea cual sea. Devuelve false si todavía no le toca (para respetar el orden).
-func pedir_aparicion(numero: int = 0) -> bool:
-	var objetivo := aparicion_actual + 1 if numero <= 0 else numero
-	if objetivo != aparicion_actual + 1 or objetivo > posiciones.size():
-		return false
-	_pendiente = objetivo
+## Pide que el maniquí aparezca en `destino` en cuanto el jugador no lo esté mirando.
+func mover_a(destino: Marker3D) -> void:
+	if destino == null or destino == _actual or not is_inside_tree():
+		return
+	_pendiente = destino
 	set_process(true)
-	return true
-
-
-## Se deja por compatibilidad con la versión anterior de las zonas.
-func siguiente_aparicion() -> void:
-	pedir_aparicion(0)
 
 
 func _process(_delta: float) -> void:
-	if _pendiente > 0:
-		var actual := posiciones[aparicion_actual - 1].global_position
-		var nueva := posiciones[_pendiente - 1].global_position
-		if not _se_ve(actual) and not _se_ve(nueva):
-			aparicion_actual = _pendiente
-			_pendiente = 0
-			colocar_maniqui()
+	if _pendiente:
+		if not _se_ve(_actual.global_position) and not _se_ve(_pendiente.global_position):
+			_actual = _pendiente
+			_pendiente = null
+			_colocar(_actual, mirar_al_jugador)
 			if sonido_al_moverse != &"":
-				Sonidos.reproducir_3d(sonido_al_moverse, nueva, volumen_sonido)
-			_esperando_que_lo_vea = not _ya_comento and pensamiento_al_verlo != ""
+				Sonidos.reproducir_3d(sonido_al_moverse, _actual.global_position, volumen_sonido)
+			_esperando_que_lo_vea = sonido_al_verlo != &"" or (not _ya_comento and pensamiento_al_verlo != "")
 	elif _esperando_que_lo_vea:
-		var aqui := posiciones[aparicion_actual - 1].global_position
+		var aqui := _actual.global_position
 		if _se_ve(aqui) and _camara.global_position.distance_to(aqui) <= distancia_para_verlo:
 			_esperando_que_lo_vea = false
-			_ya_comento = true
-			Pensamientos.decir(pensamiento_al_verlo)
+			if sonido_al_verlo != &"":
+				Sonidos.reproducir(sonido_al_verlo, volumen_al_verlo)    # cada vez que se movió
+			if not _ya_comento and pensamiento_al_verlo != "":
+				_ya_comento = true
+				Pensamientos.decir(pensamiento_al_verlo)    # solo la primera vez
 	else:
 		set_process(false)
 
@@ -97,8 +100,12 @@ func _se_ve(punto: Vector3) -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(consulta).is_empty()
 
 
-# Pone el maniquí en la posición de la aparición actual.
-func colocar_maniqui() -> void:
-	var posicion := posiciones[aparicion_actual - 1]
-	maniqui.global_transform = posicion.global_transform
+func _colocar(marcador: Marker3D, de_frente_al_jugador: bool) -> void:
+	if marcador == null:
+		return
+	maniqui.global_transform = marcador.global_transform
+	if de_frente_al_jugador and _jugador:
+		var hacia := _jugador.global_position - marcador.global_position
+		if Vector2(hacia.x, hacia.z).length() > 0.01:
+			maniqui.global_rotation = Vector3(0.0, atan2(hacia.x, hacia.z), 0.0)    # el modelo mira hacia +Z
 	maniqui.show()

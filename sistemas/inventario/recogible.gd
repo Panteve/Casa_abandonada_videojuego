@@ -1,6 +1,9 @@
 class_name Recogible
 extends Area3D
 
+## Se emite justo cuando el jugador lo recoge (lo usa, por ejemplo, el maniquí).
+signal recogido
+
 @export var item: Item
 	
 func interactuar(interactor: Interactor) -> void:
@@ -11,6 +14,7 @@ func interactuar(interactor: Interactor) -> void:
 
 
 func recoger() -> Item:
+	recogido.emit()
 	queue_free()
 	Sonidos.reproducir("recoger")
 	return item

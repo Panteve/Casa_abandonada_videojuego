@@ -24,6 +24,7 @@ const CATALOGO := {
 	"respiracion": "sfx/jugador/respiracion_agitada",
 	"susurro": "sfx/presencia/susurro",    # opcional: cuando la presencia se deja ver un momento (Aparicion)
 	"grito": "sfx/presencia/grito",    # opcional: susto cuando ya no hay escape (si no existe, solo avisa)
+	"maniqui_visto": "sfx/sustos/maniqui_visto",    # golpe de tensión al ver el maniquí en un sitio nuevo
 	# Linterna y batería
 	"clic_linterna": "sfx/jugador/click_linterna",
 	"pila": "sfx/jugador/insertar_bateria",

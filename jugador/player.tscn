@@ -1,6 +1,7 @@
-[gd_scene format=3 uid="uid://bf5q4ybx5dgwy"]
+[gd_scene format=3 uid="uid://bj6uhtp6t8phr"]
 
-[ext_resource type="Script" uid="uid://d3f4hiroip1rs" path="res://jugador/player.gd" id="1_oul6g"]
+[ext_resource type="Script" path="res://jugador/player.gd" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://c8hpg8efmjtc2" path="res://jugador/efectos_camara.gd" id="2_o2d4q"]
 [ext_resource type="Script" uid="uid://1vtnmwpn7pe6" path="res://jugador/lector_entrada.gd" id="2_rkbax"]
 [ext_resource type="Script" uid="uid://co7jhqg6dyb10" path="res://jugador/luz_jugador.gd" id="2_yw30f"]
 [ext_resource type="Script" uid="uid://cfygyrd5mrix3" path="res://sistemas/inventario/inventario.gd" id="3_g1dw6"]
@@ -9,9 +10,12 @@
 [ext_resource type="PackedScene" path="res://ui/hud/mira/mira.tscn" id="7_mira"]
 [ext_resource type="PackedScene" path="res://ui/hud/bateria_hud/bateria_hud.tscn" id="8_rgyib"]
 [ext_resource type="Script" uid="uid://dorktw011if4y" path="res://jugador/interactor.gd" id="9_interactor"]
+[ext_resource type="Script" uid="uid://ceur7fw1xcx6m" path="res://jugador/aguante_jugador.gd" id="9_keuxu"]
+[ext_resource type="Script" uid="uid://ce0dh5cnpanv7" path="res://jugador/vista_jugador.gd" id="10_m4lqn"]
 [ext_resource type="Script" uid="uid://cwucftlflt6i1" path="res://jugador/lector_notas.gd" id="10_notas"]
 [ext_resource type="Script" uid="uid://c4k4lfa6a550u" path="res://presencia/presencia.gd" id="11_presencia"]
 [ext_resource type="AudioStream" uid="uid://dqmvq7r502v68" path="res://assets/audio/sfx/jugador/koiroylers-perfect-footsteps-351921.mp3" id="12_ebec5"]
+[ext_resource type="Script" uid="uid://b8xsivg3150v3" path="res://jugador/pasos_jugador.gd" id="16_hj67k"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0kdyo"]
 radius = 0.36
@@ -28,6 +32,7 @@ shape = SubResource("CapsuleShape3D_0kdyo")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5658088, -0.25277832)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1783466188]
+script = ExtResource("2_o2d4q")
 
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=683945036]
 target_position = Vector3(0, 0, -1.8)
@@ -60,6 +65,12 @@ script = ExtResource("11_presencia")
 [node name="Interactor" type="Node" parent="." unique_id=757364013]
 script = ExtResource("9_interactor")
 
+[node name="Aguante" type="Node" parent="." unique_id=2029914480]
+script = ExtResource("9_keuxu")
+
+[node name="Vista" type="Node" parent="." unique_id=780733951]
+script = ExtResource("10_m4lqn")
+
 [node name="InventarioUI" parent="." unique_id=1092566610 instance=ExtResource("5_qjkh3")]
 
 [node name="Vineta" parent="." unique_id=1907944196 instance=ExtResource("6_vineta")]
@@ -70,3 +81,4 @@ script = ExtResource("9_interactor")
 
 [node name="Pasos" type="AudioStreamPlayer" parent="." unique_id=269540610]
 stream = ExtResource("12_ebec5")
+script = ExtResource("16_hj67k")

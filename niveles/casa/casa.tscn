@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dy67pykox5dc7"]
 
-[ext_resource type="PackedScene" uid="uid://bf5q4ybx5dgwy" path="res://jugador/player.tscn" id="1_pjrb6"]
+[ext_resource type="Script" path="res://niveles/casa/nivel.gd" id="0_nivel"]
+[ext_resource type="PackedScene" uid="uid://bf5q4ybx5dgwy" path="res://jugador/jugador.tscn" id="1_pjrb6"]
 [ext_resource type="Script" uid="uid://ds2ag7tp6dxxp" path="res://niveles/casa/ocultar_partes_casa.gd" id="1_qtrhv"]
 [ext_resource type="PackedScene" uid="uid://b86io7gty462v" path="res://niveles/casa/escenario.tscn" id="2_wbnyf"]
 [ext_resource type="PackedScene" uid="uid://cktw76ssdhlfc" path="res://recogibles/llave/llave.tscn" id="3_5kcm4"]
@@ -167,6 +168,7 @@ size = Vector3(0.7450714, 2.056015, 0.028839111)
 size = Vector3(0.7805176, 2.0361633, 0.033203125)
 
 [node name="Main" type="Node3D" unique_id=1245151571]
+script = ExtResource("0_nivel")
 
 [node name="CharacterBody3D" parent="." unique_id=1546771484 groups=["jugador"] instance=ExtResource("1_pjrb6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.354127, 0.88320637, -2.09017)

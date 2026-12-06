@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://u2ucn1mepgun"]
+
+[ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://sistemas/inventario/item.gd" id="1_yf712"]
+[ext_resource type="Texture2D" uid="uid://daailc7d7mfrl" path="res://assets/texturas/retrato.png" id="2_ti7ie"]
+
+[resource]
+script = ExtResource("1_yf712")
+nombre = "Fragmento"
+icono = ExtResource("2_ti7ie")
+tipo = "fragmento"
+id_fragmento = 0
+textura_retrato = ExtResource("2_ti7ie")

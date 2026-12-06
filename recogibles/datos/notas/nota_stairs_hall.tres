@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b0hepbttj4duh"]
+
+[ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://sistemas/inventario/item.gd" id="1_ae6bh"]
+[ext_resource type="Texture2D" uid="uid://b0pxxcyira54n" path="res://recogibles/iconos/nota.png" id="1_qmwa3"]
+
+[resource]
+script = ExtResource("1_ae6bh")
+nombre = "Tu propio camino"
+icono = ExtResource("1_qmwa3")
+tipo = "nota"
+contenido = "La casa te fue dejando su secreto en rojo, cuarto por cuarto, aunque quizás no te diste cuenta.
+
+Recuérdalo en el orden en que lo viste, del primero al último.
+
+Lo que guardé en el sótano solo se abre así. Es lo único que puede sacarte de aquí.
+
+— Abuela Inés"

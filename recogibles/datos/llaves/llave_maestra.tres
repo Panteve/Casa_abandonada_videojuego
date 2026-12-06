@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://sistemas/inventario/item.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://bd51aej8yl6cs" path="res://recogibles/iconos/llave.jpg" id="2_icono"]
+
+[resource]
+script = ExtResource("1_item")
+nombre = "Llave maestra"
+icono = ExtResource("2_icono")
+tipo = "llave"
+metadata/_custom_type_script = "uid://cp2bgmowlyi31"

@@ -99,7 +99,7 @@ func _process(delta: float) -> void:
 
 func _crear_contorno() -> ShaderMaterial:
 	var c := ShaderMaterial.new()
-	c.shader = preload("res://objetos/nota/contorno.gdshader")
+	c.shader = preload("res://sistemas/interaccion/contorno_uv.gdshader")
 	c.set_shader_parameter("color", color_contorno)
 	c.set_shader_parameter("grosor", grosor_contorno)
 	_contornos.append(c)

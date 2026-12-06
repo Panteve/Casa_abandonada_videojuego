@@ -20,7 +20,7 @@ extends Node3D
 ## sin los fragmentos). Vacío = todas las mallas del mueble.
 @export var solo_en: NodePath
 
-const SHADER := preload("res://mundo/resaltado/contorno_mueble.gdshader")
+const SHADER := preload("res://sistemas/interaccion/contorno_mueble.gdshader")
 
 var _materiales: Array[ShaderMaterial] = []
 var _mallas: Array[MeshInstance3D] = []

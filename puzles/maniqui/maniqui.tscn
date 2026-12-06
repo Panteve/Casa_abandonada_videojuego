@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dfplxhfl07268"]
+
+[ext_resource type="PackedScene" uid="uid://cexaa1g388lat" path="res://assets/modelos/muebles/maniqui/creepy_mannequin.glb" id="1_8fywd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ostoq"]
+radius = 14.59082
+height = 175.69824
+
+[node name="Maniqui" type="Node3D" unique_id=175214317]
+
+[node name="Sketchfab_Scene" parent="." unique_id=2005337620 instance=ExtResource("1_8fywd")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/Sketchfab_model_22/3df762f76e944611a6e6596c51853fa5_fbx_21/RootNode_20/torso_19/torso_main_0_18" parent_id_path=PackedInt32Array(2005337620, 61768217) index="1" unique_id=1414143900]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/Sketchfab_model_22/3df762f76e944611a6e6596c51853fa5_fbx_21/RootNode_20/torso_19/torso_main_0_18/StaticBody3D" unique_id=1308240389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.598143, -7.848411)
+shape = SubResource("CapsuleShape3D_ostoq")
+
+[editable path="Sketchfab_Scene"]

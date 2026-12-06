@@ -27,7 +27,7 @@ signal alcanzado
 @export_group("")
 
 @export_group("Persecución final")
-@export var objeto_persecucion: Item = preload("res://objetos/llave_maestra/llave_maestra.tres")
+@export var objeto_persecucion: Item = preload("res://recogibles/datos/llaves/llave_maestra.tres")
 @export var retraso_persecucion: float = 0.5
 @export_range(1.0, 30.0, 0.5, "suffix:m") var distancia_persecucion: float = 7.0
 @export_range(0.5, 5.0, 0.05, "suffix:m/s") var velocidad_persecucion: float = 2.0

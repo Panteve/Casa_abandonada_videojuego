@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dnoany3qb3uri"]
+
+[ext_resource type="Script" uid="uid://b16xau6b8367m" path="res://sistemas/inventario/recogible.gd" id="1_vo3pk"]
+[ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://sistemas/inventario/item.gd" id="2_p7x4j"]
+[ext_resource type="Script" uid="uid://k3f1cmcexkun" path="res://recogibles/fragmento/pieza_retrato.gd" id="2_pm0eo"]
+[ext_resource type="Script" uid="uid://b1wjmh1elw2vb" path="res://sistemas/interaccion/destello.gd" id="3_destello"]
+
+[sub_resource type="Resource" id="Resource_p7x4j"]
+script = ExtResource("2_p7x4j")
+metadata/_custom_type_script = "uid://cp2bgmowlyi31"
+
+[sub_resource type="BoxMesh" id="BoxMesh_uxa2c"]
+size = Vector3(1, 1, 0.033447266)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hchaj"]
+size = Vector3(1, 1, 0.033)
+
+[node name="FragmentoRetrato" type="Area3D" unique_id=389515303]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+script = ExtResource("1_vo3pk")
+item = SubResource("Resource_p7x4j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=824853346]
+mesh = SubResource("BoxMesh_uxa2c")
+script = ExtResource("2_pm0eo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1392174965]
+shape = SubResource("BoxShape3D_hchaj")
+
+[node name="Destello" type="Node3D" parent="." unique_id=2012381621]
+script = ExtResource("3_destello")
+intensidad_maxima = 0.6
+intensidad_minima = 0.1
+periodo = 2.0
+distancia_maxima = 5.0
+con_linterna = 0.3
+reflejo_luz = 1.0
+contorno = false

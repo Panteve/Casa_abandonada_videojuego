@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://drc77pl1fds77"]
+
+[ext_resource type="Script" uid="uid://ydaofaruv15b" path="res://ui/menus/game_over/game_over.gd" id="1_ns3eh"]
+[ext_resource type="Texture2D" uid="uid://dfpqjfmxjwgq2" path="res://assets/texturas/screamer_game_over.png" id="2_5nexe"]
+
+[sub_resource type="StyleBoxEmpty" id="Estilo_vacio"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="Estilo_resaltado"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.545098, 0, 0, 0.85)
+
+[node name="GameOver" type="Control" unique_id=1624771747]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ns3eh")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1788550458]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Centro" type="CenterContainer" parent="." unique_id=1682870470]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Columna" type="VBoxContainer" parent="Centro" unique_id=825143807]
+layout_mode = 2
+theme_override_constants/separation = 80
+
+[node name="Titulo" type="Label" parent="Centro/Columna" unique_id=79106086]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.545098, 0, 0, 1)
+theme_override_font_sizes/font_size = 110
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Botones" type="VBoxContainer" parent="Centro/Columna" unique_id=841922808]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="Reintentar" type="Button" parent="Centro/Columna/Botones" unique_id=340459942]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.862745, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("Estilo_vacio")
+theme_override_styles/pressed = SubResource("Estilo_resaltado")
+theme_override_styles/hover = SubResource("Estilo_resaltado")
+theme_override_styles/hover_pressed = SubResource("Estilo_resaltado")
+theme_override_styles/focus = SubResource("Estilo_resaltado")
+text = "REINTENTAR"
+
+[node name="Menu" type="Button" parent="Centro/Columna/Botones" unique_id=395733199]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.862745, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("Estilo_vacio")
+theme_override_styles/pressed = SubResource("Estilo_resaltado")
+theme_override_styles/hover = SubResource("Estilo_resaltado")
+theme_override_styles/hover_pressed = SubResource("Estilo_resaltado")
+theme_override_styles/focus = SubResource("Estilo_resaltado")
+text = "MENÚ PRINCIPAL"
+
+[node name="ImagenScreamer" type="TextureRect" parent="." unique_id=988010579]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -585.0
+offset_top = -332.0
+offset_right = 585.0
+offset_bottom = 331.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_5nexe")
+expand_mode = 1

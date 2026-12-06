@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://djmqyug2bphx"]
 
-[ext_resource type="PackedScene" uid="uid://52bdwxgq5nqb" path="res://assets/objetos/presencia/fantasma_animado.glb" id="1_xhel8"]
+[ext_resource type="PackedScene" uid="uid://52bdwxgq5nqb" path="res://assets/modelos/personajes/fantasma/fantasma_animado.glb" id="1_xhel8"]
 
 [node name="Sketchfab_Scene" unique_id=1164827883 instance=ExtResource("1_xhel8")]
 transform = Transform3D(0.045, 0, 0, 0, 0.045, 0, 0, 0, 0.045, 0, 0, 0)

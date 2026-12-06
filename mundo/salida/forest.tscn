@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://ds0to2lbrigrd"]
-
-[ext_resource type="PackedScene" uid="uid://8nonohlw3vcf" path="res://assets/escenarios/forest/forest2.tscn" id="1_cholq"]
-
-[node name="Forest" type="Node3D" unique_id=1206225495]
-
-[node name="Sketchfab_model" parent="." unique_id=959924086 instance=ExtResource("1_cholq")]

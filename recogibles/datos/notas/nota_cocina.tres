@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cjx037krm2gpp"]
+
+[ext_resource type="Texture2D" uid="uid://b0pxxcyira54n" path="res://recogibles/iconos/nota.png" id="1_tfnf5"]
+[ext_resource type="Script" uid="uid://cp2bgmowlyi31" path="res://sistemas/inventario/item.gd" id="1_wyl47"]
+
+[resource]
+script = ExtResource("1_wyl47")
+nombre = "¡No estás solo!"
+icono = ExtResource("1_tfnf5")
+tipo = "nota"
+contenido = "Lo que guardo no cede con las manos.
+
+Busca lo afilado, clavado donde se guarda la comida.
+
+Y no te quedes mucho a oscuras; algo en esta casa se acerca cuando la luz se apaga.
+
+— Abuela Inés"
+metadata/_custom_type_script = "uid://cp2bgmowlyi31"

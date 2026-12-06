@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cphb6xknvkxhd"]
+
+[ext_resource type="Script" uid="uid://di6jwnfdq5abd" path="res://recogibles/nota/nota.gd" id="1_fak5f"]
+[ext_resource type="Texture2D" uid="uid://b0pxxcyira54n" path="res://recogibles/iconos/nota.png" id="2_suem8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfnf5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="NotaUI" type="CanvasLayer" unique_id=1644210316]
+process_mode = 3
+script = ExtResource("1_fak5f")
+
+[node name="Control" type="Control" parent="." unique_id=96354312]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="papel" type="Sprite2D" parent="Control" unique_id=465819161]
+position = Vector2(9, 9)
+scale = Vector2(0.1864, 0.2292)
+texture = ExtResource("2_suem8")
+
+[node name="Panel" type="Panel" parent="Control/papel" unique_id=1872925290]
+offset_left = -890.5583
+offset_top = -1020.9424
+offset_right = 831.54474
+offset_bottom = 855.14844
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfnf5")
+
+[node name="Titulo" type="Label" parent="Control/papel/Panel" unique_id=313871528]
+layout_mode = 0
+offset_left = -16.094078
+offset_top = 39.267017
+offset_right = 1770.3866
+offset_bottom = 292.32117
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 150
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Contenido" type="RichTextLabel" parent="Control/papel/Panel" unique_id=591339606]
+layout_mode = 0
+offset_left = 101.931335
+offset_top = 388.30713
+offset_right = 1625.5366
+offset_bottom = 1910.9949
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 100
+vertical_alignment = 1

@@ -27,17 +27,15 @@ func _ready() -> void:
 	boton_reintentar.pressed.connect(_ir_a.bind("res://niveles/casa/casa.tscn"))
 	boton_menu.pressed.connect(_ir_a.bind("res://ui/menus/menu_principal/menu_principal.tscn"))
 
-	centro.modulate.a = 0.0
-	create_tween().tween_property(centro, "modulate:a", 1.0, duracion_fade)
-	
 	await _mostrar_screamer()
 	
 func _mostrar_screamer() -> void:
 	# Detener sonidos anteriores
 	Sonidos.detener_todo()
 
-	# Mostrar imagen aterradora
+	# Mostrar imagen aterradora, con el grito (si falta el archivo, Sonidos solo avisa)
 	imagen_screamer.show()
+	Sonidos.reproducir("grito")
 
 	await get_tree().create_timer(duracion_screamer).timeout
 

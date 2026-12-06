@@ -1,7 +1,5 @@
 class_name Fantasma
 extends Node3D
-## El modelo del fantasma (va en fantasma.tscn). No decide nada solo: quien lo crea
-## (la presencia, una aparición o el final) le dice cuándo mostrarse, adónde mirar y cómo verse.
 
 const ANIMACION := &"Take 001"
 

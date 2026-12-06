@@ -1,7 +1,5 @@
 class_name EfectosPresencia
 extends Node
-## Lo que se siente cuando la presencia anda cerca: el latido, el mundo que pierde el color
-## y un suspiro si la luz la espanta estando muy cerca. Va como hijo del nodo Presencia.
 
 @export var saturacion_minima: float = 0.0
 @export_range(0.0, 1.0, 0.05) var cercania_suspiro: float = 0.4

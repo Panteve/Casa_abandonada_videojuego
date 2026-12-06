@@ -1,16 +1,11 @@
 class_name Presencia
 extends Node
-## La presencia: cuando la linterna se apaga, el fantasma aparece a la espalda del jugador
-## y lo sigue hasta alcanzarlo. Aquí están solo las reglas y el movimiento.
-## El modelo es fantasma.gd y lo que se siente (latido, color) es efectos_presencia.gd.
 
 signal aparecio
 signal se_fue
-## La luz la espantó estando a esta cercanía (0 = lejos, 1 = encima).
 signal espantada(cercania: float)
 signal aviso
 signal alcanzado
-## Pasó el retraso y arrancó la persecución final.
 signal persecucion_empezo
 
 enum Estado {

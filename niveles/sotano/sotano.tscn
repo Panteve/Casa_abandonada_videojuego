@@ -60,160 +60,160 @@ points = PackedVector3Array(0.14005494, 21.473806, -23.03043, 0.14005494, 21.480
 points = PackedVector3Array(-10.5748205, -0.10200998, 3.1040783, -4.7184515, -0.10200998, 3.1040783, -10.5748205, 0.61240757, 3.1040783, -10.5748205, 0.61240757, 2.2493048, -4.7184515, 0.61240757, 3.1040783, -4.7184515, 0.61240757, 2.2493048, -10.5748205, 9.909636, -8.00446, -10.5748205, 4.902833, -2.8781633, -4.7184515, 9.909636, -8.00446, -4.7184515, 4.902833, -2.8781633, -10.5748205, 9.909636, -8.858063, -10.5748205, 9.194239, -8.00446, -4.7184515, 9.909636, -8.858063, -4.7184515, 9.194239, -8.00446)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rampa_escalera"]
-size = Vector3(2.300, 0.100, 7.184)
+size = Vector3(2.3, 0.1, 7.184)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_descanso"]
-size = Vector3(2.300, 0.100, 2.650)
+size = Vector3(2.3, 0.1, 2.65)
 
 [node name="Sotano2" type="Node3D" unique_id=286633164]
 
 [node name="Sketchfab_Scene" parent="." unique_id=1268941656 instance=ExtResource("1_li6ip")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)
 
-[node name="metarig_001_44" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1705327574) index="0" unique_id=715806302]
+[node name="metarig_001_44" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="0" unique_id=1221711118]
 visible = false
 
-[node name="shelf_53" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1705327574) index="1" unique_id=391109142]
+[node name="shelf_53" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="1" unique_id=355598444]
 transform = Transform3D(0.189, 0, 0, 0, 0.245, 0, 0, 0, 0.189, 0, 0.29274473, -12.530664)
 
-[node name="paint bucket_55" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.28276, 0, 0, 0, 0.319234, 0, 0, 0, 0.28276, -1.41476, 4.72302, -13.0524)
-
-[node name="food can1_56" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, 1.66003, 2.67891, -13.0524)
-
-[node name="food cane2_57" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.108668, -0.118274, 9.16673e-05, 1.14743e-09, -0.000226333, -0.135227, 0.0804838, 0.159692, -0.000123766, -0.550617, 2.22751, -12.8334)
-
-[node name="paint sprayer_58" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.160481, 0, 0, 0, 0.217477, 0, 0, 0, 0.160481, -0.0484657, 0.986329, -13.2342)
-
-[node name="oil tank_59" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.252799, 0, 0.112724, 0, 0.292406, 0, -0.14695, 0, 0.19392, -1.68061, 1.27942, -13.0649)
-
-[node name="food can1_001_76" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, 1.52535, 2.28741, -13.0524)
-
-[node name="food can1_002_77" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, 1.84429, 2.28741, -13.0524)
-
-[node name="food can1_003_78" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, 1.62913, 2.28741, -12.8019)
-
-[node name="cleaner_79" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.264351, 0, -0.10686, 0, 0.285132, 0, 0.10686, 0, 0.264351, 2.07507, 1.27579, -13.4688)
-
-[node name="paint bucket_001_81" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.28276, 0, 0, 0, 0.319234, 0, 0, 0, 0.28276, 0.499608, 2.4127, -13.0652)
-
-[node name="food can1_004_82" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, 1.26357, 2.28741, -12.8749)
-
-[node name="food cane2_001_83" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(-0.00488957, 0, 0.135139, 0, 0.198722, 0, -0.135139, 0, -0.00488957, -1.06684, 2.28741, -12.9699)
-
-[node name="food cane2_002_84" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode"]
-transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, -0.781044, 2.28741, -13.0524)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/shelf_53/Object_58" parent_id_path=PackedInt32Array(1268941656, 1709423843) index="0" unique_id=611913768]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/shelf_53/Object_58" parent_id_path=PackedInt32Array(1268941656, 1984501967) index="0" unique_id=611913768]
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/shelf_53/Object_58/StaticBody3D" unique_id=444694778]
 shape = SubResource("ConvexPolygonShape3D_h6phl")
 
-[node name="washing machine_60" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1705327574) index="7" unique_id=375064896]
+[node name="paint bucket_55" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="2" unique_id=585728532]
+transform = Transform3D(0.28276, 0, 0, 0, 0.319234, 0, 0, 0, 0.28276, -1.41476, 4.72302, -13.0524)
+
+[node name="food can1_56" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="3" unique_id=123488412]
+transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, 1.66003, 2.67891, -13.0524)
+
+[node name="food cane2_57" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="4" unique_id=902872086]
+transform = Transform3D(0.108668, -0.118274, 9.16673e-05, 1.14743e-09, -0.000226333, -0.135227, 0.0804838, 0.159692, -0.000123766, -0.550617, 2.22751, -12.8334)
+
+[node name="paint sprayer_58" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="5" unique_id=986731361]
+transform = Transform3D(0.160481, 0, 0, 0, 0.217477, 0, 0, 0, 0.160481, -0.0484657, 0.986329, -13.2342)
+
+[node name="oil tank_59" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="6" unique_id=1563560820]
+transform = Transform3D(0.252799, 0, 0.112724, 0, 0.292406, 0, -0.14695, 0, 0.19392, -1.68061, 1.27942, -13.0649)
+
+[node name="washing machine_60" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="7" unique_id=2031509920]
 visible = false
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/washing machine_60/Object_73" parent_id_path=PackedInt32Array(1268941656, 423320823) index="0" unique_id=1194034750]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/washing machine_60/Object_73" parent_id_path=PackedInt32Array(1268941656, 243197615) index="0" unique_id=1194034750]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/washing machine_60/Object_73/StaticBody3D" unique_id=1470889720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82021445, 0)
 shape = SubResource("ConvexPolygonShape3D_annsd")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/washing machine_60/Object_74" parent_id_path=PackedInt32Array(1268941656, 27420990) index="0" unique_id=1959295606]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/washing machine_60/Object_74" parent_id_path=PackedInt32Array(1268941656, 901522840) index="0" unique_id=1959295606]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/washing machine_60/Object_74/StaticBody3D" unique_id=781456438]
 shape = SubResource("ConvexPolygonShape3D_n363f")
 
-[node name="barrel_2_61" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1705327574) index="8" unique_id=1558769929]
+[node name="barrel_2_61" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="8" unique_id=2145667480]
 visible = false
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/barrel_2_61/Object_77" parent_id_path=PackedInt32Array(1268941656, 1759682254) index="0" unique_id=809495219]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/barrel_2_61/Object_77" parent_id_path=PackedInt32Array(1268941656, 1981145858) index="0" unique_id=809495219]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/barrel_2_61/Object_77/StaticBody3D" unique_id=1938669032]
 shape = SubResource("ConvexPolygonShape3D_fd3wd")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/box1_63/Object_81" parent_id_path=PackedInt32Array(1268941656, 930226180) index="0" unique_id=2076387976]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/box1_63/Object_81" parent_id_path=PackedInt32Array(1268941656, 264489686) index="0" unique_id=2076387976]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/box1_63/Object_81/StaticBody3D" unique_id=982472906]
 shape = SubResource("ConvexPolygonShape3D_810hu")
 
-[node name="vaccum_65" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1705327574) index="12" unique_id=818340639]
+[node name="vaccum_65" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="12" unique_id=753054583]
 visible = false
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/vaccum_65/Object_85" parent_id_path=PackedInt32Array(1268941656, 1877925976) index="0" unique_id=879443649]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/vaccum_65/Object_85" parent_id_path=PackedInt32Array(1268941656, 497084841) index="0" unique_id=879443649]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/vaccum_65/Object_85/StaticBody3D" unique_id=2008580541]
 shape = SubResource("ConvexPolygonShape3D_c5s3e")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/bed_66/Object_89" parent_id_path=PackedInt32Array(1268941656, 664578024) index="0" unique_id=322716914]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/bed_66/Object_89" parent_id_path=PackedInt32Array(1268941656, 1979240928) index="0" unique_id=322716914]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/bed_66/Object_89/StaticBody3D" unique_id=2021992541]
 shape = SubResource("ConvexPolygonShape3D_focia")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/mid pipe_69/Object_96" parent_id_path=PackedInt32Array(1268941656, 1526732280) index="0" unique_id=1434422726]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/mid pipe_69/Object_96" parent_id_path=PackedInt32Array(1268941656, 1580178683) index="0" unique_id=1434422726]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/mid pipe_69/Object_96/StaticBody3D" unique_id=801737307]
 shape = SubResource("ConvexPolygonShape3D_6uolj")
 
-[node name="arcade_001_75" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1705327574) index="22" unique_id=1294150058]
-visible = false
+[node name="Object_108" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/arcade_001_75" parent_id_path=PackedInt32Array(1268941656, 934271350) index="0" unique_id=602905209]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/arcade_001_75/Object_108" parent_id_path=PackedInt32Array(1268941656, 781546022) index="0" unique_id=294699773]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/arcade_001_75/Object_108" index="0" unique_id=294699773]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/arcade_001_75/Object_108/StaticBody3D" unique_id=1065286058]
 shape = SubResource("ConvexPolygonShape3D_n0cqm")
 
-[node name="metarig_162" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1705327574) index="32" unique_id=144970448]
+[node name="food can1_001_76" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="23" unique_id=1910023602]
+transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, 1.52535, 2.28741, -13.0524)
+
+[node name="food can1_002_77" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="24" unique_id=1355490174]
+transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, 1.84429, 2.28741, -13.0524)
+
+[node name="food can1_003_78" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="25" unique_id=763899281]
+transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, 1.62913, 2.28741, -12.8019)
+
+[node name="cleaner_79" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="26" unique_id=246541930]
+transform = Transform3D(0.264351, 0, -0.10686, 0, 0.285132, 0, 0.10686, 0, 0.264351, 2.07507, 1.27579, -13.4688)
+
+[node name="paint bucket_001_81" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="27" unique_id=2122341116]
+transform = Transform3D(0.28276, 0, 0, 0, 0.319234, 0, 0, 0, 0.28276, 0.499608, 2.4127, -13.0652)
+
+[node name="food can1_004_82" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="28" unique_id=1662442236]
+transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, 1.26357, 2.28741, -12.8749)
+
+[node name="food cane2_001_83" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="29" unique_id=1454839295]
+transform = Transform3D(-0.00488957, 0, 0.135139, 0, 0.198722, 0, -0.135139, 0, -0.00488957, -1.06684, 2.28741, -12.9699)
+
+[node name="food cane2_002_84" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="30" unique_id=1913225693]
+transform = Transform3D(0.135227, 0, 0, 0, 0.198722, 0, 0, 0, 0.135227, -0.781044, 2.28741, -13.0524)
+
+[node name="metarig_162" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1268941656, 1035349861) index="32" unique_id=651768063]
 visible = false
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163/Object_219" parent_id_path=PackedInt32Array(1268941656, 2122103540) index="0" unique_id=1194116959]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163/Object_219" parent_id_path=PackedInt32Array(1268941656, 606351986) index="0" unique_id=1194116959]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163/Object_219/StaticBody3D" unique_id=1257544202]
 shape = SubResource("ConcavePolygonShape3D_h6phl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163/Object_220" parent_id_path=PackedInt32Array(1268941656, 1861740935) index="0" unique_id=1121831800]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163/Object_220" parent_id_path=PackedInt32Array(1268941656, 1873407054) index="0" unique_id=1121831800]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163/Object_220/StaticBody3D" unique_id=1906201670]
 shape = SubResource("ConvexPolygonShape3D_4fjat")
 
-[node name="Object_221" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163" parent_id_path=PackedInt32Array(1268941656, 1296206762) index="2" unique_id=1564137049]
+[node name="Object_221" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163" parent_id_path=PackedInt32Array(1268941656, 715126399) index="2" unique_id=1712988300]
 visible = false
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163/Object_222" parent_id_path=PackedInt32Array(1268941656, 1015581402) index="0" unique_id=158257331]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163/Object_222" parent_id_path=PackedInt32Array(1268941656, 1405365901) index="0" unique_id=158257331]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163/Object_222/StaticBody3D" unique_id=1585684130]
 shape = SubResource("ConcavePolygonShape3D_annsd")
 
-[node name="Object_223" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163" parent_id_path=PackedInt32Array(1268941656, 1296206762) index="4" unique_id=1749874745]
+[node name="Object_223" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/body_163" parent_id_path=PackedInt32Array(1268941656, 715126399) index="4" unique_id=501665520]
 visible = false
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_001_168/Object_233" parent_id_path=PackedInt32Array(1268941656, 1136132119) index="0" unique_id=1248126746]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_001_168/Object_233" parent_id_path=PackedInt32Array(1268941656, 56136522) index="0" unique_id=1248126746]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_001_168/Object_233/StaticBody3D" unique_id=1918786182]
 shape = SubResource("ConvexPolygonShape3D_5g8h0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_002_169/Object_235" parent_id_path=PackedInt32Array(1268941656, 176142374) index="0" unique_id=1762387536]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_002_169/Object_235" parent_id_path=PackedInt32Array(1268941656, 1921537528) index="0" unique_id=1762387536]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_002_169/Object_235/StaticBody3D" unique_id=52193673]
 shape = SubResource("ConvexPolygonShape3D_dldtm")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_170/Object_237" parent_id_path=PackedInt32Array(1268941656, 158413418) index="0" unique_id=871683050]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_170/Object_237" parent_id_path=PackedInt32Array(1268941656, 1974731030) index="0" unique_id=871683050]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_170/Object_237/StaticBody3D" unique_id=1097859832]
 shape = SubResource("ConvexPolygonShape3D_hcrgr")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_170/Object_238" parent_id_path=PackedInt32Array(1268941656, 1989242064) index="0" unique_id=1172887812]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_170/Object_238" parent_id_path=PackedInt32Array(1268941656, 592973859) index="0" unique_id=1172887812]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_170/Object_238/StaticBody3D" unique_id=364537432]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -0.34472656, 11.874973, -17.38538)
@@ -223,26 +223,26 @@ shape = SubResource("BoxShape3D_8enj7")
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -0.34472656, 11.697926, -35.83677)
 shape = SubResource("BoxShape3D_h6phl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_170/Object_239" parent_id_path=PackedInt32Array(1268941656, 1558047985) index="0" unique_id=414829429]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_170/Object_239" parent_id_path=PackedInt32Array(1268941656, 70186197) index="0" unique_id=414829429]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/staris_170/Object_239/StaticBody3D" unique_id=647910572]
 shape = SubResource("ConvexPolygonShape3D_mkn8i")
 disabled = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/stairs_171/Object_241" parent_id_path=PackedInt32Array(1268941656, 1253887381) index="0" unique_id=46109364]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/stairs_171/Object_241" parent_id_path=PackedInt32Array(1268941656, 1967794784) index="0" unique_id=46109364]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/stairs_171/Object_241/StaticBody3D" unique_id=351785068]
 shape = SubResource("ConvexPolygonShape3D_d82mx")
 disabled = true
 
-[node name="RampaEscalera" type="StaticBody3D" parent="."]
+[node name="RampaEscalera" type="StaticBody3D" parent="." unique_id=845222687]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RampaEscalera"]
-transform = Transform3D(1, 0, 0, 0, 0.779509, -0.626391, 0, 0.626391, 0.779509, -3.5300, 2.2300, -0.9313)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RampaEscalera" unique_id=463854327]
+transform = Transform3D(1, 0, 0, 0, 0.779509, -0.626391, 0, 0.626391, 0.779509, -3.53, 2.23, -0.9313)
 shape = SubResource("BoxShape3D_rampa_escalera")
 
-[node name="Descanso" type="CollisionShape3D" parent="RampaEscalera"]
-transform = Transform3D(1, 0, 0, 0, 1.000000, 0.000000, 0, -0.000000, 1.000000, -3.5300, 4.4690, -5.0250)
+[node name="Descanso" type="CollisionShape3D" parent="RampaEscalera" unique_id=434108542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.53, 4.469, -5.025)
 shape = SubResource("BoxShape3D_descanso")
 
 [editable path="Sketchfab_Scene"]

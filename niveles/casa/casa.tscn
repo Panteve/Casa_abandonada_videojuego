@@ -40,6 +40,8 @@
 [ext_resource type="Script" uid="uid://cg8ri5ch1cxqx" path="res://puzles/maniqui/maniqui_manager.gd" id="43_gngh3"]
 [ext_resource type="PackedScene" uid="uid://dfplxhfl07268" path="res://puzles/maniqui/maniqui.tscn" id="44_0n3wm"]
 [ext_resource type="Script" uid="uid://bt4r8chfdx0wv" path="res://puzles/maniqui/disparador_maniqui.gd" id="46_disparador"]
+[ext_resource type="Script" path="res://puzles/maniqui/zona_maniqui.gd" id="47_zona_maniqui"]
+[ext_resource type="Script" path="res://sistemas/sustos/susto_luz_sonido.gd" id="48_susto_luz"]
 [ext_resource type="PackedScene" path="res://puzles/candado/candado.tscn" id="90_candado"]
 [ext_resource type="Resource" path="res://recogibles/datos/llaves/llave_maestra.tres" id="91_maestra"]
 [ext_resource type="Resource" uid="uid://d30kqofs3n6tl" path="res://recogibles/datos/notas/nota_sotano.tres" id="92_nota_sotano"]
@@ -160,6 +162,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lun7l")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zona_sotano"]
+size = Vector3(3, 3, 1.5)
 
 [node name="Main" type="Node3D" unique_id=1245151571]
 script = ExtResource("0_nivel")
@@ -453,6 +458,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0.85, -13.4)
 [node name="Pasillo_cuadro" type="Marker3D" parent="Posiciones_maniqui" unique_id=1730558250]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.85, -7)
 
+[node name="Cama_sotano" type="Marker3D" parent="Posiciones_maniqui" unique_id=1730558254]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 22.6, -6.77, 8.2)
+
 [node name="ManiquiManager" type="Node3D" parent="." unique_id=680491963 node_paths=PackedStringArray("maniqui", "posicion_inicial")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9424489, 0.86906886, -13.5684185)
 script = ExtResource("43_gngh3")
@@ -479,3 +487,27 @@ script = ExtResource("46_disparador")
 origen = NodePath("../../Corredor/Cuadro")
 senal = &"retrato_completado"
 destino = NodePath("../../Posiciones_maniqui/Pasillo_cuadro")
+
+[node name="Zona_sotano" type="Area3D" parent="ManiquiManager" unique_id=1730558255 node_paths=PackedStringArray("manager", "destino")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -2.3, 0.6)
+top_level = true
+script = ExtResource("47_zona_maniqui")
+manager = NodePath("..")
+destino = NodePath("../../Posiciones_maniqui/Cama_sotano")
+mirar_al_jugador = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ManiquiManager/Zona_sotano" unique_id=1730558256]
+shape = SubResource("BoxShape3D_zona_sotano")
+
+[node name="Arcade_encendida" type="Node3D" parent="Sotano" unique_id=1730558257 node_paths=PackedStringArray("origen", "luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, -5.78, 4.73)
+script = ExtResource("48_susto_luz")
+origen = NodePath("../LlaveMaestra")
+luz = NodePath("Luz")
+pantalla = NodePath("../Escenario/Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/arcade_001_75/Object_110")
+energia = 0.8
+
+[node name="Luz" type="OmniLight3D" parent="Sotano/Arcade_encendida" unique_id=1730558258]
+light_energy = 0.0
+light_color = Color(0.35, 0.85, 1, 1)
+omni_range = 3.0

@@ -5,6 +5,8 @@ extends Area3D
 @export var activar_al_salir: bool = false
 @export var manager: ManiquiManager
 @export var destino: Marker3D
+## Al aparecer, gira hacia el jugador. Apágalo para usar el giro del marcador (ej. acostado).
+@export var mirar_al_jugador := true
 
 var ya_activada: bool = false
 
@@ -29,4 +31,4 @@ func activar_zona(body: Node3D) -> void:
 	if ya_activada or not body.is_in_group("jugador"):
 		return
 	ya_activada = true
-	manager.mover_a(destino)
+	manager.mover_a(destino, mirar_al_jugador)

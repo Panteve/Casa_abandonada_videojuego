@@ -7,6 +7,8 @@ extends Node
 @export var origen: Node
 @export var senal: StringName = &"recogido"
 @export var destino: Marker3D
+## Al aparecer, gira hacia el jugador. Apágalo para usar el giro del marcador (ej. acostado).
+@export var mirar_al_jugador := true
 
 var _usado := false
 
@@ -20,5 +22,5 @@ func conectar(manager: ManiquiManager) -> void:
 		if _usado:
 			return
 		_usado = true
-		manager.mover_a(destino)
+		manager.mover_a(destino, mirar_al_jugador)
 	)

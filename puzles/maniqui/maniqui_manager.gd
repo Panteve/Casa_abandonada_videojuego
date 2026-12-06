@@ -28,6 +28,7 @@ extends Node3D
 
 var _actual: Marker3D
 var _pendiente: Marker3D             # a dónde tiene que ir (null = a ninguna parte)
+var _pendiente_mira := true          # si al llegar gira hacia el jugador
 var _esperando_que_lo_vea := false
 var _ya_comento := false
 var _camara: Camera3D
@@ -55,10 +56,12 @@ func _buscar_jugador() -> void:
 
 
 ## Pide que el maniquí aparezca en `destino` en cuanto el jugador no lo esté mirando.
-func mover_a(destino: Marker3D) -> void:
+## Con `mirar` en false conserva el giro del marcador (por ejemplo, acostado en una cama).
+func mover_a(destino: Marker3D, mirar := true) -> void:
 	if destino == null or destino == _actual or not is_inside_tree():
 		return
 	_pendiente = destino
+	_pendiente_mira = mirar
 	set_process(true)
 
 
@@ -67,7 +70,7 @@ func _process(_delta: float) -> void:
 		if not _se_ve(_actual.global_position) and not _se_ve(_pendiente.global_position):
 			_actual = _pendiente
 			_pendiente = null
-			_colocar(_actual, mirar_al_jugador)
+			_colocar(_actual, mirar_al_jugador and _pendiente_mira)
 			if sonido_al_moverse != &"":
 				Sonidos.reproducir_3d(sonido_al_moverse, _actual.global_position, volumen_sonido)
 			_esperando_que_lo_vea = sonido_al_verlo != &"" or (not _ya_comento and pensamiento_al_verlo != "")

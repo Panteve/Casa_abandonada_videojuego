@@ -53,4 +53,4 @@ func _mostrar_screamer() -> void:
 
 func _ir_a(escena: String) -> void:
 	Sonidos.detener_todo()
-	get_tree().change_scene_to_file(escena)
+	Carga.ir_a(escena)

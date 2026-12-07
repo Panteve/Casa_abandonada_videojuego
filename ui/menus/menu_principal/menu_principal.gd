@@ -8,6 +8,7 @@ extends Control
 @onready var boton_opciones: Button = $Menu/Columna/Botones/Opciones
 @onready var boton_salir: Button = $Menu/Columna/Botones/Salir
 @onready var slider_volumen: HSlider = $PanelOpciones/Columna/Volumen/Slider
+@onready var slider_sensibilidad: HSlider = $PanelOpciones/Columna/Sensibilidad/Slider
 @onready var check_pantalla: CheckBox = $PanelOpciones/Columna/PantallaCompleta
 @onready var boton_volver: Button = $PanelOpciones/Columna/Volver
 
@@ -24,9 +25,11 @@ func _ready() -> void:
 	boton_salir.pressed.connect(get_tree().quit)
 	boton_volver.pressed.connect(_mostrar_opciones.bind(false))
 	slider_volumen.value_changed.connect(_on_volumen)
+	slider_sensibilidad.value_changed.connect(_on_sensibilidad)
 	check_pantalla.toggled.connect(_on_pantalla_completa)
 
 	slider_volumen.value = db_to_linear(AudioServer.get_bus_volume_db(0))
+	slider_sensibilidad.set_value_no_signal(Ajustes.sensibilidad)
 	check_pantalla.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 
 func _on_jugar() -> void:
@@ -40,6 +43,9 @@ func _mostrar_opciones(mostrar: bool) -> void:
 func _on_volumen(valor: float) -> void:
 	AudioServer.set_bus_volume_db(0, linear_to_db(valor))
 	AudioServer.set_bus_mute(0, valor <= 0.001)
+
+func _on_sensibilidad(valor: float) -> void:
+	Ajustes.sensibilidad = valor
 
 func _on_pantalla_completa(activo: bool) -> void:
 	DisplayServer.window_set_mode(

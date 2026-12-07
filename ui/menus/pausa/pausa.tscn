@@ -158,6 +158,25 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
+[node name="Sensibilidad" type="HBoxContainer" parent="Control/PanelOpciones/Columna"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Etiqueta" type="Label" parent="Control/PanelOpciones/Columna/Sensibilidad"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.960784, 0.862745, 1)
+theme_override_font_sizes/font_size = 24
+text = "SENSIBILIDAD"
+
+[node name="Slider" type="HSlider" parent="Control/PanelOpciones/Columna/Sensibilidad"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.2
+max_value = 2.0
+step = 0.05
+value = 1.0
+
 [node name="PantallaCompleta" type="CheckBox" parent="Control/PanelOpciones/Columna" unique_id=1587886020]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.960784, 0.960784, 0.862745, 1)

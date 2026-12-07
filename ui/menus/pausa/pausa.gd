@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var boton_configuracion: Button = $Control/Menu/Columna/Botones/Configuracion
 @onready var boton_salir: Button = $Control/Menu/Columna/Botones/Salir
 @onready var slider_volumen: HSlider = $Control/PanelOpciones/Columna/Volumen/Slider
+@onready var slider_sensibilidad: HSlider = $Control/PanelOpciones/Columna/Sensibilidad/Slider
 @onready var check_pantalla: CheckBox = $Control/PanelOpciones/Columna/PantallaCompleta
 @onready var boton_volver: Button = $Control/PanelOpciones/Columna/Volver
 
@@ -24,6 +25,7 @@ func _ready() -> void:
 	boton_salir.pressed.connect(_salir_al_menu)
 	boton_volver.pressed.connect(_mostrar_opciones.bind(false))
 	slider_volumen.value_changed.connect(_on_volumen)
+	slider_sensibilidad.value_changed.connect(_on_sensibilidad)
 	check_pantalla.toggled.connect(_on_pantalla_completa)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -41,6 +43,7 @@ func _pausar(pausar: bool) -> void:
 	if pausar:
 		_mostrar_opciones(false)
 		slider_volumen.set_value_no_signal(db_to_linear(AudioServer.get_bus_volume_db(0)))
+		slider_sensibilidad.set_value_no_signal(Ajustes.sensibilidad)
 		check_pantalla.set_pressed_no_signal(
 				DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)
 
@@ -51,11 +54,15 @@ func _mostrar_opciones(mostrar: bool) -> void:
 func _salir_al_menu() -> void:
 	get_tree().paused = false
 	Sonidos.detener_todo()
-	get_tree().change_scene_to_file("res://ui/menus/menu_principal/menu_principal.tscn")
+	Carga.ir_a("res://ui/menus/menu_principal/menu_principal.tscn")
 
 func _on_volumen(valor: float) -> void:
 	AudioServer.set_bus_volume_db(0, linear_to_db(valor))
 	AudioServer.set_bus_mute(0, valor <= 0.001)
+
+
+func _on_sensibilidad(valor: float) -> void:
+	Ajustes.sensibilidad = valor
 
 
 func _on_pantalla_completa(activo: bool) -> void:

@@ -26,8 +26,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if mirando_forzado() or jugador.controles_bloqueados:
 		return    # ya no controla la cámara
 	if event is InputEventMouseMotion:
-		jugador.rotate_y(-event.relative.x * mouse_sensitivity)
-		head.rotate_x(-event.relative.y * mouse_sensitivity)
+		var sens := mouse_sensitivity * Ajustes.sensibilidad
+		jugador.rotate_y(-event.relative.x * sens)
+		head.rotate_x(-event.relative.y * sens)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-80), deg_to_rad(80))
 
 

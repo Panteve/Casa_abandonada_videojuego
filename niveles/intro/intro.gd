@@ -159,7 +159,7 @@ func _ir_al_juego() -> void:
 	Sonidos.detener_todo()
 	terminada.emit()
 	if escena_siguiente != "":
-		get_tree().change_scene_to_file(escena_siguiente)
+		Carga.ir_a(escena_siguiente)
 
 
 func _esperar(segundos: float) -> bool:

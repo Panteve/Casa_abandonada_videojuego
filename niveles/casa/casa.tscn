@@ -383,6 +383,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.551733, -6.349659, -0.7452
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -2.9)
 script = ExtResource("94_aparicion")
 origen = NodePath("../../Cocina/Puerta_cocina")
+sonido = &"jumpscare_2"
 
 [node name="Aparicion_pasillo" type="Node3D" parent="Apariciones" unique_id=1730558216 node_paths=PackedStringArray("zona")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.8, 0, -7.4)
@@ -390,6 +391,7 @@ script = ExtResource("94_aparicion")
 zona = NodePath("../Zona_pasillo")
 retraso = 0.0
 duracion = 1.5
+sonido = &"suspenso"
 
 [node name="Zona_pasillo" type="Area3D" parent="Apariciones" unique_id=1730558217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.25, -7)

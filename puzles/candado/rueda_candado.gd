@@ -18,6 +18,7 @@ func _ready() -> void:
 func interactuar(_interactor: Interactor) -> void:
 	if bloqueada:
 		return
+	Sonidos.reproducir("clave_cofre")
 	valor = (valor + 1) % 10
 	_mostrar()
 	var tween := create_tween()

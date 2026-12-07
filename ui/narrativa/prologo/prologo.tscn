@@ -27,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_relato")
 frases = PackedStringArray("Hace diez años, la abuela Inés desapareció.", "Nadie volvió a entrar en su casa.", "Esta noche, en plena tormenta, Camila vino a abrirla.", "La puerta se cerró detrás de ella.", "Y la casa no piensa dejarla salir.")
-escena_siguiente = "res://niveles/casa/casa.tscn"
+escena_siguiente = "res://niveles/intro/intro.tscn"
 musica = &"lluvia"
 
 [node name="Fondo" type="ColorRect" parent="."]

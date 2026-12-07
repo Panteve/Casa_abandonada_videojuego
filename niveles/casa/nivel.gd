@@ -2,6 +2,7 @@ extends Node3D
 ## Reglas y ambientación del nivel de la casa: dónde empiezas, qué se oye y cuándo pierdes.
 
 @export var objetivo_inicial := "Tengo que salir de la cocina."
+@export var volumen_lluvia := -14.0    # dB de la lluvia durante el juego
 
 @onready var jugador: Jugador = $CharacterBody3D
 
@@ -9,7 +10,7 @@ extends Node3D
 func _ready() -> void:
 	Pensamientos.objetivo = ""
 	Pensamientos.fijar_objetivo.call_deferred(objetivo_inicial)
-	Sonidos.bucle_iniciar("lluvia", -40.0)
+	Sonidos.bucle_iniciar("lluvia", volumen_lluvia)
 	Sonidos.bucle_iniciar("ambiente_casa", -25.0)
 	jugador.presencia.alcanzado.connect(_on_presencia_alcanzado)
 

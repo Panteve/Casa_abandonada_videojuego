@@ -192,7 +192,7 @@ func _sentenciar() -> void:
 	estado = Estado.SENTENCIA
 	_espera_sentencia = espera_sentencia
 	_jugador.forzar_mirada(_fantasma)
-	Sonidos.reproducir("grito")
+	Sonidos.reproducir("suspenso")
 
 
 #PROMPT: Como podria hacer una mecanica para que la escena del fantasma siga al jugador

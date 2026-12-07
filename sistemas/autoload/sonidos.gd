@@ -22,17 +22,26 @@ const CATALOGO := {
 	# Presencia
 	"latido": "sfx/presencia/latidos",
 	"respiracion": "sfx/jugador/respiracion_agitada",
-	"susurro": "sfx/presencia/susurro",    # opcional: cuando la presencia se deja ver un momento (Aparicion)
-	"grito": "sfx/presencia/grito",    # opcional: susto cuando ya no hay escape (si no existe, solo avisa)
-	"maniqui_visto": "sfx/sustos/maniqui_visto",    # golpe de tensión al ver el maniquí en un sitio nuevo
-	"arcade": "sfx/sustos/arcade",    # la máquina de arcade del sótano que se prende sola
+	"susurro": "sfx/presencia/susurro",    
+	"grito": "sfx/sustos/jumpscare",    
+	"jumpscare_2": "sfx/sustos/jumpscare_2",    
+	"suspenso": "sfx/sustos/suspenso",    
+	"jumpscare": "sfx/sustos/jumpscare",    
+	"maniqui_visto": "sfx/sustos/maniqui",    
+	"arcade": "sfx/mundo/arcade_prendiendo",    
 	# Linterna y batería
 	"clic_linterna": "sfx/jugador/click_linterna",
 	"pila": "sfx/jugador/insertar_bateria",
+	"linterna_baja_bateria": "sfx/jugador/linterna_baja_bateria",    
+	"linterna_sin_bateria": "sfx/jugador/linterna_sin_bateria",    
 	# Puertas
 	"puerta_abrir": "sfx/mundo/dragon-studio-opening-door-450444",
 	"manija_trabada": "sfx/mundo/puerta_bloqueada",
 	"madera": "sfx/mundo/madera",
+	"abrir_cofre": "sfx/mundo/abrir_cofre",
+	"clave_cofre": "sfx/mundo/clave_cofre",
+	"comoda_abrir": "sfx/mundo/comoda_abrir",
+	"gabinete_abrir": "sfx/mundo/gabinete_abrir",
 	"boton_puzzle": "sfx/mundo/boton_puzzle",
 	# Objetos e inventario
 	"recoger": "sfx/mundo/item_pickup",
@@ -40,6 +49,9 @@ const CATALOGO := {
 	# Ambiente
 	"ambiente_casa": "ambiente/ambiente",
 	"lluvia": "ambiente/lluvia",
+	"grillos": "ambiente/grillos",    
+	"pasos_pasto": "ambiente/grass_steps",    
+	"suspenso_intro": "ambiente/suspenso_intro_corto",  
 	"pasos": "sfx/jugador/koiroylers-perfect-footsteps-351921",
 	"musica_game_over": "musica/atmosferico",
 	"musica_menu_principal": "musica/musica_menu_principal",

@@ -23,6 +23,10 @@ extends Node3D
 @export var pensamiento_al_verlo := "¿Eso estaba ahí antes?"
 ## Solo cuenta como "lo vio" si está a esta distancia o menos.
 @export_range(1.0, 30.0, 0.5, "suffix:m") var distancia_para_verlo: float = 10.0
+## Al aparecer se adelanta hacia el jugador hasta esta distancia (se detiene antes si hay una pared).
+@export_range(0.0, 10.0, 0.5, "suffix:m") var acercamiento: float = 3.0
+## Nunca aparece más cerca del jugador que esto.
+@export_range(0.5, 5.0, 0.1, "suffix:m") var distancia_minima_jugador: float = 2.2
 ## Altura (desde el marcador) del punto que se revisa para saber si se ve el maniquí.
 @export_range(0.0, 2.0, 0.05, "suffix:m") var altura_revision: float = 0.6
 
@@ -75,7 +79,7 @@ func _process(_delta: float) -> void:
 				Sonidos.reproducir_3d(sonido_al_moverse, _actual.global_position, volumen_sonido)
 			_esperando_que_lo_vea = sonido_al_verlo != &"" or (not _ya_comento and pensamiento_al_verlo != "")
 	elif _esperando_que_lo_vea:
-		var aqui := _actual.global_position
+		var aqui := maniqui.global_position
 		if _se_ve(aqui) and _camara.global_position.distance_to(aqui) <= distancia_para_verlo:
 			_esperando_que_lo_vea = false
 			if sonido_al_verlo != &"":
@@ -103,6 +107,30 @@ func _se_ve(punto: Vector3) -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(consulta).is_empty()
 
 
+## Lo acerca al jugador por el suelo sin atravesar paredes ni quedar pegado a él.
+func _adelantar(marcador: Marker3D, hacia: Vector3) -> void:
+	if absf(hacia.y) > 2.0:
+		return    # otro piso
+	var plano := Vector3(hacia.x, 0.0, hacia.z)
+	var dist := plano.length()
+	var paso := minf(acercamiento, dist - distancia_minima_jugador)
+	if paso <= 0.0:
+		return
+	var dir := plano / dist
+	var desde := marcador.global_position + Vector3.UP * 0.9
+	var consulta := PhysicsRayQueryParameters3D.create(desde, desde + dir * (paso + 0.5))
+	var excluir: Array[RID] = _cuerpos_maniqui.duplicate()
+	if _jugador is CollisionObject3D:
+		excluir.append((_jugador as CollisionObject3D).get_rid())
+	consulta.exclude = excluir
+	consulta.collide_with_areas = false
+	var choque := get_world_3d().direct_space_state.intersect_ray(consulta)
+	if not choque.is_empty():
+		paso = minf(paso, desde.distance_to(choque.position) - 0.6)
+	if paso > 0.0:
+		maniqui.global_position = marcador.global_position + dir * paso
+
+
 func _colocar(marcador: Marker3D, de_frente_al_jugador: bool) -> void:
 	if marcador == null:
 		return
@@ -111,4 +139,5 @@ func _colocar(marcador: Marker3D, de_frente_al_jugador: bool) -> void:
 		var hacia := _jugador.global_position - marcador.global_position
 		if Vector2(hacia.x, hacia.z).length() > 0.01:
 			maniqui.global_rotation = Vector3(0.0, atan2(hacia.x, hacia.z), 0.0)    # el modelo mira hacia +Z
+			_adelantar(marcador, hacia)
 	maniqui.show()

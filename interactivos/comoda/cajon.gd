@@ -45,6 +45,7 @@ func abrir() -> void:
 	if esta_abierto:
 		return
 	esta_abierto = true
+	Sonidos.reproducir_3d("comoda_abrir", global_position)
 
 	for objeto in contenido:
 		if is_instance_valid(objeto):

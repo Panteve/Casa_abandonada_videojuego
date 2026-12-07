@@ -40,6 +40,7 @@ var energia_base := 1.0
 var _parpadeo := 1.0
 var _proximo_parpadeo := 0.0
 var _muriendo := false
+var _aviso_baja := false           # ya sonó el aviso de batería baja
 var encendida := false             # estado real de la linterna (visible es solo el efecto)
 ## La luz está cortada porque el jugador se agotó corriendo (la presencia lo usa para salir más cerca).
 var corte_cansancio := false
@@ -66,7 +67,16 @@ func _process(delta: float) -> void:
 		_morir()                    # se acabó la batería: parpadea y luego se apaga
 	_factor_cerca = lerpf(_factor_cerca, _medir_cercania(), clampf(delta * 10.0, 0.0, 1.0))
 	_actualizar_parpadeo(delta)
+	_actualizar_aviso_baja()
 	_actualizar()
+
+
+## Suena una sola vez al bajar del umbral (cuando el icono se pone rojo); se rearma al recargar.
+func _actualizar_aviso_baja() -> void:
+	var baja := bateria > 0.0 and bateria / duracion <= umbral_baja
+	if baja and not _aviso_baja:
+		Sonidos.reproducir("linterna_baja_bateria")
+	_aviso_baja = baja or (_aviso_baja and bateria / duracion <= umbral_baja)
 
 
 ## Con poca batería, cada tantos segundos la luz se corta un instante (a veces dos veces seguidas).
@@ -93,6 +103,7 @@ func _actualizar_parpadeo(delta: float) -> void:
 ## Mientras tanto la linterna sigue contando como encendida (la presencia aún no aparece).
 func _morir() -> void:
 	_muriendo = true
+	Sonidos.reproducir("linterna_sin_bateria")
 	var tween := create_tween()
 	for i in cortes_al_morir:
 		var avance := float(i + 1) / cortes_al_morir     # 0 → 1 a lo largo de la secuencia

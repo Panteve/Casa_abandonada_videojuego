@@ -45,6 +45,7 @@ func abrir() -> void:
 		return
 
 	_abriendo = true
+	Sonidos.reproducir_3d("gabinete_abrir", gab_puerta.global_position)
 
 	var tween := create_tween()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)

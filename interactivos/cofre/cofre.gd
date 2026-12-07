@@ -37,6 +37,8 @@ func abrir() -> void:
 	if abierto:
 		return
 	abierto = true
+	# Suena un poco después de la clave del candado (clave_cofre), cuando la tapa empieza a subir
+	get_tree().create_timer(0.5).timeout.connect(func() -> void: Sonidos.reproducir_3d("abrir_cofre", global_position))
 	if _anim and _anim.has_animation(animacion):
 		_anim.play(animacion)
 		await _anim.animation_finished

@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://niveles/intro/intro.gd" id="1_intro"]
+[ext_resource type="Script" path="res://niveles/intro/salpicaduras.gd" id="2_sangre"]
+[ext_resource type="PackedScene" path="res://presencia/fantasma.tscn" id="3_fantasma"]
+[ext_resource type="Texture2D" path="res://assets/texturas/casa_fachada.png" id="4_fachada"]
+[ext_resource type="Texture2D" path="res://assets/modelos/escenario/tree_forrest_ground_01_diff_2k.jpg" id="5_suelo"]
+[ext_resource type="Texture2D" path="res://assets/modelos/escenario/tree_forrest_ground_01_nor_2k.jpg" id="6_suelo_n"]
+[ext_resource type="Texture2D" path="res://assets/modelos/escenario/tree_forrest_ground_01_rough_2k.png" id="7_suelo_r"]
+
+[sub_resource type="Environment" id="Environment_noche"]
+background_mode = 1
+background_color = Color(0.01, 0.012, 0.02, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.1, 0.12, 0.18, 1)
+ambient_light_energy = 0.1
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.004, 0.005, 0.008, 1)
+fog_density = 0.05
+
+[sub_resource type="StandardMaterial3D" id="Material_suelo"]
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("5_suelo")
+roughness_texture = ExtResource("7_suelo_r")
+normal_enabled = true
+normal_texture = ExtResource("6_suelo_n")
+uv1_scale = Vector3(60, 80, 1)
+texture_filter = 5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_suelo"]
+material = SubResource("Material_suelo")
+size = Vector2(160, 220)
+
+[sub_resource type="StandardMaterial3D" id="Material_fachada"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+shading_mode = 0
+albedo_color = Color(0.4, 0.4, 0.5, 1)
+albedo_texture = ExtResource("4_fachada")
+cull_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_fachada"]
+material = SubResource("Material_fachada")
+size = Vector2(18, 5.28)
+
+[sub_resource type="StandardMaterial3D" id="Material_ventana"]
+shading_mode = 0
+albedo_color = Color(1, 0.55, 0.16, 1)
+disable_fog = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_ventana"]
+material = SubResource("Material_ventana")
+size = Vector2(0.6, 0.58)
+
+[sub_resource type="Gradient" id="Gradient_vineta"]
+offsets = PackedFloat32Array(0.3, 0.85)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vineta"]
+gradient = SubResource("Gradient_vineta")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Intro" type="Node3D"]
+script = ExtResource("1_intro")
+
+[node name="Entorno" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_noche")
+
+[node name="Suelo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+mesh = SubResource("PlaneMesh_suelo")
+
+[node name="Casa" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -72)
+
+[node name="Fachada" type="MeshInstance3D" parent="Casa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.64, 0)
+mesh = SubResource("QuadMesh_fachada")
+
+[node name="VentanaA" type="MeshInstance3D" parent="Casa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.82, 1.96, 0.02)
+mesh = SubResource("QuadMesh_ventana")
+
+[node name="VentanaB" type="MeshInstance3D" parent="Casa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, 0.7, 0.02)
+mesh = SubResource("QuadMesh_ventana")
+
+[node name="LuzCasa" type="OmniLight3D" parent="Casa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 3.5)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 0.9
+omni_range = 10.0
+
+[node name="Jugador" type="Node3D" parent="."]
+
+[node name="Cabeza" type="Node3D" parent="Jugador"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="Camara" type="Camera3D" parent="Jugador/Cabeza"]
+current = true
+fov = 70.0
+near = 0.05
+far = 140.0
+
+[node name="Linterna" type="SpotLight3D" parent="Jugador/Cabeza/Camara"]
+light_color = Color(0.9607843, 0.9607843, 0.8627451, 1)
+light_energy = 6.0
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 1.0
+shadow_blur = 2.0
+spot_range = 14.0
+spot_attenuation = 0.9
+spot_angle = 32.0
+spot_angle_attenuation = 1.2
+
+[node name="Fantasma" parent="." instance=ExtResource("3_fantasma")]
+transform = Transform3D(0.045, 0, 0, 0, 0.045, 0, 0, 0, 0.045, 0, 0, -30)
+visible = false
+
+[node name="Capa" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Vineta" type="TextureRect" parent="Capa"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_vineta")
+expand_mode = 1
+
+[node name="Salpicaduras" type="Control" parent="Capa"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_sangre")
+
+[node name="Destello" type="ColorRect" parent="Capa"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.45, 0, 0, 1)
+
+[node name="Fade" type="ColorRect" parent="Capa"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Pista" type="Label" parent="Capa"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -40.0
+offset_right = -24.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 0.55)
+theme_override_font_sizes/font_size = 14
+text = "(ESC) para saltar"
+horizontal_alignment = 2

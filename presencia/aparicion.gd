@@ -25,6 +25,17 @@ const ESCENA_FANTASMA := preload("res://presencia/fantasma.tscn")
 @export_range(0.0, 20.0, 0.5, "suffix:m") var distancia_desaparecer: float = 3.5
 @export var sonido: StringName = &"susurro"
 
+@export_group("Embestida")
+## Si el jugador se acerca, en vez de esfumarse sale disparada hacia él (sin hacerle nada) y desaparece.
+@export var embestir := true
+## Velocidad de la embestida.
+@export_range(2.0, 40.0, 0.5, "suffix:m/s") var velocidad_embestida: float = 14.0
+## A qué distancia de la cámara se detiene antes de esfumarse.
+@export_range(0.2, 3.0, 0.05, "suffix:m") var distancia_final: float = 0.7
+## Sonido del catálogo que suena al salir disparada (vacío = usa `sonido`).
+@export var sonido_embestida: StringName = &""
+@export var volumen_embestida := 0.0
+
 var _fantasma: Fantasma
 var _jugador: Node3D
 var _camara: Camera3D
@@ -33,6 +44,7 @@ var _usada := false
 var _espera := 0.0
 var _mostrando := false
 var _tween: Tween
+var _embistiendo := false
 
 
 func _ready() -> void:
@@ -78,7 +90,10 @@ func _process(delta: float) -> void:
 	if _mostrando:
 		var d := _jugador.global_position.distance_to(global_position)
 		if d <= distancia_desaparecer:
-			_desaparecer_ya()
+			if embestir:
+				_embestir()
+			else:
+				_desaparecer_ya()
 		return
 	if not _armada:
 		return
@@ -117,13 +132,43 @@ func _aparecer() -> void:
 	_fantasma.mirar_hacia(_jugador.global_position)
 	_fantasma.set_opacidad(0.0)
 	_fantasma.mostrar_pose(animacion, pose_congelada)
-	if sonido != &"":
+	if sonido != &"" and not embestir:    # con embestida el sonido suena al salir disparada
 		Sonidos.reproducir_3d(sonido, _punto_cara(), -6.0)
 
 	_tween = create_tween()
 	_tween.tween_method(_fijar_opacidad, 0.0, opacidad, aparecer_en)
 	_tween.tween_interval(duracion)
 	_tween.tween_method(_fijar_opacidad, opacidad, 0.0, desaparecer_en)
+	_tween.tween_callback(_terminar)
+
+
+## El jugador se acercó: la presencia sale disparada hacia su cara, se detiene y se esfuma.
+func _embestir() -> void:
+	_mostrando = false
+	_embistiendo = true
+	if _tween:
+		_tween.kill()
+	var nombre := sonido_embestida if sonido_embestida != &"" else sonido
+	if nombre != &"":
+		Sonidos.reproducir(nombre, volumen_embestida)
+
+	# Destino: frente a la cámara, a la altura del suelo donde apareció (el modelo nace en los pies).
+	var objetivo := _camara.global_position if _camara else _jugador.global_position
+	var hacia := global_position - objetivo
+	hacia.y = 0.0
+	var dir := hacia.normalized() if hacia.length() > 0.01 else Vector3.BACK
+	var destino := objetivo + dir * distancia_final
+	destino.y = global_position.y
+	_fantasma.mirar_hacia(objetivo)
+	var duracion_embestida := maxf(0.15, _fantasma.global_position.distance_to(destino) / velocidad_embestida)
+
+	_tween = create_tween()
+	_tween.set_parallel(true)
+	_tween.tween_property(_fantasma, "global_position", destino, duracion_embestida) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_tween.tween_method(_fijar_opacidad, _fantasma.get_opacidad(opacidad), 1.0, duracion_embestida * 0.6)
+	_tween.chain().tween_interval(0.12)
+	_tween.tween_method(_fijar_opacidad, 1.0, 0.0, 0.18)
 	_tween.tween_callback(_terminar)
 
 
@@ -140,6 +185,8 @@ func _desaparecer_ya() -> void:
 
 func _terminar() -> void:
 	_mostrando = false
+	_embistiendo = false
+	_fantasma.position = Vector3.ZERO    # vuelve a su sitio por si hay que repetirla
 	set_process(false)
 	_fantasma.ocultar()
 

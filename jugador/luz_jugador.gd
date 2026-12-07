@@ -22,6 +22,11 @@ var energia_base := 1.0
 ## Textura del patrón del haz (centro fuerte, anillo y borde suave). Se genera sola si está vacía.
 @export var usar_patron := true
 @export_range(0.0, 5.0, 0.05) var suavidad_borde := 1.5
+## Cono que hace visible el rayo en el aire (polvo). Se apaga y parpadea junto con la luz.
+@export var mostrar_haz := true
+@export_range(0.0, 0.5, 0.005) var intensidad_haz := 0.06
+## Qué parte del rango ocupa el cono visible.
+@export_range(0.2, 1.0, 0.05) var largo_haz := 0.75
 
 @export_group("Batería baja")
 ## Por debajo de umbral_baja la linterna parpadea de vez en cuando.
@@ -38,6 +43,7 @@ var _muriendo := false
 var encendida := false             # estado real de la linterna (visible es solo el efecto)
 ## La luz está cortada porque el jugador se agotó corriendo (la presencia lo usa para salir más cerca).
 var corte_cansancio := false
+var _material_haz: ShaderMaterial
 
 func _ready() -> void:
 	spot_angle_attenuation = suavidad_borde
@@ -46,6 +52,8 @@ func _ready() -> void:
 	spot_range = rango
 	# spot_attenuation se ajusta en el inspector: 2 es lo físico (encandila de cerca), valores bajos reparten la luz más pareja.
 	energia_base = light_energy
+	if mostrar_haz:
+		_crear_haz()
 	bateria = duracion
 	encendida = visible
 
@@ -117,6 +125,31 @@ func _crear_patron() -> Texture2D:
 	t.width = 256
 	t.height = 256
 	return t
+
+
+## Cono abierto con la punta en la linterna, alineado con el spot (que alumbra hacia -Z).
+func _crear_haz() -> void:
+	var largo := spot_range * largo_haz
+	var cono := CylinderMesh.new()
+	cono.top_radius = 0.0
+	cono.bottom_radius = tan(deg_to_rad(spot_angle)) * largo * 0.85
+	cono.height = largo
+	cono.radial_segments = 32
+	cono.rings = 1
+	cono.cap_top = false
+	cono.cap_bottom = false
+	_material_haz = ShaderMaterial.new()
+	_material_haz.shader = preload("res://jugador/haz_linterna.gdshader")
+	_material_haz.set_shader_parameter("largo", largo)
+	_material_haz.set_shader_parameter("color", light_color)
+	var haz := MeshInstance3D.new()
+	haz.name = "Haz"
+	haz.mesh = cono
+	haz.material_override = _material_haz
+	haz.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	haz.rotation.x = deg_to_rad(90.0)      # el eje del cilindro (Y) pasa a apuntar por Z
+	haz.position.z = -largo * 0.5          # la punta queda en la linterna
+	add_child(haz)
 
 
 ## Choca con cualquier cuerpo (todas las capas), menos el jugador y las áreas.
@@ -199,4 +232,6 @@ func _actualizar() -> void:
 	var porcentaje := bateria / duracion
 	# con poca batería la luz se debilita de a poco, la iluminacion no va a bajar de 15%
 	light_energy = energia_base * clampf(porcentaje / umbral_baja, 0.15, 1.0) * _factor_cerca * _parpadeo
+	if _material_haz:
+		_material_haz.set_shader_parameter("intensidad", intensidad_haz * light_energy / energia_base)
 	bateria_cambio.emit(porcentaje)

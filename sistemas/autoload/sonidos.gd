@@ -110,8 +110,11 @@ func reproducir_3d(nombre: String, posicion: Vector3, volumen_db := 0.0,
 		return
 	var p := AudioStreamPlayer3D.new()
 	p.stream = stream
-	p.volume_db = volumen_db
+	p.volume_db = volumen_db    
 	p.pitch_scale = 1.0 + randf_range(-pitch_aleatorio, pitch_aleatorio)
+	p.unit_size = 20.0
+	p.max_db = 24.0            
+	p.attenuation_filter_cutoff_hz = 20500 
 	escena.add_child(p)
 	p.global_position = posicion
 	p.finished.connect(p.queue_free)     # se borra solo al terminar

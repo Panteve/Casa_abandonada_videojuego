@@ -19,18 +19,18 @@ data = PackedVector3Array(0.41939998, 0.018, -0.19129999, 0.41939998, 0.02139999
 
 [node name="Sketchfab_Scene" unique_id=295224761 instance=ExtResource("1_ueaim")]
 
-[node name="Object_4" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3" parent_id_path=PackedInt32Array(108711973) index="0" unique_id=245782925]
+[node name="Object_4" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3" parent_id_path=PackedInt32Array(884085494) index="0" unique_id=1374125241]
 surface_material_override/0 = SubResource("StandardMaterial3D_efxa6")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3" parent_id_path=PackedInt32Array(108711973) index="1" unique_id=924985995]
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3" parent_id_path=PackedInt32Array(884085494) index="1" unique_id=924985995]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3/StaticBody3D" index="0" unique_id=1924207909]
 shape = SubResource("ConcavePolygonShape3D_ytnc1")
 
-[node name="Object_6" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3/ASY_LPT01_20593604_S01_NV01_0" parent_id_path=PackedInt32Array(619968224) index="0" unique_id=617935622]
+[node name="Object_6" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3/ASY_LPT01_20593604_S01_NV01_0" parent_id_path=PackedInt32Array(1486297718) index="0" unique_id=1429014503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.13998665)
 
-[node name="Object_8" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3/ASY_LPT02_20593604_S01_NV01_1" parent_id_path=PackedInt32Array(276635414) index="0" unique_id=294171220]
+[node name="Object_8" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3/ASY_LPT02_20593604_S01_NV01_1" parent_id_path=PackedInt32Array(1385088815) index="0" unique_id=380086483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0027663969)
 script = ExtResource("3_ytnc1")
 
@@ -51,5 +51,5 @@ text = "1"
 [node name="Bateria" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3/ASY_LPT02_20593604_S01_NV01_1/Object_8" index="2" unique_id=714964625 instance=ExtResource("7_udm10")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2699355, 0.045287788, 0)
 
-[node name="Object_10" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3/ASY_LPT03_20593604_S01_NV01_2" parent_id_path=PackedInt32Array(845153107) index="0" unique_id=1917507723]
+[node name="Object_10" parent="Sketchfab_model/root/GLTF_SceneRootNode/ASY_ART_20593604_S01_NV01_3/ASY_LPT03_20593604_S01_NV01_2" parent_id_path=PackedInt32Array(1882966564) index="0" unique_id=1356860535]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2283048)

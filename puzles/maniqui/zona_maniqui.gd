@@ -10,7 +10,6 @@ extends Area3D
 
 var ya_activada: bool = false
 
-
 func _ready() -> void:
 	collision_layer = 0    # que el rayo de interactuar la atraviese
 	body_entered.connect(_on_body_entered)

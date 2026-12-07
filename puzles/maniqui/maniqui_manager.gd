@@ -18,13 +18,13 @@ extends Node3D
 @export var volumen_sonido := -4.0
 ## Sonido del catálogo que suena cada vez que el jugador lo ve en un sitio nuevo (vacío = ninguno).
 @export var sonido_al_verlo: StringName = &"maniqui_visto"
-@export var volumen_al_verlo := -6.0
+@export var volumen_al_verlo := 3.0
 ## Lo que piensa Camila la primera vez que lo ve en un sitio nuevo (vacío = nada).
 @export var pensamiento_al_verlo := "¿Eso estaba ahí antes?"
 ## Solo cuenta como "lo vio" si está a esta distancia o menos.
 @export_range(1.0, 30.0, 0.5, "suffix:m") var distancia_para_verlo: float = 10.0
 ## Al aparecer se adelanta hacia el jugador hasta esta distancia (se detiene antes si hay una pared).
-@export_range(0.0, 10.0, 0.5, "suffix:m") var acercamiento: float = 3.0
+@export_range(0.0, 10.0, 0.5, "suffix:m") var acercamiento: float = 0.5
 ## Nunca aparece más cerca del jugador que esto.
 @export_range(0.5, 5.0, 0.1, "suffix:m") var distancia_minima_jugador: float = 2.2
 ## Altura (desde el marcador) del punto que se revisa para saber si se ve el maniquí.

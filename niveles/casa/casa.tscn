@@ -40,8 +40,8 @@
 [ext_resource type="Script" uid="uid://cg8ri5ch1cxqx" path="res://puzles/maniqui/maniqui_manager.gd" id="43_gngh3"]
 [ext_resource type="PackedScene" uid="uid://dfplxhfl07268" path="res://puzles/maniqui/maniqui.tscn" id="44_0n3wm"]
 [ext_resource type="Script" uid="uid://bt4r8chfdx0wv" path="res://puzles/maniqui/disparador_maniqui.gd" id="46_disparador"]
-[ext_resource type="Script" path="res://puzles/maniqui/zona_maniqui.gd" id="47_zona_maniqui"]
-[ext_resource type="Script" path="res://sistemas/sustos/susto_luz_sonido.gd" id="48_susto_luz"]
+[ext_resource type="Script" uid="uid://ckmeumq3x17nq" path="res://puzles/maniqui/zona_maniqui.gd" id="47_zona_maniqui"]
+[ext_resource type="Script" uid="uid://cc3ygc8mqvoy4" path="res://sistemas/sustos/susto_luz_sonido.gd" id="48_susto_luz"]
 [ext_resource type="PackedScene" path="res://puzles/candado/candado.tscn" id="90_candado"]
 [ext_resource type="Resource" path="res://recogibles/datos/llaves/llave_maestra.tres" id="91_maestra"]
 [ext_resource type="Resource" uid="uid://d30kqofs3n6tl" path="res://recogibles/datos/notas/nota_sotano.tres" id="92_nota_sotano"]
@@ -377,12 +377,26 @@ item = ExtResource("40_h8e4i")
 [node name="Bateria2" parent="Sotano" unique_id=988811664 instance=ExtResource("21_getpj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.551733, -6.349659, -0.7452629)
 
+[node name="Arcade_encendida" type="Node3D" parent="Sotano" unique_id=1730558257 node_paths=PackedStringArray("origen", "luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, -5.78, 4.73)
+script = ExtResource("48_susto_luz")
+origen = NodePath("../LlaveMaestra")
+luz = NodePath("Luz")
+energia = 0.8
+pantalla = NodePath("../Escenario/Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/arcade_001_75/Object_110")
+
+[node name="Luz" type="OmniLight3D" parent="Sotano/Arcade_encendida" unique_id=1730558258]
+light_color = Color(0.35, 0.85, 1, 1)
+light_energy = 0.0
+omni_range = 3.0
+
 [node name="Apariciones" type="Node3D" parent="." unique_id=1730558214]
 
 [node name="Aparicion_sala" type="Node3D" parent="Apariciones" unique_id=1730558215 node_paths=PackedStringArray("origen")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -2.9)
 script = ExtResource("94_aparicion")
 origen = NodePath("../../Cocina/Puerta_cocina")
+distancia_desaparecer = 5.5
 sonido = &"jumpscare_2"
 
 [node name="Aparicion_pasillo" type="Node3D" parent="Apariciones" unique_id=1730558216 node_paths=PackedStringArray("zona")]
@@ -391,6 +405,7 @@ script = ExtResource("94_aparicion")
 zona = NodePath("../Zona_pasillo")
 retraso = 0.0
 duracion = 1.5
+distancia_desaparecer = 7.5
 sonido = &"suspenso"
 
 [node name="Zona_pasillo" type="Area3D" parent="Apariciones" unique_id=1730558217]
@@ -500,16 +515,3 @@ mirar_al_jugador = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ManiquiManager/Zona_sotano" unique_id=1730558256]
 shape = SubResource("BoxShape3D_zona_sotano")
-
-[node name="Arcade_encendida" type="Node3D" parent="Sotano" unique_id=1730558257 node_paths=PackedStringArray("origen", "luz")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.6, -5.78, 4.73)
-script = ExtResource("48_susto_luz")
-origen = NodePath("../LlaveMaestra")
-luz = NodePath("Luz")
-pantalla = NodePath("../Escenario/Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode/arcade_001_75/Object_110")
-energia = 0.8
-
-[node name="Luz" type="OmniLight3D" parent="Sotano/Arcade_encendida" unique_id=1730558258]
-light_energy = 0.0
-light_color = Color(0.35, 0.85, 1, 1)
-omni_range = 3.0

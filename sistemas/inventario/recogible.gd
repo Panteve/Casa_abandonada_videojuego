@@ -16,5 +16,5 @@ func interactuar(interactor: Interactor) -> void:
 func recoger() -> Item:
 	recogido.emit()
 	queue_free()
-	Sonidos.reproducir("recoger")
+	Sonidos.reproducir("recoger", -15.0)
 	return item

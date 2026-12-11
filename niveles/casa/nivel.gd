@@ -16,5 +16,5 @@ func _ready() -> void:
 
 
 func _on_presencia_alcanzado() -> void:
-	Sonidos.detener_todo()
+	Sonidos.detener_bucles()    # deja terminar el grito
 	get_tree().change_scene_to_file("res://ui/menus/game_over/game_over.tscn")

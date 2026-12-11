@@ -4,7 +4,7 @@ extends CharacterBody3D
 ## Cada pieza hace una sola cosa: Aguante (correr), Vista (mirar), Interactor (usar),
 ## la cámara (efectos_camara.gd), Pasos (sonido) y la linterna (luz_jugador.gd).
 
-## presencia.gd lee esta variable por su nombre para no ir más lento que el jugador.
+## Velocidad al caminar.
 @export var speed: float = 2.5
 @export var aceleracion: float = 10.0
 @export var friccion: float = 8.0

@@ -44,6 +44,8 @@ var _aviso_baja := false           # ya sonó el aviso de batería baja
 var encendida := false             # estado real de la linterna (visible es solo el efecto)
 ## La luz está cortada porque el jugador se agotó corriendo (la presencia lo usa para salir más cerca).
 var corte_cansancio := false
+## La presencia lo activa en la persecución final: la luz titila sin parar, con o sin batería baja.
+var titilar_siempre := false
 var _material_haz: ShaderMaterial
 
 func _ready() -> void:
@@ -83,13 +85,13 @@ func _actualizar_aviso_baja() -> void:
 func _actualizar_parpadeo(delta: float) -> void:
 	if _muriendo:
 		return                      # durante la muerte de la pila manda _morir()
-	if not parpadear or bateria / duracion >= umbral_baja:
+	if not titilar_siempre and (not parpadear or bateria / duracion >= umbral_baja):
 		_parpadeo = 1.0
 		return
 	_proximo_parpadeo -= delta
 	if _proximo_parpadeo > 0.0:
 		return
-	_proximo_parpadeo = randf_range(pausa_min, pausa_max)
+	_proximo_parpadeo = randf_range(0.3, 1.4) if titilar_siempre else randf_range(pausa_min, pausa_max)
 	var cortes := 1 if randf() < 0.6 else 2
 	var tween := create_tween()
 	for i in cortes:

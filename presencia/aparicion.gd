@@ -23,7 +23,7 @@ const ESCENA_FANTASMA := preload("res://presencia/fantasma.tscn")
 @export_range(0.0, 1.0, 0.01, "suffix:s") var desaparecer_en: float = 0.1
 ## Mientras se muestra, si el jugador se acerca a esta distancia se esfuma de inmediato.
 @export_range(0.0, 20.0, 0.5, "suffix:m") var distancia_desaparecer: float = 3.5
-@export var sonido: StringName = &"susurro"
+@export var sonido: StringName = &""
 
 @export_group("Embestida")
 ## Si el jugador se acerca, en vez de esfumarse sale disparada hacia él (sin hacerle nada) y desaparece.

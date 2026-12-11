@@ -28,7 +28,9 @@ func _buscar_entorno() -> void:
 
 
 func _on_aparecio() -> void:
-	Sonidos.bucle_iniciar("latido", -20.0)
+	# En la persecución el latido lo arranca la presencia, un instante después de aparecer
+	if presencia.estado != Presencia.Estado.PERSECUCION:
+		Sonidos.bucle_iniciar("latido", -20.0)
 	set_process(true)
 
 
@@ -47,6 +49,8 @@ func _on_espantada(cercania: float) -> void:
 
 func _process(_delta: float) -> void:
 	var c := presencia.cercania
+	if presencia.estado == Presencia.Estado.PERSECUCION:
+		c = maxf(c, presencia.latido_minimo)    # en la persecución el corazón va a mil desde el inicio
 	if presencia.estado == Presencia.Estado.SENTENCIA:
 		Sonidos.bucle_ajustar("latido", 0.0, 1.6)    # ya no hay escape: latido a tope
 	else:

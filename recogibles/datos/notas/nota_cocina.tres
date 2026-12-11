@@ -5,14 +5,14 @@
 
 [resource]
 script = ExtResource("1_wyl47")
-nombre = "¡No estás solo!"
+nombre = "No estás sola"
 icono = ExtResource("1_tfnf5")
 tipo = "nota"
-contenido = "Lo que guardo no cede con las manos.
+contenido = "Camila:
 
-Busca lo afilado, clavado donde se guarda la comida.
+El gabinete del rincón se traba y a mano no abre. Yo lo forzaba con el cuchillo viejo; lo dejé clavado en la alacena.
 
-Y no te quedes mucho a oscuras; algo en esta casa se acerca cuando la luz se apaga.
+No te quedes a oscuras. Algo en esta casa se acerca cuando la luz se apaga.
 
 — Abuela Inés"
 metadata/_custom_type_script = "uid://cp2bgmowlyi31"

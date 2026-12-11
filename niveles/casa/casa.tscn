@@ -40,7 +40,6 @@
 [ext_resource type="Script" uid="uid://cg8ri5ch1cxqx" path="res://puzles/maniqui/maniqui_manager.gd" id="43_gngh3"]
 [ext_resource type="PackedScene" uid="uid://dfplxhfl07268" path="res://puzles/maniqui/maniqui.tscn" id="44_0n3wm"]
 [ext_resource type="Script" uid="uid://bt4r8chfdx0wv" path="res://puzles/maniqui/disparador_maniqui.gd" id="46_disparador"]
-[ext_resource type="Script" uid="uid://ckmeumq3x17nq" path="res://puzles/maniqui/zona_maniqui.gd" id="47_zona_maniqui"]
 [ext_resource type="Script" uid="uid://cc3ygc8mqvoy4" path="res://sistemas/sustos/susto_luz_sonido.gd" id="48_susto_luz"]
 [ext_resource type="PackedScene" path="res://puzles/candado/candado.tscn" id="90_candado"]
 [ext_resource type="Resource" path="res://recogibles/datos/llaves/llave_maestra.tres" id="91_maestra"]
@@ -163,9 +162,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lun7l")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_zona_sotano"]
-size = Vector3(3, 3, 1.5)
-
 [node name="Main" type="Node3D" unique_id=1245151571]
 script = ExtResource("0_nivel")
 
@@ -262,7 +258,7 @@ script = ExtResource("12_vivmo")
 numero = "III"
 
 [node name="Nota sala" parent="Sala" unique_id=546005525 instance=ExtResource("4_cmtxc")]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 2.0499232, 0.69343233, -2.196663)
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 2.8495846, 0.69343233, -2.196663)
 item = ExtResource("18_074og")
 
 [node name="Luz_Sala_1" type="SpotLight3D" parent="Sala" unique_id=327679667]
@@ -323,7 +319,7 @@ transform = Transform3D(0.29999998, 0, 0, 0, 0.22113997, 0.20272422, 0, -0.20272
 item = ExtResource("23_qsp4k")
 
 [node name="FragmentoRetrato2" parent="Fragmentos" unique_id=1214715421 instance=ExtResource("25_lswn8")]
-transform = Transform3D(0.27625564, 0.116882205, 0.004620896, -0.0017413442, 0.015959151, -0.2995701, -0.11696048, 0.27583304, 0.015374459, 9.576845, 0.09846786, -0.34049928)
+transform = Transform3D(0.27625564, 0.116882205, 0.004620896, -0.0017413442, 0.015959151, -0.2995701, -0.11696048, 0.27583304, 0.015374459, 9.576845, 0.09846786, -0.5241296)
 item = ExtResource("24_kq58d")
 
 [node name="FragmentoRetrato3" parent="Fragmentos" unique_id=1833390634 instance=ExtResource("25_lswn8")]
@@ -335,7 +331,7 @@ transform = Transform3D(-1.03475255e-08, -0.18428749, 0.23672372, -8.055466e-09,
 item = ExtResource("26_htxhm")
 
 [node name="FragmentoRetrato5" parent="Fragmentos" unique_id=88471564 instance=ExtResource("25_lswn8")]
-transform = Transform3D(0.2589495, -0.15147656, 6.6212507e-09, 0, -1.3113415e-08, -0.29999998, 0.15147656, 0.2589495, -1.1319041e-08, 0.57454973, 0.010190606, -11.748576)
+transform = Transform3D(0.2589495, -0.15147656, 6.6212507e-09, 0, -1.3113415e-08, -0.29999998, 0.15147656, 0.2589495, -1.1319041e-08, 0.90154785, 0.010190606, -12.082883)
 item = ExtResource("27_jq2sk")
 
 [node name="FragmentoRetrato6" parent="Fragmentos" unique_id=1984145932 instance=ExtResource("25_lswn8")]
@@ -371,7 +367,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.28, -7.319, 5.3)
 script = ExtResource("34_4k2k6")
 
 [node name="NotaStairs" parent="Sotano" unique_id=1442068169 instance=ExtResource("4_cmtxc")]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 15.495363, 0.4459151, -13.114063)
+transform = Transform3D(0.048657615, 0, -0.011508107, 0, 0.05, 0, 0.011508107, 0, 0.048657615, 17.860077, -7.398, 0.62768364)
 item = ExtResource("40_h8e4i")
 
 [node name="Bateria2" parent="Sotano" unique_id=988811664 instance=ExtResource("21_getpj")]
@@ -469,20 +465,18 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.87
 [node name="Entrada_cuarto_util" type="Marker3D" parent="Posiciones_maniqui" unique_id=697449622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, 0.85, -6.5)
 
-[node name="Ducha_bano" type="Marker3D" parent="Posiciones_maniqui" unique_id=380706604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0.85, -13.4)
+[node name="Junto_retrete" type="Marker3D" parent="Posiciones_maniqui" unique_id=380706604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0.85, -10.05)
 
 [node name="Pasillo_cuadro" type="Marker3D" parent="Posiciones_maniqui" unique_id=1730558250]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.85, -7)
-
-[node name="Cama_sotano" type="Marker3D" parent="Posiciones_maniqui" unique_id=1730558254]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 22.6, -6.77, 8.2)
 
 [node name="ManiquiManager" type="Node3D" parent="." unique_id=680491963 node_paths=PackedStringArray("maniqui", "posicion_inicial")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9424489, 0.86906886, -13.5684185)
 script = ExtResource("43_gngh3")
 maniqui = NodePath("Maniqui")
 posicion_inicial = NodePath("../Posiciones_maniqui/Inicio")
+volumen_al_verlo = -1.0
 metadata/_custom_type_script = "uid://cg8ri5ch1cxqx"
 
 [node name="Maniqui" parent="ManiquiManager" unique_id=175214317 instance=ExtResource("44_0n3wm")]
@@ -497,21 +491,10 @@ destino = NodePath("../../Posiciones_maniqui/Entrada_cuarto_util")
 [node name="Al_coger_fragmento_bano" type="Node" parent="ManiquiManager" unique_id=1730558252 node_paths=PackedStringArray("origen", "destino")]
 script = ExtResource("46_disparador")
 origen = NodePath("../../Fragmentos/FragmentoRetrato4")
-destino = NodePath("../../Posiciones_maniqui/Ducha_bano")
+destino = NodePath("../../Posiciones_maniqui/Junto_retrete")
 
 [node name="Al_completar_cuadro" type="Node" parent="ManiquiManager" unique_id=1730558253 node_paths=PackedStringArray("origen", "destino")]
 script = ExtResource("46_disparador")
 origen = NodePath("../../Corredor/Cuadro")
 senal = &"retrato_completado"
 destino = NodePath("../../Posiciones_maniqui/Pasillo_cuadro")
-
-[node name="Zona_sotano" type="Area3D" parent="ManiquiManager" unique_id=1730558255 node_paths=PackedStringArray("manager", "destino")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -2.3, 0.6)
-top_level = true
-script = ExtResource("47_zona_maniqui")
-manager = NodePath("..")
-destino = NodePath("../../Posiciones_maniqui/Cama_sotano")
-mirar_al_jugador = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ManiquiManager/Zona_sotano" unique_id=1730558256]
-shape = SubResource("BoxShape3D_zona_sotano")

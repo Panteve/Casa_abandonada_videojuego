@@ -5,13 +5,15 @@
 
 [resource]
 script = ExtResource("2_1hnfr")
-nombre = "Un recuerdo incompleto"
+nombre = "Nuestro retrato"
 icono = ExtResource("1_krtg1")
 tipo = "nota"
-contenido = "Pinté este retrato el último invierno que estuvimos todos en casa.
+contenido = "Camila:
 
-Alguien lo rompió en seis pedazos y los escondió entre estas paredes. Desde entonces, el pasillo no deja pasar a nadie.
+Pinté este retrato el último invierno que pasamos todos juntos.
 
-Devuélvele su rostro.
+La casa lo partió en seis pedazos y los escondió. Mientras le falte uno, la puerta del fondo del pasillo no se abrirá.
+
+Devuélvele su rostro a la familia.
 
 — Abuela Inés"

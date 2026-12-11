@@ -5,13 +5,15 @@
 
 [resource]
 script = ExtResource("1_ae6bh")
-nombre = "Tu propio camino"
+nombre = "Lo que te ganaste"
 icono = ExtResource("1_qmwa3")
 tipo = "nota"
-contenido = "La casa te fue dejando su secreto en rojo, cuarto por cuarto, aunque quizás no te diste cuenta.
+contenido = "Camila:
 
-Recuérdalo en el orden en que lo viste, del primero al último.
+Cada vez que la casa te cedió uno de sus secretos, dejó cerca un número en rojo.
 
-Lo que guardé en el sótano solo se abre así. Es lo único que puede sacarte de aquí.
+El candado los pide en el orden en que te los ganaste.
+
+Lo que guardé en el cofre es lo único que puede sacarte de aquí.
 
 — Abuela Inés"

@@ -6,12 +6,6 @@ extends Area3D
 @export var pensamiento := "¿Qué fue eso…? ¡Tengo que salir ya!"
 @export var objetivo := "Tengo que llegar a la puerta principal. Sin detenerme."
 
-@export_group("Pruebas")
-## Solo en el editor (o en exportaciones de depuración): la tecla K deja a Camila arriba de la
-## escalera del sótano, mirando la puerta y con la llave maestra, para probar la persecución.
-@export var atajo_activo := true
-@export var atajo_posicion := Vector3(16.0, -1.8, 0.6)
-
 @export_group("Sonido")
 ## Lo que oye Camila detrás de ella justo antes de pensar "¿Qué fue eso?".
 @export var sonido_golpe: StringName = &"madera"
@@ -29,32 +23,6 @@ var _jugador: Node3D
 func _ready() -> void:
 	collision_layer = 0    # que el rayo de interacción no la detecte
 	body_entered.connect(_on_body_entered)
-
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not atajo_activo or not OS.is_debug_build() or _usado:
-		return
-	var tecla := event as InputEventKey
-	if tecla and tecla.pressed and not tecla.echo and tecla.physical_keycode == KEY_K:
-		_atajo_al_sotano()
-		get_viewport().set_input_as_handled()
-
-
-## Atajo de pruebas: arriba de la escalera del sótano, mirando la puerta (-Z), con la llave maestra.
-func _atajo_al_sotano() -> void:
-	var jugador := get_tree().get_first_node_in_group("jugador") as CharacterBody3D
-	if jugador == null:
-		return
-	var inventario := jugador.get_node_or_null("Inventario") as Inventario
-	if inventario and not inventario.slots.has(llave):
-		inventario.agregar(llave)
-	jugador.velocity = Vector3.ZERO
-	jugador.global_position = atajo_posicion
-	jugador.global_rotation = Vector3.ZERO    # el jugador mira hacia -Z: la puerta del sótano
-	var cabeza := jugador.get_node_or_null("Head") as Node3D
-	if cabeza:
-		cabeza.rotation.x = 0.0
-	Pensamientos.fijar_objetivo("[Prueba] Sal del sótano por la puerta.")
 
 
 func _on_body_entered(body: Node3D) -> void:

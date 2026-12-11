@@ -69,15 +69,6 @@ No hay combate. Se explora cada habitación, se leen las notas de Inés, se resu
 3. Abre Godot, pulsa *Importar* y elige el archivo `project.godot`.
 4. Espera a que se importen los assets la primera vez y pulsa `F5`. La escena de inicio es el menú principal (`ui/menus/menu_principal/menu_principal.tscn`).
 
-### Atajos de prueba
-
-Solo funcionan al jugar desde el editor (o en exportaciones de depuración); en la versión final no hacen nada.
-
-| Tecla | Qué hace |
-|---|---|
-| `K` | Lleva a Camila arriba de la escalera del sótano con la llave maestra, para probar la persecución. |
-| `L` | Lleva a Camila frente a la puerta principal abierta, para probar los finales. |
-
 ## Estructura del proyecto
 
 ```

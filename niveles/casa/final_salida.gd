@@ -67,12 +67,6 @@ extends Node3D
 ## Qué tan despacio levanta la mirada hacia el sol mientras amanece (más bajo = más lento).
 @export_range(0.2, 10.0, 0.1) var rapidez_mirar_sol: float = 1.2
 
-@export_group("Pruebas")
-## Solo en el editor (o en exportaciones de depuración): la tecla L lleva a Camila junto a la
-## puerta principal, ya abierta, para probar los finales sin jugar todo. En la versión final no hace nada.
-@export var atajo_activo := true
-@export var atajo_posicion := Vector3(1.2, 0.9, -7.0)
-
 const ESCENA_FANTASMA := preload("res://presencia/fantasma.tscn")
 
 var _jugador: CharacterBody3D
@@ -124,33 +118,6 @@ func _medir_centro_puerta() -> Vector3:
 		caja = b if primera else caja.merge(b)
 		primera = false
 	return puerta.global_position if primera else caja.get_center()
-
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not atajo_activo or not OS.is_debug_build() or _afuera:
-		return
-	var tecla := event as InputEventKey
-	if tecla and tecla.pressed and not tecla.echo and tecla.physical_keycode == KEY_L:
-		_atajo_al_final()
-		get_viewport().set_input_as_handled()
-
-
-## Atajo de pruebas: deja a Camila adentro, mirando la puerta principal abierta.
-func _atajo_al_final() -> void:
-	var jugador := get_tree().get_first_node_in_group("jugador") as CharacterBody3D
-	if jugador == null:
-		return
-	jugador.velocity = Vector3.ZERO
-	jugador.global_position = atajo_posicion
-	if puerta:
-		var hacia := _centro_puerta - atajo_posicion
-		jugador.global_rotation = Vector3(0.0, atan2(-hacia.x, -hacia.z), 0.0)    # el jugador mira hacia -Z
-		if puerta.has_method("abrir"):
-			puerta.call("abrir")
-	var cabeza := jugador.get_node_or_null("Head") as Node3D
-	if cabeza:
-		cabeza.rotation.x = 0.0
-	Pensamientos.fijar_objetivo("[Prueba] Sal por la puerta principal.")
 
 
 func _on_umbral(body: Node3D) -> void:

@@ -47,6 +47,7 @@
 [ext_resource type="Script" uid="uid://b2mqu2fphwumk" path="res://niveles/sotano/umbral_persecucion.gd" id="93_umbral"]
 [ext_resource type="Script" uid="uid://hawci4lpomxp" path="res://presencia/aparicion.gd" id="94_aparicion"]
 [ext_resource type="Script" uid="uid://bgilvyqs7k48p" path="res://niveles/casa/final_salida.gd" id="95_final"]
+[ext_resource type="ArrayOccluder3D" path="res://niveles/casa/oclusor_casa.tres" id="96_oclusor"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_uxa2c"]
 
@@ -170,6 +171,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.354127, 0.88320637, -2.090
 
 [node name="Escenario" parent="." unique_id=373970047 instance=ExtResource("2_wbnyf")]
 script = ExtResource("1_qtrhv")
+
+[node name="Oclusores" type="OccluderInstance3D" parent="."]
+occluder = ExtResource("96_oclusor")
 
 [node name="Pausa" parent="." unique_id=2106766696 instance=ExtResource("8_0h8po")]
 

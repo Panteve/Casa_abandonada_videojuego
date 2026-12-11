@@ -8,6 +8,8 @@ Aventura en primera persona de escape y misterio, en 3D, hecha con **Godot 4**. 
 
 Proyecto del curso *Desarrollo Conceptual de Videojuegos* (Uniempresarial).
 
+**▶ Jugar en itch.io:** [panteve.itch.io/la-casa-abandonada](https://panteve.itch.io/la-casa-abandonada)
+
 | | |
 |---|---|
 | **Género** | Aventura en primera persona, escape room, misterio |
@@ -60,6 +62,8 @@ No hay combate. Se explora cada habitación, se leen las notas de Inés, se resu
 - Los dos finales.
 
 ## Cómo ejecutarlo
+
+Para solo jugarlo no hace falta Godot: está en [itch.io](https://panteve.itch.io/la-casa-abandonada). Para abrir el proyecto:
 
 1. Instala **Godot 4.7** (versión estándar, sin .NET).
 2. Clona el repositorio:

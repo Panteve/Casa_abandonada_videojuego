@@ -95,3 +95,15 @@ theme_override_styles/hover = SubResource("Estilo_resaltado")
 theme_override_styles/hover_pressed = SubResource("Estilo_resaltado")
 theme_override_styles/focus = SubResource("Estilo_resaltado")
 text = "MENÚ PRINCIPAL"
+
+[node name="Etiqueta" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 28.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+text = "FINAL MALO  ·  2 de 2"
+horizontal_alignment = 1

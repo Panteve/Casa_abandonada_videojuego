@@ -38,7 +38,6 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="Recorte" type="Control" parent="." unique_id=1616875088]
-z_index = 1
 clip_contents = true
 layout_mode = 1
 anchor_right = 1.0

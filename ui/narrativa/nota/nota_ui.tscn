@@ -8,6 +8,7 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="NotaUI" type="CanvasLayer" unique_id=1644210316]
 process_mode = 3
+layer = 10
 script = ExtResource("1_fak5f")
 
 [node name="Control" type="Control" parent="." unique_id=96354312]

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c6nafetqcuq30" path="res://ui/menus/menu_principal/menu_principal.gd" id="1_menu"]
 [ext_resource type="PackedScene" uid="uid://lgpo86s2rgxf" path="res://ui/menus/fondo_fantasma/fondo_fantasma.tscn" id="2_j60jt"]
-[ext_resource type="PackedScene" uid="uid://bleprtgh5d16u" path="res://assets/modelos/escenario/tree.glb" id="3_cfx2w"]
 
 [sub_resource type="StyleBoxEmpty" id="Estilo_vacio"]
 content_margin_left = 14.0
@@ -191,5 +190,3 @@ theme_override_styles/focus = SubResource("Estilo_resaltado")
 text = "VOLVER"
 alignment = 0
 
-[node name="tree" parent="." unique_id=277221746 instance=ExtResource("3_cfx2w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36588264, -0.075914145, 1.5203604)

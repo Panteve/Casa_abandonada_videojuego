@@ -30,11 +30,20 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		if not visible and _en_escena_final():
+			get_viewport().set_input_as_handled()
+			return    # durante los finales o el susto de muerte no se pausa
 		if visible and panel_opciones.visible:
 			_mostrar_opciones(false)        # ESC dentro de configuración vuelve a la pausa
 		else:
 			_pausar(not visible)
 		get_viewport().set_input_as_handled()
+
+## Los finales y el susto de muerte bloquean los controles del jugador: ahí no hay pausa.
+func _en_escena_final() -> bool:
+	var jugador := get_tree().get_first_node_in_group("jugador") as Jugador
+	return jugador != null and jugador.controles_bloqueados
+
 
 func _pausar(pausar: bool) -> void:
 	visible = pausar
@@ -52,6 +61,8 @@ func _mostrar_opciones(mostrar: bool) -> void:
 	panel_opciones.visible = mostrar
 
 func _salir_al_menu() -> void:
+	visible = false                      # que no quede encima de la pantalla de carga
+	set_process_unhandled_input(false)   # y que Esc no la vuelva a abrir mientras carga
 	get_tree().paused = false
 	Sonidos.detener_todo()
 	Carga.ir_a("res://ui/menus/menu_principal/menu_principal.tscn")

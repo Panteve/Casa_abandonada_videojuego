@@ -10,7 +10,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_relato")
+frases = PackedStringArray("Camila no miró atrás.", "Al amanecer, la tormenta había pasado y la puerta de la casa estaba cerrada otra vez.", "Nadie volvió a ver a la abuela Inés.", "Pero cuando llueve, todavía se oye a alguien caminando adentro.")
 escena_siguiente = "res://ui/menus/menu_principal/menu_principal.tscn"
+musica = &"musica_menu"
+volumen_musica = -14.0
 
 [node name="Fondo" type="ColorRect" parent="." unique_id=1875817949]
 layout_mode = 1

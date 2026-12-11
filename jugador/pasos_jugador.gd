@@ -14,3 +14,14 @@ func _physics_process(_delta: float) -> void:
 	elif not caminando and playing:
 		stop()
 	pitch_scale = ritmo_correr if jugador.aguante.corriendo else 1.0
+
+
+## Cambia el sonido de los pasos según el suelo (por ejemplo, pasto al salir de la casa).
+func cambiar_sonido(nuevo: AudioStream, volumen_db := volume_db) -> void:
+	if nuevo == null:
+		return
+	var sonaba := playing
+	stream = nuevo
+	volume_db = volumen_db
+	if sonaba:
+		play()

@@ -7,6 +7,8 @@ extends Control
 @export_file("*.tscn") var escena_siguiente := ""
 @export var musica: StringName = &""
 @export var volumen_musica := -12.0
+## Texto de ayuda en la página final (abajo a la derecha).
+@export var pista_pagina_final := "Haz clic para empezar"
 
 @export_group("Tiempos")
 @export_range(0.0, 3.0, 0.05, "suffix:s") var espera_inicial: float = 0.8
@@ -62,7 +64,7 @@ func _mostrar_pagina_final() -> void:
 		_salir()
 		return
 	_en_pagina_final = true
-	pista.text = "Haz clic para empezar"
+	pista.text = pista_pagina_final
 	_nuevo_tween()
 	_tween.tween_property(lineas, "modulate:a", 0.0, desvanecer)
 	_tween.tween_property(pagina, "modulate:a", 1.0, aparecer)

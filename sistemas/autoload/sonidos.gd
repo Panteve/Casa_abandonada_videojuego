@@ -15,6 +15,8 @@ extends Node
 const CARPETA := "res://assets/audio/"
 const EXTENSIONES := [".ogg", ".mp3", ".wav"]
 const VOCES_2D := 8     # sonidos 2D que pueden sonar a la vez
+## Bucles de ambiente que siguen sonando con el juego en pausa (notas, menú de pausa).
+const BUCLES_SIN_PAUSA := ["lluvia"]
 
 ## nombre -> ruta dentro de CARPETA, SIN extensión.
 ## Cuando consigas un sonido nuevo: súbelo a la subcarpeta que toque de assets/audio y agrega UNA línea aquí.
@@ -22,7 +24,6 @@ const CATALOGO := {
 	# Presencia
 	"latido": "sfx/presencia/latidos",
 	"respiracion": "sfx/jugador/respiracion_agitada",
-	"susurro": "sfx/presencia/susurro",    
 	"grito": "sfx/sustos/jumpscare",    
 	"jumpscare_2": "sfx/sustos/jumpscare_2",    
 	"suspenso": "sfx/sustos/suspenso",    
@@ -36,6 +37,8 @@ const CATALOGO := {
 	"linterna_sin_bateria": "sfx/jugador/linterna_sin_bateria",    
 	# Puertas
 	"puerta_abrir": "sfx/mundo/dragon-studio-opening-door-450444",
+	"portazo": "sfx/mundo/portazo",    # finales; si no existe se usa "madera"
+	"arrastre": "sfx/jugador/arrastre",    # final malo; si no existe se usan los pasos en pasto
 	"manija_trabada": "sfx/mundo/puerta_bloqueada",
 	"madera": "sfx/mundo/madera",
 	"abrir_cofre": "sfx/mundo/abrir_cofre",
@@ -132,6 +135,8 @@ func bucle_iniciar(nombre: String, volumen_db := 0.0) -> void:
 	var p: AudioStreamPlayer = _bucles.get(nombre)
 	if p == null:
 		p = AudioStreamPlayer.new()
+		if nombre in BUCLES_SIN_PAUSA:
+			p.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(p)
 		_bucles[nombre] = p
 	var copia := stream.duplicate()       # copia: no se altera el recurso compartido
@@ -161,8 +166,30 @@ func bucle_ajustar(nombre: String, volumen_db: float, velocidad := 1.0) -> void:
 		p.pitch_scale = velocidad
 
 
+## El AudioStream de un sonido del catálogo (null si falta), para usarlo en un reproductor propio.
+func obtener(nombre: String) -> AudioStream:
+	return _obtener(nombre)
+
+
+## ¿Hay archivo para este sonido? No avisa en la consola (sirve para tener un respaldo).
+func existe(nombre: String) -> bool:
+	if not CATALOGO.has(nombre):
+		return false
+	for ext in EXTENSIONES:
+		if ResourceLoader.exists(CARPETA + CATALOGO[nombre] + ext):
+			return true
+	return false
+
+
 func bucle_sonando(nombre: String) -> bool:
 	return _bucles.has(nombre) and _bucles[nombre].playing
+
+
+## Para solo los bucles (latido, lluvia, ambiente...) y deja terminar los sonidos sueltos,
+## por ejemplo el grito al morir mientras se pasa al Game Over.
+func detener_bucles() -> void:
+	for p in _bucles.values():
+		p.stop()
 
 
 ## Para todo: útil al cambiar de escena (por ejemplo, al ir al game over).

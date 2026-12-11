@@ -9,6 +9,10 @@ extends Node3D
 @export_range(0.0, 10.0, 0.1, "suffix:m") var distancia_aviso: float = 3.5
 @export_range(0.0, 1.0, 0.05) var alfa_aviso: float = 0.35
 @export_range(0.5, 10.0, 0.1, "suffix:s") var periodo: float = 2.5
+## Punto más bajo del pulso (0 = desaparece del todo entre pulsos).
+@export_range(0.0, 1.0, 0.05) var pulso_minimo: float = 0.0
+## Desde esta distancia el borde mantiene su ancho en pantalla. 0 = grosor fijo en metros.
+@export_range(0.0, 10.0, 0.1, "suffix:m") var grosor_fijo_desde: float = 0.0
 
 @export_group("Al apuntarle")
 @export_range(0.0, 1.0, 0.05) var alfa_apuntado: float = 0.9
@@ -53,6 +57,7 @@ func _preparar() -> void:
 		m.set_shader_parameter("color", color)
 		m.set_shader_parameter("grosor", grosor)
 		m.set_shader_parameter("alfa", 0.0)
+		m.set_shader_parameter("distancia_ref", grosor_fijo_desde)
 		malla.material_overlay = m
 		_materiales.append(m)
 		_mallas.append(malla)
@@ -94,7 +99,7 @@ func _process(delta: float) -> void:
 		elif distancia_aviso > 0.0 and _jugador:
 			var d := _centro().distance_to(_jugador.global_position)
 			var cerca := clampf((distancia_aviso - d) / (distancia_aviso * 0.4), 0.0, 1.0)
-			var pulso := 0.5 + 0.5 * sin(_tiempo * TAU / periodo)
+			var pulso := lerpf(pulso_minimo, 1.0, 0.5 + 0.5 * sin(_tiempo * TAU / periodo))
 			meta = alfa_aviso * pulso * cerca
 
 	_alfa = lerpf(_alfa, meta, 1.0 - exp(-delta / suavizado))

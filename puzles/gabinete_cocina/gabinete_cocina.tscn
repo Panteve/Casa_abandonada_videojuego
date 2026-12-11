@@ -60,6 +60,10 @@ shape = SubResource("BoxShape3D_g6jdx")
 
 [node name="Resaltado" type="Node3D" parent="." unique_id=1387520946]
 script = ExtResource("4_resal")
+distancia_aviso = 3.2
+alfa_aviso = 0.6
+pulso_minimo = 0.35
+grosor_fijo_desde = 2.0
 senal_apagar = &"gabinete_abierto"
 
 [editable path="Sketchfab_Scene"]

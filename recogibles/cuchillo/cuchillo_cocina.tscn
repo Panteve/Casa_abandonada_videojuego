@@ -22,11 +22,11 @@ shape = SubResource("CapsuleShape3D_ostoq")
 
 [node name="Destello" type="Node3D" parent="." unique_id=583782914]
 script = ExtResource("3_destello")
-intensidad_maxima = 0.5
-intensidad_minima = 0.1
+intensidad_maxima = 0.9
+intensidad_minima = 0.25
 periodo = 2.0
-distancia_maxima = 4.0
-con_linterna = 0.2
+distancia_maxima = 5.0
+con_linterna = 0.35
 reflejo_luz = 1.0
 contorno = false
 
